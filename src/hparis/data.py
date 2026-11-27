@@ -15,9 +15,15 @@ def load(name: str, columns: list[str] | None = None, nrows: int | None = None) 
     return pd.read_csv(config.DATA_RAW / f"{name}.csv", usecols=columns, nrows=nrows)
 
 
-def load_train(nrows: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (X_train, y_train) aligned on id."""
-    X = load(config.TRAIN_FILE, nrows=nrows)
+def load_train(sample: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (X_train, y_train) aligned on id.
+
+    `sample` draws N random rows. Never take the first N rows: the train file is sorted by
+    source then date, so they would all come from one parliament (see docs/DATA_AUDIT.md).
+    """
+    X = load(config.TRAIN_FILE)
+    if sample:
+        X = X.sample(n=min(sample, len(X)), random_state=config.SEED).sort_index()
     y = pd.read_csv(config.Y_TRAIN_FILE)
     df = X.merge(y, on=config.ID_COL, how="inner")
     return df.drop(columns=config.TARGETS), df[[config.ID_COL, *config.TARGETS]]
