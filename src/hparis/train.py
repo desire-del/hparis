@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# The present code is developed during a contest called « HI!CKATHON » organized at the
+# request of HEC Paris and Institut Polytechnique de Paris, in the context of the
+# Hi ! PARIS Center.
 """Train a model with K-fold CV and save it.
 
     python -m hparis.train --model lgbm --sample 100000

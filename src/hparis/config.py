@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# The present code is developed during a contest called « HI!CKATHON » organized at the
+# request of HEC Paris and Institut Polytechnique de Paris, in the context of the
+# Hi ! PARIS Center.
 """Shared paths and constants. Change things here, not in each script."""
 from pathlib import Path
 

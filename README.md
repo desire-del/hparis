@@ -5,6 +5,10 @@ Predict the **emotional tone** of parliamentary speeches:
 
 **Team:** 6 people · **Duration:** 2-day sprint → see [docs/SPRINT_PLAN.md](docs/SPRINT_PLAN.md)
 
+> 📜 **Contest rules:** [docs/Reglement_Hickathon2026.pdf](docs/Reglement_Hickathon2026.pdf). Read the
+> [checklist](docs/SPRINT_PLAN.md#contest-rules-checklist) before you code. ❌ No pretrained models,
+> ❌ no AutoML, ❌ no paid tools or APIs, ❌ no scraping. **All 4 deliverables are due before Sun 29 Nov 18:00.**
+
 ## Quick start
 
 ```bash
@@ -51,3 +55,11 @@ docs/             sprint plan · problem statement · data audit
 
 ## Git workflow
 See [CONTRIBUTING.md](CONTRIBUTING.md). TL;DR: **all changes to `main` go through a Pull Request** — branch `<area>/<topic>`, small PRs, 1 review, `main` always runnable.
+
+## Licence
+The present code is developed during a contest called « HI!CKATHON » organized at the request of
+HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
+
+Released under the **GNU LGPL v3 or later** ([COPYING.LESSER](COPYING.LESSER), which extends
+[COPYING](COPYING)), as required by Art. 10 of the contest rules. The dataset is **not** covered by this
+licence and must never be committed or redistributed.
