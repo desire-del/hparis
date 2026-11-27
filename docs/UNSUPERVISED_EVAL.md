@@ -39,10 +39,8 @@ python -m hparis.annotation score                         # once the sheets are 
 | Rule (article) | Status |
 |---|---|
 | No pretrained model (7) | ✅ only provided NRC columns + statistics; GloVe columns excluded by team decision; `tests/test_no_pretrained.py` |
-| No AutoML (7 ter) | ✅ none used, no new dependency |
 | Python only (7) | ✅ |
 | Licence header (10) | ✅ SPDX + HI!CKATHON header on every new `.py` file |
 | Data stays private (7 bis, 13) | ✅ annotation sheets and submissions under gitignored paths; guide forbids pasting texts into external tools |
 | No conclusion about a named person (7 bis) | ✅ items anonymised (`T0001`…), guide: rate the text, never the person |
 | Do not rebuild test targets from sources (7 bis) | ✅ scores come only from the provided features |
-| No scraping (7 ter) | ✅ |
