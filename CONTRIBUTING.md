@@ -1,7 +1,14 @@
 # Contributing
 
+## Team agreement (everyone, no exceptions)
+> **All changes to `main` go through a Pull Request.** Never `git push` directly to `main`.
+
+`main` is not technically protected (private repo, free plan), so this rule relies on all of us:
+- `main` must always run: `make lint test` passes before every merge.
+- Every PR gets **1 approval** (P1 by default) before merging. Nobody merges their own PR unreviewed.
+- If someone pushes to `main` by mistake, tell P1 right away. Don't force-push to fix it.
+
 ## Branches
-- `main` is protected: always runnable, only via Pull Request.
 - One branch per task: `eda/<topic>`, `feat/<topic>`, `model/<topic>`, `nlp/<topic>`, `fix/<topic>`.
 
 ```bash
