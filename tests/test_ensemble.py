@@ -92,20 +92,22 @@ def test_predict_returns_targets_in_unit_interval_without_nan(fitted_ensemble, t
 
 
 def test_without_source_uses_only_nrc(fitted_ensemble, toy):
-    """A dataset without `source` (Italy) falls back to NRC only."""
+    """A dataset without `source` (Italy) falls back to the NRC-based components only.
+
+    Valence comes from `nrc` alone; arousal from `nrc` and its upper tail `nrc_peak`.
+    """
     italy = toy.drop(columns="source")
     comps = fitted_ensemble.components(italy)
     assert comps["nrc"].notna().all().all()
-    assert comps["emobank"].isna().all().all()
-    assert comps["warriner"].isna().all().all()
-    assert comps["fan"].isna().all().all()
+    for name in ("emobank", "warriner", "fan", "lex_peak"):
+        assert comps[name].isna().all().all()
     pred = fitted_ensemble.predict(italy)
     assert pred.notna().all().all()
-    for target in config.TARGETS:
-        nrc_mu, nrc_sd = fitted_ensemble.stats["nrc"][target]
-        out_mu, out_sd = fitted_ensemble.stats["output"][target]
-        expected = (out_mu + out_sd * (comps["nrc"][target] - nrc_mu) / nrc_sd).clip(0.0, 1.0)
-        np.testing.assert_allclose(pred[target], expected)
+    out_mu, out_sd = fitted_ensemble.stats["output"][config.TARGETS[0]]
+    nrc_mu, nrc_sd = fitted_ensemble.stats["nrc"][config.TARGETS[0]]
+    expected = (out_mu + out_sd * (comps["nrc"][config.TARGETS[0]] - nrc_mu) / nrc_sd)
+    np.testing.assert_allclose(pred[config.TARGETS[0]], expected.clip(0.0, 1.0))
+    assert comps["nrc_peak"][config.TARGETS[1]].notna().all()
 
 
 def test_save_and_load_round_trip(fitted_ensemble, toy, tmp_path):
