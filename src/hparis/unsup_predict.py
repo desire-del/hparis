@@ -22,12 +22,24 @@ from hparis.data import load
 from hparis.lexicon import METHODS, NEEDED_COLS, NRCShrinkage
 from hparis.unsup_fit import PARAMS_FILE
 
+CHOICES = sorted([*METHODS, "ensemble"])
+
 
 def build_model(method: str, params_path: Path):
-    """Return a ready-to-predict model; the shrinkage is loaded, never refitted."""
+    """Return a ready-to-predict model; fitted ones are loaded, never refitted."""
+    if method == "ensemble":
+        from hparis.ensemble import EnsembleScorer
+
+        return EnsembleScorer.load()
     if method == "shrink":
         return NRCShrinkage.load(params_path)
     return METHODS[method]()
+
+
+def needed_columns(method: str) -> list[str]:
+    """Columns to read: the ensemble also reads the speech text."""
+    extra = [config.TEXT_COL] if method == "ensemble" else []
+    return [config.ID_COL, *NEEDED_COLS, *extra]
 
 
 def to_submission(ids: pd.Series, scores: pd.DataFrame) -> pd.DataFrame:
@@ -48,7 +60,7 @@ def check_against_template(sub: pd.DataFrame) -> None:
 def main() -> None:
     """Load the needed columns, predict and write submissions/<method>_<timestamp>.csv."""
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--method", choices=sorted(METHODS), default="shrink")
+    p.add_argument("--method", choices=CHOICES, default="shrink")
     p.add_argument("--name", default=config.TEST_FILE, help="dataset name in data/raw")
     p.add_argument("--nrows", type=int, default=None)
     p.add_argument("--params", type=Path, default=PARAMS_FILE)
@@ -57,7 +69,7 @@ def main() -> None:
 
     start = time.perf_counter()
     model = build_model(args.method, args.params)
-    df = load(args.name, columns=[config.ID_COL, *NEEDED_COLS], nrows=args.nrows)
+    df = load(args.name, columns=needed_columns(args.method), nrows=args.nrows)
     sub = to_submission(df[config.ID_COL], model.predict(df))
     if args.name == config.TEST_FILE and args.nrows is None:
         check_against_template(sub)
