@@ -45,4 +45,4 @@ docs/             sprint plan
 ```
 
 ## Git workflow
-See [CONTRIBUTING.md](CONTRIBUTING.md). TL;DR: branch `<area>/<topic>`, small PRs, 1 review, `main` always runnable.
+See [CONTRIBUTING.md](CONTRIBUTING.md). TL;DR: **all changes to `main` go through a Pull Request** — branch `<area>/<topic>`, small PRs, 1 review, `main` always runnable.
