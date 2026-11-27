@@ -11,7 +11,8 @@ TRAIN_FILE = "x_train_final"
 TEST_FILE = "x_test_final"
 ITALIA_FILE = "x_Italia"
 SUBMISSION_TEMPLATE = DATA_RAW / "y_test_zero.csv"
-# TODO(team): target file for train is not in data/raw yet - set its name here.
+# TODO(team): the train targets are NOT in the official package (both zip parts checked on
+# 27/11). Get them from HFactory / the organisers, then set the real file name here.
 Y_TRAIN_FILE = DATA_RAW / "y_train.csv"
 
 ID_COL = "id"

@@ -9,9 +9,9 @@ import json
 
 import joblib
 import numpy as np
-from sklearn.model_selection import KFold
 
 from hparis import config
+from hparis.cv import make_folds
 from hparis.data import feature_columns, load_train
 from hparis.evaluate import score
 from hparis.features import build_features
@@ -24,15 +24,16 @@ def main() -> None:
     p.add_argument("--sample", type=int, default=None, help="use first N rows (fast iteration)")
     args = p.parse_args()
 
-    X, y = load_train(nrows=args.sample)
+    X, y = load_train(sample=args.sample)
     X = build_features(X)
     cols = feature_columns(X)
     Xv, yv = X[cols].fillna(0).to_numpy(), y[config.TARGETS].to_numpy()
 
+    # Grouped by exact text, like the official split (plain KFold leaks duplicates).
+    folds = make_folds(X[config.TEXT_COL])
     oof = np.zeros_like(yv, dtype=float)
-    for fold, (tr, va) in enumerate(
-        KFold(config.N_FOLDS, shuffle=True, random_state=config.SEED).split(Xv)
-    ):
+    for fold in range(config.N_FOLDS):
+        tr, va = folds != fold, folds == fold
         m = get_model(args.model).fit(Xv[tr], yv[tr])
         oof[va] = m.predict(Xv[va])
         print(f"fold {fold}: {score(yv[va], oof[va])}")
