@@ -42,6 +42,7 @@ Pairs that help each other: P2 ↔ P3 · P4 ↔ P5 · P1 ↔ P6
 | 16:00–17:00 | Rehearse pitch | All |
 
 ## Rituals
+- **All changes to `main` go through a Pull Request** (see CONTRIBUTING.md).
 - Stand-ups at 09:00, 13:30, 17:00 (10 min max): done / doing / blocked.
 - Every experiment → 1 line in `reports/experiments.md` (who, model, features, CV score).
 - Never push big files: data, models and submissions stay out of git.
