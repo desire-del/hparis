@@ -1,0 +1,29 @@
+# --- Data & artefacts (too big for git: share via drive) ---
+data/raw/
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+submissions/*
+!submissions/.gitkeep
+*.csv
+*.xlsx
+*.parquet
+*.pkl
+*.joblib
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+.env

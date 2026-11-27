@@ -1,0 +1,23 @@
+"""Shared paths and constants. Change things here, not in each script."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_RAW = ROOT / "data" / "raw"
+DATA_PROCESSED = ROOT / "data" / "processed"
+MODELS_DIR = ROOT / "models"
+SUBMISSIONS_DIR = ROOT / "submissions"
+
+TRAIN_FILE = "x_train_final"
+TEST_FILE = "x_test_final"
+ITALIA_FILE = "x_Italia"
+SUBMISSION_TEMPLATE = DATA_RAW / "y_test_zero.csv"
+# TODO(team): target file for train is not in data/raw yet - set its name here.
+Y_TRAIN_FILE = DATA_RAW / "y_train.csv"
+
+ID_COL = "id"
+TEXT_COL = "clean_text"
+TARGETS = ["valence_chunks_weighted_mean", "arousal_chunks_weighted_mean"]
+NON_FEATURE_COLS = [ID_COL, TEXT_COL, "date", "source"]
+
+SEED = 42
+N_FOLDS = 5

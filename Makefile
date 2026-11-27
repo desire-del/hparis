@@ -1,0 +1,19 @@
+.PHONY: setup parquet baseline submit test lint
+
+setup:          ## create venv + install deps
+	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
+
+parquet:        ## convert raw CSVs to parquet (much faster to load)
+	.venv/bin/python scripts/convert_to_parquet.py
+
+baseline:       ## train baseline model with CV
+	.venv/bin/python -m hparis.train --model lgbm --sample 100000
+
+submit:         ## predict on test set and write submissions/
+	.venv/bin/python -m hparis.predict --model-path models/lgbm.joblib
+
+test:
+	.venv/bin/pytest -q
+
+lint:
+	.venv/bin/ruff check src tests scripts
