@@ -183,6 +183,7 @@ class EnsembleScorer:
     vader: object = None  # hparis.vader.VaderScorer, English sentence-level valence/arousal
     vader_chunk_words: int = 1  # 1 = one sentence per chunk (VADER is a sentence scorer)
     output_scale: dict = field(default_factory=dict)  # {target: (mean, std)} override
+    transfer: object = None  # optional hparis.transfer.TransferScorer on provided NRC/CTX cols
 
     def _chunked_model(self, text: pd.Series) -> pd.DataFrame:
         """EmoBank model on chunks, length-weighted back to one score per speech."""
@@ -248,11 +249,21 @@ class EnsembleScorer:
                 out["lex_peak"].loc[fr, arousal] = lexicon_peak(
                     self.fan, text[fr], top_k=top_k, within_std=sig_fr,
                 )
+        transfer = getattr(self, "transfer", None)
+        if transfer is not None and all(c in df.columns for c in transfer.feature_cols):
+            out["transfer"] = transfer.predict(df)
         return out
 
     def fit(self, df: pd.DataFrame) -> EnsembleScorer:
         """Fit NRC shrinkage, peak debiasing params and component mean/std on unlabeled speeches."""
         self.nrc.fit(df)
+        transfer = getattr(self, "transfer", None)
+        if (
+            transfer is not None
+            and hasattr(transfer, "fit_target_scaler")
+            and all(c in df.columns for c in transfer.feature_cols)
+        ):
+            transfer.fit_target_scaler(df)
         self.peak_params = {}
         if self.arousal_peaks and self.debias_peaks:
             lang = _language(df)
@@ -298,16 +309,20 @@ class EnsembleScorer:
 
 
 def build_default(chunk_words: int = 50, arousal_peaks: bool = True,
-                  debias_peaks: bool = True, use_vader: bool = True) -> EnsembleScorer:
+                  debias_peaks: bool = True, use_vader: bool = True,
+                  use_transfer: bool = False) -> EnsembleScorer:
     """Ensemble wired with the EmoBank model, the Warriner / FAN tables and VADER."""
     from hparis.emobank import MODEL_FILE
+    from hparis.transfer import TRANSFER_MODEL_FILE, TransferScorer
     from hparis.vader import VaderScorer
 
     return EnsembleScorer(emobank_model=joblib.load(MODEL_FILE)["model"],
                           warriner=load_warriner(), fan=load_fan(),
                           chunk_words=chunk_words, arousal_peaks=arousal_peaks,
                           debias_peaks=debias_peaks,
-                          vader=VaderScorer() if use_vader else None)
+                          vader=VaderScorer() if use_vader else None,
+                          transfer=TransferScorer.load(TRANSFER_MODEL_FILE)
+                          if use_transfer else None)
 
 
 def sample_train(per_source: int, columns: list[str] | None = None,
