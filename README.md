@@ -24,11 +24,16 @@ make submit           # writes submissions/<model>_<timestamp>.csv
 | `x_test_final.csv` | test set (same columns) |
 | `y_test_zero.csv` | submission template (`id`, valence, arousal) |
 | `x_Italia.csv` | extra Italian corpus (no `id`/`source`) |
-| `sample_x_test.*` | 10k-row sample for quick tests |
+| `sample_x_test.*` | 10k-row sample **of train** (not test!) for quick tests |
 | `Features_dictionary_EN_FR.xlsx` | feature descriptions |
 | `dictionnaire_thematiques_parlement.xlsx` | parliamentary themes dictionary |
 
-> ⚠️ The **train target file** (`y_train`) is not in `data/raw/` yet. Set its path in `src/hparis/config.py`.
+> ⚠️ The **train targets** (`y_train`) are **not in the official package** (both archives checked). Ask the
+> organisers, then set the path in `src/hparis/config.py`.
+
+📊 **Before modelling, read [docs/PROBLEM.md](docs/PROBLEM.md) (problem statement) and
+[docs/DATA_AUDIT.md](docs/DATA_AUDIT.md) (data audit).** Key point: cross-validation must be grouped by
+text (`hparis.cv.make_folds`), like the official split.
 
 Feature families: `log_n_*` / punctuation (style), `nrc_V/A/D_*` (emotion lexicon),
 `glove_mean_*` (embeddings), `native_*` / `en_*` (rhetoric), `ctx_*` (contextual emotion).
@@ -41,7 +46,7 @@ notebooks/        01_eda · 02_features · 03_models · 04_nlp   (name files <in
 scripts/          one-off utilities
 tests/            smoke tests (run before every PR)
 models/ submissions/ data/   (gitignored)
-docs/             sprint plan
+docs/             sprint plan · problem statement · data audit
 ```
 
 ## Git workflow
