@@ -145,3 +145,24 @@ def test_nrc_peak_handles_single_hit_without_zero_std_drop(fitted_ensemble, toy)
     comps = fitted_ensemble.components(short)
     arousal = config.TARGETS[1]
     assert (comps["nrc_peak"][arousal] > short["nrc_A_mean"]).all()
+
+
+class FakeVader:
+    """Stub with the VaderScorer interface: valence/arousal from word counts."""
+
+    def score_sentences(self, sentences: pd.Series) -> pd.DataFrame:
+        """Return deterministic per-sentence scores."""
+        n = sentences.str.split().str.len().astype(float)
+        return pd.DataFrame({"valence": 0.1 * n, "arousal": 0.5 + 0.0 * n}, index=sentences.index)
+
+
+def test_vader_component_english_only_and_output_scale(fitted_ensemble, toy):
+    """VADER applies to English speeches only, and `output_scale` sets the output moments."""
+    fitted_ensemble.vader = FakeVader()
+    comps = fitted_ensemble.components(toy)
+    en = toy["source"].isin(["uk_commons", "us_congress"])
+    assert comps["vader"].loc[en].notna().all().all()
+    assert comps["vader"].loc[~en].isna().all().all()
+    target = config.TARGETS[0]
+    fitted_ensemble.output_scale = {target: (0.5, 0.0)}
+    np.testing.assert_allclose(fitted_ensemble.predict(toy)[target], 0.5)
