@@ -9,7 +9,7 @@ import pytest
 
 from hparis import config
 from hparis.benchmarks import LexiconScorer
-from hparis.ensemble import EnsembleScorer
+from hparis.ensemble import EnsembleScorer, lexicon_peak
 
 
 class FakeEmoBank:
@@ -115,4 +115,33 @@ def test_save_and_load_round_trip(fitted_ensemble, toy, tmp_path):
     path = tmp_path / "ensemble.joblib"
     fitted_ensemble.save(path)
     loaded = EnsembleScorer.load(path)
+    assert loaded.peak_params == fitted_ensemble.peak_params
     pd.testing.assert_frame_equal(loaded.predict(toy), fitted_ensemble.predict(toy))
+
+
+def test_lexicon_peak_order_stat_reduces_length_inflation():
+    """Debiased top-k lexicon_peak lowers the expected gap between short and long texts."""
+    rng = np.random.default_rng(42)
+    words = [f"w{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(200)]
+    norms = pd.DataFrame(
+        {"valence": np.full(200, 5.0), "arousal": rng.normal(5.0, 1.0, 200)},
+        index=words,
+    )
+    scorer = LexiconScorer(norms, "synth")
+    short = pd.Series([" ".join(rng.choice(words, 4)) for _ in range(150)])
+    long = pd.Series([" ".join(rng.choice(words, 80)) for _ in range(150)])
+    raw_gap = lexicon_peak(scorer, long, top_k=3).mean() - lexicon_peak(scorer, short, top_k=3).mean()
+    deb_gap = (lexicon_peak(scorer, long, top_k=3, within_std=1.0).mean()
+               - lexicon_peak(scorer, short, top_k=3, within_std=1.0).mean())
+    assert raw_gap > 0.5
+    assert abs(deb_gap) < abs(raw_gap) / 3
+
+
+def test_nrc_peak_handles_single_hit_without_zero_std_drop(fitted_ensemble, toy):
+    """A speech with 1 NRC hit (std=0) gets shrunk std instead of collapsing to its mean."""
+    short = toy.iloc[:2].copy()
+    short["nrc_hit_count_log"] = np.log1p([1, 1])
+    short["nrc_A_std"] = 0.0
+    comps = fitted_ensemble.components(short)
+    arousal = config.TARGETS[1]
+    assert (comps["nrc_peak"][arousal] > short["nrc_A_mean"]).all()

@@ -12,8 +12,11 @@ averaged, then mapped back to the NRC 0-1 scale:
 - `fan`      : FAN word norms on the raw French text (Assemblee, Senat), only when at least
                one word is matched (FAN covers few words);
 - `nrc_peak` (arousal only): upper tail of the NRC arousal scores of the speech
-  (mean + 1.28 sd, i.e. about the 90th percentile under normality);
-- `lex_peak` (arousal only): mean of the 15 % most activating Warriner / FAN words.
+  (mean + 1.28 sd, i.e. about the 90th percentile under normality), with small-sample
+  unbiasing and empirical-Bayes shrinkage of the within-speech std;
+- `lex_peak` (arousal only): mean of the most activating Warriner / FAN words, debiased for
+  sample size by subtracting the expected normal order-statistic excess (Blom approximation)
+  using the within-speech arousal std learned on unlabeled train speeches.
 Text components (`emobank`, `warriner`, `fan`) are scored on chunks of about `chunk_words`
 words cut at sentence ends, then averaged with weights equal to the chunk length, which
 mirrors the "chunks weighted mean" construction of the target and avoids diluting the
@@ -32,14 +35,16 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 import joblib
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 from hparis import config
 from hparis.benchmarks import LexiconScorer, load_fan, load_warriner, tokenize
-from hparis.lexicon import AXES, NEEDED_COLS, NRCShrinkage
+from hparis.lexicon import AXES, NEEDED_COLS, NRCShrinkage, nrc_hits
 
 ENSEMBLE_FILE = config.MODELS_DIR / "ensemble.joblib"
 ENGLISH = {"uk_commons", "us_congress"}
@@ -47,7 +52,8 @@ FRENCH = {"assemblee", "senat"}
 AXIS_NAMES = {config.TARGETS[0]: "valence", config.TARGETS[1]: "arousal"}
 COLUMNS = [config.ID_COL, config.TEXT_COL, *NEEDED_COLS]
 SENTENCE_END = r"(?<=[.!?;:])\s+"
-PEAK_SHARE = 0.15   # share of the most activating words used for `lex_peak`
+PEAK_SHARE = 0.15   # share of the most activating words used for raw `lex_peak`
+PEAK_TOP_K = 3      # fixed top-k words used for order-statistic-debiased `lex_peak`
 NRC_PEAK_Z = 1.28   # about the 90th percentile of a normal distribution
 
 
@@ -84,14 +90,70 @@ def weighted_by_doc(chunks: pd.DataFrame, values: pd.Series, weights: pd.Series)
     return (num / den).where(den > 0)
 
 
-def lexicon_peak(scorer: LexiconScorer, texts: pd.Series, share: float = PEAK_SHARE) -> pd.Series:
-    """Mean arousal of the `share` most activating matched words of each text (NaN if none)."""
+@lru_cache(maxsize=4096)
+def _expected_top_z(m: int, k: int) -> float:
+    """Expected mean of the top `k` standard normal order statistics out of `m` (Blom)."""
+    idx = np.arange(m - k + 1, m + 1, dtype=float)
+    return float(norm.ppf((idx - 0.375) / (m + 0.25)).mean())
+
+
+def _within_speech_std(scorer: LexiconScorer, texts: pd.Series) -> float:
+    """Mean within-speech word arousal std across speeches with at least 2 matched words."""
+    table = scorer.norms["arousal"]
+    stds = []
+    for text in texts.fillna(""):
+        vals = [table[tok] for tok in tokenize(text) if tok in table]
+        if len(vals) >= 2:
+            stds.append(float(np.std(vals, ddof=1)))
+    return float(np.mean(stds)) if stds else 0.0
+
+
+def _unbias_nrc_std(std: np.ndarray, hits: np.ndarray, fallback: float) -> np.ndarray:
+    """Unbias ddof=0 sample std via sqrt(n/(n-1)) / c4(n) for hits >= 2."""
+    n = np.maximum(hits, 2.0)
+    c4 = 1.0 - 1.0 / (4.0 * n) - 7.0 / (32.0 * n**2)
+    return np.where(hits >= 2, std * np.sqrt(n / (n - 1.0)) / c4, fallback)
+
+
+def _fit_nrc_std_eb(df: pd.DataFrame) -> tuple[float, float]:
+    """Method-of-moments empirical-Bayes (mu_std, k_std) for NRC arousal within-speech std."""
+    _, std_col = AXES[config.TARGETS[1]]
+    hits = nrc_hits(df)
+    mask = hits >= 2
+    if not mask.any():
+        return 0.0, 0.0
+    n2 = hits[mask]
+    s_unb = _unbias_nrc_std(df.loc[mask, std_col].to_numpy(dtype=float), n2, 0.0)
+    mu_s = float(np.mean(s_unb))
+    obs_var = float(np.var(s_unb))
+    if obs_var <= 0.0:
+        return mu_s, 0.0
+    noise_var = float(np.mean((mu_s**2) / (2.0 * (n2 - 1.0))))
+    tau2 = max(obs_var - noise_var, 0.05 * obs_var)
+    return mu_s, float((mu_s**2 / 2.0) / tau2)
+
+
+def lexicon_peak(scorer: LexiconScorer, texts: pd.Series, share: float = PEAK_SHARE,
+                 top_k: int | None = None, within_std: float = 0.0) -> pd.Series:
+    """Mean arousal of the most activating matched words of each text (NaN if none).
+
+    When `top_k` is given, takes the `min(m, top_k)` highest words instead of `share * m`.
+    When `within_std > 0`, subtracts `within_std * E[mean of top-k Z_(i:m)]` so the score
+    does not inflate mechanically with the number of matched words `m`.
+    """
     table = scorer.norms["arousal"]
     out = []
     for text in texts.fillna(""):
         values = np.sort([table[tok] for tok in tokenize(text) if tok in table])[::-1]
-        top = max(1, int(np.ceil(share * len(values))))
-        out.append(float(values[:top].mean()) if len(values) else np.nan)
+        m = len(values)
+        if not m:
+            out.append(np.nan)
+            continue
+        k = min(m, top_k) if top_k is not None else max(1, int(np.ceil(share * m)))
+        val = float(values[:k].mean())
+        if within_std > 0.0:
+            val -= within_std * _expected_top_z(m, k)
+        out.append(val)
     return pd.Series(out, index=texts.index)
 
 
@@ -113,8 +175,10 @@ class EnsembleScorer:
     warriner: LexiconScorer | None = None
     fan: LexiconScorer | None = None
     stats: dict = field(default_factory=dict)
+    peak_params: dict = field(default_factory=dict)
     chunk_words: int = 50
     arousal_peaks: bool = True
+    debias_peaks: bool = True
 
     def _chunked_model(self, text: pd.Series) -> pd.DataFrame:
         """EmoBank model on chunks, length-weighted back to one score per speech."""
@@ -148,17 +212,46 @@ class EnsembleScorer:
             arousal = config.TARGETS[1]
             mean_col, std_col = AXES[arousal]
             out["nrc_peak"] = empty.copy()
-            out["nrc_peak"][arousal] = df[mean_col] + NRC_PEAK_Z * df[std_col]
+            if self.debias_peaks and "nrc_mu_std" in self.peak_params:
+                mu_s = self.peak_params["nrc_mu_std"]
+                k_s = self.peak_params["nrc_k_std"]
+                hits = nrc_hits(df)
+                s_unb = _unbias_nrc_std(df[std_col].to_numpy(dtype=float), hits, mu_s)
+                w = np.maximum(hits - 1.0, 0.0)
+                shrunk_std = (w * s_unb + k_s * mu_s) / (w + k_s) if k_s > 0.0 else s_unb
+                out["nrc_peak"][arousal] = df[mean_col].to_numpy(dtype=float) + NRC_PEAK_Z * shrunk_std
+            else:
+                out["nrc_peak"][arousal] = df[mean_col] + NRC_PEAK_Z * df[std_col]
             out["lex_peak"] = empty.copy()
+            top_k = PEAK_TOP_K if self.debias_peaks else None
             if en.any():
-                out["lex_peak"].loc[en, arousal] = lexicon_peak(self.warriner, text[en])
+                sig_en = self.peak_params.get("warriner_std", 0.0) if self.debias_peaks else 0.0
+                out["lex_peak"].loc[en, arousal] = lexicon_peak(
+                    self.warriner, text[en], top_k=top_k, within_std=sig_en,
+                )
             if fr.any():
-                out["lex_peak"].loc[fr, arousal] = lexicon_peak(self.fan, text[fr])
+                sig_fr = self.peak_params.get("fan_std", 0.0) if self.debias_peaks else 0.0
+                out["lex_peak"].loc[fr, arousal] = lexicon_peak(
+                    self.fan, text[fr], top_k=top_k, within_std=sig_fr,
+                )
         return out
 
     def fit(self, df: pd.DataFrame) -> EnsembleScorer:
-        """Fit NRC shrinkage and the per-component mean/std on unlabeled speeches."""
+        """Fit NRC shrinkage, peak debiasing params and component mean/std on unlabeled speeches."""
         self.nrc.fit(df)
+        self.peak_params = {}
+        if self.arousal_peaks and self.debias_peaks:
+            lang = _language(df)
+            text = df[config.TEXT_COL].fillna("").astype(str)
+            mu_s, k_s = _fit_nrc_std_eb(df)
+            self.peak_params = {
+                "nrc_mu_std": mu_s,
+                "nrc_k_std": k_s,
+                "warriner_std": _within_speech_std(self.warriner, text[lang == "en"])
+                if self.warriner is not None and (lang == "en").any() else 0.0,
+                "fan_std": _within_speech_std(self.fan, text[lang == "fr"])
+                if self.fan is not None and (lang == "fr").any() else 0.0,
+            }
         comps = self.components(df)
         self.stats = {name: {t: (float(c[t].mean()), float(c[t].std())) for t in config.TARGETS}
                       for name, c in comps.items()}
@@ -190,13 +283,15 @@ class EnsembleScorer:
         return joblib.load(path)
 
 
-def build_default(chunk_words: int = 50, arousal_peaks: bool = True) -> EnsembleScorer:
+def build_default(chunk_words: int = 50, arousal_peaks: bool = True,
+                  debias_peaks: bool = True) -> EnsembleScorer:
     """Ensemble wired with the EmoBank model and the Warriner / FAN tables."""
     from hparis.emobank import MODEL_FILE
 
     return EnsembleScorer(emobank_model=joblib.load(MODEL_FILE)["model"],
                           warriner=load_warriner(), fan=load_fan(),
-                          chunk_words=chunk_words, arousal_peaks=arousal_peaks)
+                          chunk_words=chunk_words, arousal_peaks=arousal_peaks,
+                          debias_peaks=debias_peaks)
 
 
 def sample_train(per_source: int, columns: list[str] | None = None,
