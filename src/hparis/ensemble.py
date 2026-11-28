@@ -9,6 +9,7 @@ averaged, then mapped back to the NRC 0-1 scale:
 - `nrc`      : NRC shrinkage (`lexicon.NRCShrinkage`), available for every speech;
 - `emobank`  : TF-IDF + Ridge trained on EmoBank, English speeches only (UK, US);
 - `warriner` : Warriner word norms on the raw English text (UK, US);
+- `vader` : VADER sentence scores on the raw English text (UK, US), see `hparis.vader`;
 - `fan`      : FAN word norms on the raw French text (Assemblee, Senat), only when at least
                one word is matched (FAN covers few words);
 - `nrc_peak` (arousal only): upper tail of the NRC arousal scores of the speech
@@ -179,6 +180,9 @@ class EnsembleScorer:
     chunk_words: int = 50
     arousal_peaks: bool = True
     debias_peaks: bool = True
+    vader: object = None  # hparis.vader.VaderScorer, English sentence-level valence/arousal
+    vader_chunk_words: int = 1  # 1 = one sentence per chunk (VADER is a sentence scorer)
+    output_scale: dict = field(default_factory=dict)  # {target: (mean, std)} override
 
     def _chunked_model(self, text: pd.Series) -> pd.DataFrame:
         """EmoBank model on chunks, length-weighted back to one score per speech."""
@@ -195,6 +199,13 @@ class EnsembleScorer:
         return pd.DataFrame({t: weighted_by_doc(chunks, s[axis], weight)
                              for t, axis in AXIS_NAMES.items()}).reindex(text.index)
 
+    def _chunked_vader(self, text: pd.Series) -> pd.DataFrame:
+        """VADER on sentences, length-weighted back to one score per speech."""
+        chunks = chunk_texts(text, self.vader_chunk_words)
+        s = self.vader.score_sentences(chunks["text"])
+        return pd.DataFrame({t: weighted_by_doc(chunks, s[axis], chunks["n_words"])
+                             for t, axis in AXIS_NAMES.items()}).reindex(text.index)
+
     def components(self, df: pd.DataFrame) -> dict[str, pd.DataFrame]:
         """Raw component scores; NaN where a component does not apply to a speech."""
         lang = _language(df)
@@ -206,6 +217,9 @@ class EnsembleScorer:
         if en.any():
             out["emobank"].loc[en, :] = self._chunked_model(text[en]).to_numpy()
             out["warriner"].loc[en, :] = self._chunked_lexicon(self.warriner, text[en]).to_numpy()
+            if self.vader is not None:
+                out["vader"] = empty.copy()
+                out["vader"].loc[en, :] = self._chunked_vader(text[en]).to_numpy()
         if fr.any():
             out["fan"].loc[fr, :] = self._chunked_lexicon(self.fan, text[fr]).to_numpy()
         if self.arousal_peaks:
@@ -269,7 +283,7 @@ class EnsembleScorer:
                            for n, c in comps.items()
                            if n in self.stats and np.isfinite(self.stats[n][t][1])], axis=1)
             mean_z = z.mean(axis=1, skipna=True)  # nrc is never missing
-            mu, sd = self.stats["output"][t]
+            mu, sd = self.output_scale.get(t, self.stats["output"][t])
             out[t] = (mu + sd * mean_z).clip(0.0, 1.0)
         return pd.DataFrame(out, index=df.index)
 
@@ -284,14 +298,16 @@ class EnsembleScorer:
 
 
 def build_default(chunk_words: int = 50, arousal_peaks: bool = True,
-                  debias_peaks: bool = True) -> EnsembleScorer:
-    """Ensemble wired with the EmoBank model and the Warriner / FAN tables."""
+                  debias_peaks: bool = True, use_vader: bool = True) -> EnsembleScorer:
+    """Ensemble wired with the EmoBank model, the Warriner / FAN tables and VADER."""
     from hparis.emobank import MODEL_FILE
+    from hparis.vader import VaderScorer
 
     return EnsembleScorer(emobank_model=joblib.load(MODEL_FILE)["model"],
                           warriner=load_warriner(), fan=load_fan(),
                           chunk_words=chunk_words, arousal_peaks=arousal_peaks,
-                          debias_peaks=debias_peaks)
+                          debias_peaks=debias_peaks,
+                          vader=VaderScorer() if use_vader else None)
 
 
 def sample_train(per_source: int, columns: list[str] | None = None,
