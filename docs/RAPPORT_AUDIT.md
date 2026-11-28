@@ -3,6 +3,9 @@
 *28/11 · à partir de [DATA_AUDIT.md](DATA_AUDIT.md) et du notebook
 [ds_data_audit.ipynb](../notebooks/01_eda/ds_data_audit.ipynb). Les **hypothèses** sont signalées comme telles.*
 
+> Les conséquences sur les données (dates, langue, valeurs par défaut 0,5, colonnes autorisées, doublons) sont appliquées
+> par `make preprocess` : voir [PREPROCESSING.md](PREPROCESSING.md).
+
 ## En bref
 
 1. **Il n'y a pas de cibles d'entraînement.** On estime valence et arousal sans étiquettes, et seul le leaderboard
