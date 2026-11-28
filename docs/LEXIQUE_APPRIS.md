@@ -99,8 +99,26 @@ moyenne et même écart-type que la moyenne NRC brute sur les discours du test q
 - Si les écarts entre les 3 sont faibles, le classement compte peu face à la calibration : il faudra alors obtenir
   l'échelle des cibles auprès des organisateurs.
 
+## Ce que montre l'analyse des 3 fichiers
+
+Notebook : [notebooks/04_nlp/ds_textlex_analysis.ipynb](../notebooks/04_nlp/ds_textlex_analysis.ipynb) (lot du 28/11, test).
+
+- **Discours courts.** Le lexique appris ne les lisse pas : sur les discours de 0 à 2 mots NRC, il est aussi dispersé
+  que NRC brut (écart-type d'environ 0,17 en valence, une fois calibré). Il leur donne des scores aussi marqués,
+  calculés à partir de leurs mots. Seul le shrinkage les resserre.
+- **Formules répétées** (7,7 % du test). NRC brut et le lexique appris leur donnent des scores extrêmes (valence
+  moyenne 0,60 et 0,65, écart-type environ 0,17), le shrinkage non (0,56). Leur traitement pèsera dans le résultat.
+- **Shrinkage et parlements.** Très resserré à l'intérieur de chaque parlement, le shrinkage est fortement étiré par la
+  calibration globale, ce qui **amplifie les écarts entre parlements** (valence moyenne de 0,53 au Sénat contre 0,60 au
+  Congrès, au lieu de 0,55 à 0,58 pour NRC brut). Il donne aussi deux scores différents à une même formule selon le
+  parlement : 13,6 % des groupes de copies du test, contre 0,5 % pour NRC brut et 0,01 % pour le lexique appris. Son score
+  au leaderboard mesurera donc surtout si la cible a de tels écarts entre parlements.
+
 ## Limites
 
+- Le lexique appris **apprend aussi des mots thématiques** : *opposition*, *tax* (valence basse), *nucléaire*,
+  *président* (arousal haut). Ils reflètent les sujets associés à des mots émotionnels, pas une émotion. À signaler dans
+  le dossier de méthodologie, en particulier pour *opposition* (risque de biais politique).
 - Le lexique appris **hérite des biais de NRC**. Par exemple, des termes de procédure (« défendu », « défavorable »,
   « retiré ») sont classés négatifs : c'est l'avis de NRC sur leur traduction, pas forcément une émotion.
 - Le filtre des noms est une heuristique. Il retire aussi des mots institutionnels écrits avec une majuscule
