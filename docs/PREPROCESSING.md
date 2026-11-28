@@ -104,7 +104,6 @@ défaut. Le prétraitement ajoute un indicateur 0/1 et laisse la valeur intacte.
 ## Étape 3 : colonnes autorisées comme entrées
 
 **Problème (audit et décisions d'équipe).** Certaines colonnes ne doivent pas entrer dans un modèle :
-- **GloVe** (50 colonnes) : exclues par décision d'équipe, par prudence vis-à-vis de la règle « pas de modèle pré-entraîné » ;
 - **réactions du public** (6 colonnes : rires, applaudissements, interruptions, crochets) : elles décrivent la salle, pas
   l'orateur, et sont réservées à la validation des scores. Elles sont aussi très déséquilibrées entre parlements :
   96 % des applaudissements viennent de l'Assemblée, 89 % des crochets du Congrès ;
@@ -112,7 +111,11 @@ défaut. Le prétraitement ajoute un indicateur 0/1 et laisse la valeur intacte.
 
 **Ce qui est fait.** `hparis.columns` (écrit par Ayoub, branche `feat/columns-groups`, avec la copie exacte en plus) :
 `excluded_columns(df)` liste les colonnes interdites, et `allowed_numeric_columns(df)` donne les entrées autorisées.
-Sur les fichiers prétraités, on obtient 169 colonnes, indicateurs de l'étape 2 compris.
+Sur les fichiers prétraités, on obtient 219 colonnes, indicateurs de l'étape 2 et GloVe compris.
+
+**GloVe (50 colonnes `glove_mean_*`) : autorisées depuis le 28/11.** Elles avaient d'abord été exclues par prudence
+(27/11). Elles sont réintégrées : ce sont des colonnes calculées et fournies par les organisateurs dans le jeu de
+données, et nous ne téléchargeons ni n'exécutons nous-mêmes aucun modèle pré-entraîné (Art. 7).
 
 Les 10 paires très corrélées (|r| > 0,98) ne sont **pas** retirées : les arbres les supportent, et on pourra les retirer
 plus tard pour les modèles linéaires.
