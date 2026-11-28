@@ -1,5 +1,6 @@
 # --- Data & artefacts (too big for git: share via drive) ---
 data/raw/
+data/external/
 data/processed/*
 !data/processed/.gitkeep
 models/*
