@@ -1,4 +1,4 @@
-.PHONY: setup parquet preprocess baseline submit test lint
+.PHONY: setup parquet preprocess baseline submit test lint emobank affect
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
@@ -20,3 +20,9 @@ test:
 
 lint:
 	.venv/bin/ruff check src tests scripts
+
+emobank:        ## EmoBank teacher (TF-IDF + Ridge, from scratch); needs data/external/emobank/emobank.csv
+	.venv/bin/python -m hparis.emobank train
+
+affect:         ## human-anchored affect transfer -> submissions/affect_*.csv (docs/AFFECT_TRANSFER.md)
+	.venv/bin/python scripts/affect_transfer.py
