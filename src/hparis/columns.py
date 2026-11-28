@@ -4,9 +4,11 @@
 # Hi ! PARIS Center.
 """Column audit: which provided columns may be used as model inputs.
 
-Team decisions (27/11):
+Team decisions:
 - NRC VAD columns (`nrc_*`, `ctx_*`) are allowed: human-annotated lexicon, provided with the data.
-- GloVe columns (`glove_mean_*`) are excluded: pretrained vectors.
+- GloVe columns (`glove_mean_*`) are allowed (decision of 28/11, replacing the exclusion of
+  27/11): they are columns computed and provided by the organisers in the dataset; we do not
+  download or run any pretrained model ourselves (contest rules, Art. 7).
 - Audience-reaction columns are excluded as *inputs*: they describe how the chamber reacted
   (applause, laughter, interruptions, bracketed stage directions), not what the speaker said.
   They stay available as an *external validation criterion* (see `validity.py`).
@@ -18,7 +20,7 @@ import pandas as pd
 
 from hparis import config
 
-GLOVE_PREFIX = "glove_mean_"
+GLOVE_PREFIX = "glove_mean_"  # 50 provided columns, allowed since 28/11
 
 REACTION_COLS = [
     "interruption_cue_present",
@@ -35,10 +37,9 @@ DUPLICATE_COLS = ["ctx_high_arousal_fraction"]
 
 def excluded_columns(df: pd.DataFrame) -> list[str]:
     """Columns of `df` that must never be used as model inputs."""
-    glove = [c for c in df.columns if c.startswith(GLOVE_PREFIX)]
     reactions = [c for c in REACTION_COLS if c in df.columns]
     duplicates = [c for c in DUPLICATE_COLS if c in df.columns]
-    return glove + reactions + duplicates
+    return reactions + duplicates
 
 
 def allowed_numeric_columns(df: pd.DataFrame) -> list[str]:
