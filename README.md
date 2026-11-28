@@ -45,7 +45,8 @@ Feature families: `log_n_*` / punctuation (style), `nrc_V/A/D_*` (emotion lexico
 
 ## Preprocessing (`make preprocess`)
 Load the result with `load(config.TRAIN_PREP)` (same for `TEST_PREP` and `ITALIA_PREP`). Nothing is removed and
-no provided value is changed: the columns below are **added**. Why each one is needed: [docs/RAPPORT_AUDIT.md](docs/RAPPORT_AUDIT.md).
+no provided value is changed: the columns below are **added**. Full documentation (in French: why each step, rules,
+figures, how to use the flags): [docs/PREPROCESSING.md](docs/PREPROCESSING.md).
 
 | Column(s) | Meaning |
 |---|---|
@@ -66,7 +67,7 @@ notebooks/        01_eda · 02_features · 03_models · 04_nlp   (name files <in
 scripts/          one-off utilities
 tests/            smoke tests (run before every PR)
 models/ submissions/ data/   (gitignored)
-docs/             sprint plan · problem statement · data audit
+docs/             sprint plan · problem statement · data audit · preprocessing
 ```
 
 ## Git workflow
