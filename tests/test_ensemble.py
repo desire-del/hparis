@@ -9,7 +9,7 @@ import pytest
 
 from hparis import config
 from hparis.benchmarks import LexiconScorer
-from hparis.ensemble import EnsembleScorer
+from hparis.ensemble import EnsembleScorer, lexicon_peak
 
 
 class FakeEmoBank:
@@ -92,20 +92,22 @@ def test_predict_returns_targets_in_unit_interval_without_nan(fitted_ensemble, t
 
 
 def test_without_source_uses_only_nrc(fitted_ensemble, toy):
-    """A dataset without `source` (Italy) falls back to NRC only."""
+    """A dataset without `source` (Italy) falls back to the NRC-based components only.
+
+    Valence comes from `nrc` alone; arousal from `nrc` and its upper tail `nrc_peak`.
+    """
     italy = toy.drop(columns="source")
     comps = fitted_ensemble.components(italy)
     assert comps["nrc"].notna().all().all()
-    assert comps["emobank"].isna().all().all()
-    assert comps["warriner"].isna().all().all()
-    assert comps["fan"].isna().all().all()
+    for name in ("emobank", "warriner", "fan", "lex_peak"):
+        assert comps[name].isna().all().all()
     pred = fitted_ensemble.predict(italy)
     assert pred.notna().all().all()
-    for target in config.TARGETS:
-        nrc_mu, nrc_sd = fitted_ensemble.stats["nrc"][target]
-        out_mu, out_sd = fitted_ensemble.stats["output"][target]
-        expected = (out_mu + out_sd * (comps["nrc"][target] - nrc_mu) / nrc_sd).clip(0.0, 1.0)
-        np.testing.assert_allclose(pred[target], expected)
+    out_mu, out_sd = fitted_ensemble.stats["output"][config.TARGETS[0]]
+    nrc_mu, nrc_sd = fitted_ensemble.stats["nrc"][config.TARGETS[0]]
+    expected = (out_mu + out_sd * (comps["nrc"][config.TARGETS[0]] - nrc_mu) / nrc_sd)
+    np.testing.assert_allclose(pred[config.TARGETS[0]], expected.clip(0.0, 1.0))
+    assert comps["nrc_peak"][config.TARGETS[1]].notna().all()
 
 
 def test_save_and_load_round_trip(fitted_ensemble, toy, tmp_path):
@@ -113,4 +115,33 @@ def test_save_and_load_round_trip(fitted_ensemble, toy, tmp_path):
     path = tmp_path / "ensemble.joblib"
     fitted_ensemble.save(path)
     loaded = EnsembleScorer.load(path)
+    assert loaded.peak_params == fitted_ensemble.peak_params
     pd.testing.assert_frame_equal(loaded.predict(toy), fitted_ensemble.predict(toy))
+
+
+def test_lexicon_peak_order_stat_reduces_length_inflation():
+    """Debiased top-k lexicon_peak lowers the expected gap between short and long texts."""
+    rng = np.random.default_rng(42)
+    words = [f"w{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(200)]
+    norms = pd.DataFrame(
+        {"valence": np.full(200, 5.0), "arousal": rng.normal(5.0, 1.0, 200)},
+        index=words,
+    )
+    scorer = LexiconScorer(norms, "synth")
+    short = pd.Series([" ".join(rng.choice(words, 4)) for _ in range(150)])
+    long = pd.Series([" ".join(rng.choice(words, 80)) for _ in range(150)])
+    raw_gap = lexicon_peak(scorer, long, top_k=3).mean() - lexicon_peak(scorer, short, top_k=3).mean()
+    deb_gap = (lexicon_peak(scorer, long, top_k=3, within_std=1.0).mean()
+               - lexicon_peak(scorer, short, top_k=3, within_std=1.0).mean())
+    assert raw_gap > 0.5
+    assert abs(deb_gap) < abs(raw_gap) / 3
+
+
+def test_nrc_peak_handles_single_hit_without_zero_std_drop(fitted_ensemble, toy):
+    """A speech with 1 NRC hit (std=0) gets shrunk std instead of collapsing to its mean."""
+    short = toy.iloc[:2].copy()
+    short["nrc_hit_count_log"] = np.log1p([1, 1])
+    short["nrc_A_std"] = 0.0
+    comps = fitted_ensemble.components(short)
+    arousal = config.TARGETS[1]
+    assert (comps["nrc_peak"][arousal] > short["nrc_A_mean"]).all()
