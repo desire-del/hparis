@@ -8,6 +8,8 @@ PYTHONPATH=src python scripts/audit_data.py --adversarial
 ```
 
 Le script n'affiche que des agrégats, jamais de texte d'intervention (règlement, Art. 7 bis et 13).
+Version interactive avec graphiques : [notebooks/01_eda/ds_data_audit.ipynb](../notebooks/01_eda/ds_data_audit.ipynb)
+(tableau des contrôles automatiques en [section 7](#7-contrôles-automatiques-notebook)).
 Formalisation du problème : [PROBLEM.md](PROBLEM.md).
 
 ## Résumé
@@ -122,3 +124,46 @@ Le test de Kolmogorov-Smirnov par feature confirme : écart maximal de 0,05 entr
 | P4 (tabulaire) | baseline LightGBM avec `make_folds` ; scores par parlement |
 | P5 (NLP) | TF-IDF mots et caractères **par langue** (FR / EN), entraîné de zéro |
 | P6 (évaluation) | toujours comparer avec la CV groupée ; documenter les biais (traduction, textes courts, Italia) pour le document méthodologique |
+
+## 7. Contrôles automatiques (notebook)
+
+Synthèse produite par [notebooks/01_eda/ds_data_audit.ipynb](../notebooks/01_eda/ds_data_audit.ipynb)
+le 28/11, sur les fichiers complets, avec `RUN_ADVERSARIAL = True`. Résultat : **15 ✅ / 10 ⚠️**.
+Un ⚠️ signale un point à connaître, pas forcément une erreur.
+
+| # | Contrôle | Statut | Détail |
+|---|---|---|---|
+| 1 | ids train uniques et contigus | ✅ | 0 → 869 895 |
+| 2 | ids test uniques et contigus | ✅ | 869 896 → 1 242 707 |
+| 3 | aucun id commun train / test | ✅ | |
+| 4 | ids du test = ids du gabarit, même ordre | ✅ | |
+| 5 | `sample_x_test` est un échantillon du test | ⚠️ | c'est un sous-ensemble du **train** : ne pas l'utiliser comme proxy du test |
+| 6 | cibles d'entraînement disponibles | ⚠️ | aucun `y_train` dans le paquet officiel |
+| 7 | gabarit de soumission rempli de zéros | ✅ | le fichier ne contient aucune information sur les cibles |
+| 8 | split stratifié par parlement (25 % chacun) | ✅ | |
+| 9 | dates toutes valides | ⚠️ | 3 invalides dans le train, 3 dans le test (ex. mois `00`) |
+| 10 | même distribution des années (split non temporel) | ✅ | écart max 0,001 pt |
+| 11 | toutes les features sont documentées | ✅ | |
+| 12 | aucune valeur manquante ni infinie | ✅ | NaN = 0, inf = 0 |
+| 13 | bornes déclarées respectées | ✅ | 129 colonnes bornées vérifiées |
+| 14 | aucune colonne constante | ✅ | |
+| 15 | aucune colonne quasi constante (≥ 99 % d'une valeur) | ⚠️ | `native_laughter_cue` (99,95 %), `native_interruption_cue` (99,95 %), `native_applause_cue` (99,75 %), `interruption_cue_present` (99,60 %), `native_square_bracket_density` (99,15 %) |
+| 16 | aucune colonne en double | ⚠️ | `nrc_A_fraction_above_060` = `ctx_high_arousal_fraction` |
+| 17 | peu de textes dupliqués dans le train | ⚠️ | 21,5 % des lignes |
+| 18 | un même texte a toujours les mêmes features | ⚠️ | 0,12 % des groupes de copies ont des features différentes |
+| 19 | aucun texte du test n'est dans le train (split groupé par texte) | ✅ | exact : 0,00 % |
+| 20 | aucun quasi-doublon test / train | ⚠️ | 7,4 % des lignes du test après normalisation casse et ponctuation |
+| 21 | `make_folds` élimine la fuite | ✅ | 0 % de fuite, contre 21,0 % avec un `KFold` classique |
+| 22 | train mélangé (pas trié) | ⚠️ | 4 blocs de parlement ; les 100 000 premières lignes viennent toutes de l'Assemblée |
+| 23 | pas de dérive train / test | ✅ | KS max 0,051 |
+| 24 | Italia comparable au train | ⚠️ | KS max 0,56 : autre domaine, toute application est une extrapolation |
+| 25 | train et test indiscernables (textes distincts) | ✅ | AUC adversariale 0,505 |
+
+**Ce que le notebook ajoute aux sections 1 à 6**
+- **Fuite chiffrée** (n° 21) : avec un `KFold` classique, 21,0 % des lignes de validation ont leur texte exact
+  dans les folds d'entraînement. Avec `make_folds`, 0 %.
+- **Copies incohérentes** (n° 18) : pour 0,12 % des groupes de textes dupliqués, les copies n'ont pas toutes
+  les mêmes features. Cause inconnue, à investiguer (traduction différente ? recalcul ?).
+- **Textes partagés entre parlements** : 2 614 des 18 169 groupes de textes dupliqués (14,4 %) apparaissent
+  dans plusieurs parlements, la quasi-totalité (> 99,9 %) entre l'Assemblée et le Sénat (même langue, mêmes
+  formules procédurales).
