@@ -22,7 +22,7 @@ from hparis.data import load
 from hparis.lexicon import METHODS, NEEDED_COLS, NRCShrinkage
 from hparis.unsup_fit import PARAMS_FILE
 
-CHOICES = sorted([*METHODS, "ensemble"])
+CHOICES = sorted([*METHODS, "ensemble", "distant", "distant_combo"])
 
 
 def build_model(method: str, params_path: Path):
@@ -31,13 +31,23 @@ def build_model(method: str, params_path: Path):
         from hparis.ensemble import EnsembleScorer
 
         return EnsembleScorer.load()
+    if method == "distant":
+        from hparis.distant import DistantStudent
+
+        return DistantStudent.load()
+    if method == "distant_combo":
+        from hparis.distant import DistantCombo
+
+        return DistantCombo.load()
     if method == "shrink":
         return NRCShrinkage.load(params_path)
     return METHODS[method]()
 
 
-def needed_columns(method: str) -> list[str]:
-    """Columns to read: the ensemble also reads the speech text."""
+def needed_columns(method: str, model=None) -> list[str] | None:
+    """Columns to read: ensemble reads text; distant models also read their numeric inputs."""
+    if method in ("distant", "distant_combo"):
+        return model.needed_columns() if model is not None else None
     extra = [config.TEXT_COL] if method == "ensemble" else []
     return [config.ID_COL, *NEEDED_COLS, *extra]
 
@@ -69,7 +79,7 @@ def main() -> None:
 
     start = time.perf_counter()
     model = build_model(args.method, args.params)
-    df = load(args.name, columns=needed_columns(args.method), nrows=args.nrows)
+    df = load(args.name, columns=needed_columns(args.method, model), nrows=args.nrows)
     sub = to_submission(df[config.ID_COL], model.predict(df))
     if args.name == config.TEST_FILE and args.nrows is None:
         check_against_template(sub)
