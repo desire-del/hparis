@@ -1,10 +1,13 @@
-.PHONY: setup parquet baseline submit test lint
+.PHONY: setup parquet preprocess baseline submit test lint
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
 
 parquet:        ## convert raw CSVs to parquet (much faster to load)
 	.venv/bin/python scripts/convert_to_parquet.py
+
+preprocess:     ## add date/lang, 0.5-fallback flags, duplicate keys -> data/processed/*_prep.parquet
+	.venv/bin/python scripts/preprocess.py
 
 baseline:       ## train baseline model with CV
 	.venv/bin/python -m hparis.train --model lgbm --sample 100000

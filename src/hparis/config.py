@@ -14,6 +14,8 @@ SUBMISSIONS_DIR = ROOT / "submissions"
 TRAIN_FILE = "x_train_final"
 TEST_FILE = "x_test_final"
 ITALIA_FILE = "x_Italia"
+# Outputs of `make preprocess` (data/processed/, gitignored): load them with hparis.data.load.
+TRAIN_PREP, TEST_PREP, ITALIA_PREP = (f"{f}_prep" for f in (TRAIN_FILE, TEST_FILE, ITALIA_FILE))
 SUBMISSION_TEMPLATE = DATA_RAW / "y_test_zero.csv"
 # TODO(team): the train targets are NOT in the official package (both zip parts checked on
 # 27/11). Get them from HFactory / the organisers, then set the real file name here.
