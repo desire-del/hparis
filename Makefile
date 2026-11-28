@@ -1,4 +1,4 @@
-.PHONY: setup parquet preprocess baseline submit test lint
+.PHONY: setup parquet preprocess submissions3 baseline submit test lint
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
@@ -20,3 +20,6 @@ test:
 
 lint:
 	.venv/bin/ruff check src tests scripts
+
+submissions3:   ## 3 candidates (NRC raw, shrinkage, learned lexicon), same calibration -> submissions/
+	.venv/bin/python scripts/make_submissions.py

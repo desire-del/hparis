@@ -17,6 +17,7 @@ make setup            # venv + dependencies
 # put the raw files in data/raw/ (shared drive, NOT in git)
 make parquet          # one-off CSV -> parquet conversion (fast loading)
 make preprocess       # one-off: adds the columns below -> data/processed/*_prep.parquet
+make submissions3     # 3 label-free candidates, same calibration (docs/LEXIQUE_APPRIS.md)
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
 ```
@@ -67,7 +68,7 @@ notebooks/        01_eda · 02_features · 03_models · 04_nlp   (name files <in
 scripts/          one-off utilities
 tests/            smoke tests (run before every PR)
 models/ submissions/ data/   (gitignored)
-docs/             sprint plan · problem statement · data audit · preprocessing
+docs/             sprint plan · problem statement · data audit · preprocessing · learned lexicon
 ```
 
 ## Git workflow
