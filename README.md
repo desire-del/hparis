@@ -19,6 +19,7 @@ make parquet          # one-off CSV -> parquet conversion (fast loading)
 make preprocess       # one-off: adds the columns below -> data/processed/*_prep.parquet
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
+make emobank affect   # best label-free candidate so far (CCC V 0.43, A 0.34): docs/AFFECT_TRANSFER.md
 ```
 
 ## Data (`data/raw/`, gitignored: ~3.7 GB)
