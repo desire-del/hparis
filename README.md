@@ -18,6 +18,7 @@ make setup            # venv + dependencies
 make parquet          # one-off CSV -> parquet conversion (fast loading)
 make preprocess       # one-off: adds the columns below -> data/processed/*_prep.parquet
 make submissions3     # 3 label-free candidates, same calibration (docs/LEXIQUE_APPRIS.md)
+make mlar0            # multi-view latent model, diagnostics + 1 candidate (docs/MLAR.md)
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
 ```
@@ -58,7 +59,7 @@ figures, how to use the flags): [docs/PREPROCESSING.md](docs/PREPROCESSING.md).
 | `text_norm`, `n_copies`, `n_copies_norm`, `is_formula` | lowercased text without punctuation; copies over train + test (exact, normalised); 1 for texts repeated ≥ 100 times |
 
 - `hparis.preprocess.mask_defaults(df)` turns the flagged 0.5 fallbacks into `NaN` (for models that handle missing values).
-- `hparis.columns.allowed_numeric_columns(df)` lists the allowed model inputs: no GloVe, no audience reactions, no duplicate column (team decision).
+- `hparis.columns.allowed_numeric_columns(df)` lists the allowed model inputs: no audience reactions, no duplicate column (team decision). The provided GloVe columns are allowed since 28/11.
 
 ## Layout
 
@@ -68,7 +69,7 @@ notebooks/        01_eda · 02_features · 03_models · 04_nlp   (name files <in
 scripts/          one-off utilities
 tests/            smoke tests (run before every PR)
 models/ submissions/ data/   (gitignored)
-docs/             sprint plan · problem statement · data audit · preprocessing · learned lexicon
+docs/             sprint plan · problem statement · data audit · preprocessing · learned lexicon · MLAR
 ```
 
 ## Git workflow

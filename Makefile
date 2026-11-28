@@ -1,4 +1,4 @@
-.PHONY: setup parquet preprocess submissions3 baseline submit test lint
+.PHONY: setup parquet preprocess submissions3 mlar0 baseline submit test lint
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
@@ -23,3 +23,6 @@ lint:
 
 submissions3:   ## 3 candidates (NRC raw, shrinkage, learned lexicon), same calibration -> submissions/
 	.venv/bin/python scripts/make_submissions.py
+
+mlar0:          ## MLAR-0: 3 families, factor weights, diagnostics, 1 candidate (docs/MLAR.md)
+	.venv/bin/python scripts/mlar0.py
