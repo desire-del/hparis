@@ -1,0 +1,57 @@
+{
+ "global": {
+  "0": "Policy argument",
+  "1": "Legislative drafting",
+  "2": "Votes & floor procedure",
+  "3": "Names, places & industry",
+  "4": "Society, education & tributes",
+  "5": "Policy measures & services",
+  "6": "Figures (money, time)",
+  "7": "Debate management",
+  "8": "Institutional business",
+  "9": "Interpersonal exchanges",
+  "10": "Short interjections"
+ },
+ "global_description": {
+  "0": "substantive deliberation: problems, objections, questions on a policy (FR amendements/problème; EN need/ensure/health)",
+  "1": "articles, codes, sections, subordinate legislation",
+  "2": "putting to the vote, unanimous consent, quorum, motions",
+  "3": "proper-name-heavy speeches: FR floor-giving and explanations of vote naming members; EN places, companies, industry (GloVe groups proper nouns)",
+  "4": "youth, schools, women, sport; US tributes ('I rise today to honor')",
+  "5": "content of measures: funding, health, enterprises, pensions",
+  "6": "numbers: millions, billions, taxes, budget balance, and (US) minutes or seconds of floor time yielded (GloVe groups numerals)",
+  "7": "short, meta-level interventions on the debate itself ('je serai bref', 'raises the question')",
+  "8": "sessions, committees, executive communications, Europe",
+  "9": "direct exchanges between members: thanks, replies, interruptions, rebukes",
+  "10": "fewer than 6 words ('Très bien !', 'Favorable.', 'Hear, hear'): no semantic content, kept as its own category"
+ },
+ "local": {
+  "assemblee": {"0": "Amendment presentation", "1": "Substantive debate", "2": "Vote results",
+                "3": "Party groups", "4": "Committee opinions", "5": "Identical amendments",
+                "6": "Additional articles", "7": "Joint discussion", "8": "Grouped amendments",
+                "9": "Public ballot requests", "10": "No topic word", "11": "Short interjection"},
+  "senat": {"0": "Group amendments", "1": "Putting to the vote", "2": "Substantive debate",
+            "3": "Rectified / withdrawn amendments", "4": "Explanations of vote",
+            "5": "Ballot count", "6": "Drafting (alinéas)", "7": "Committee opinions",
+            "8": "General discussion", "9": "Sitting suspended", "10": "No topic word",
+            "11": "Short interjection"},
+  "uk_commons": {"0": "Funding, health & children", "1": "Order & time limits",
+                 "2": "Ministerial questions", "3": "Local government & housing",
+                 "4": "Party politics & elections", "5": "Prime Minister's questions",
+                 "6": "Committee & general matters", "7": "Europe & trade",
+                 "8": "Debate scheduling", "9": "Points raised", "10": "No topic word",
+                 "11": "Short interjection"},
+  "us_congress": {"0": "Unanimous consent requests", "1": "Revise & extend remarks",
+                  "2": "Substantive speeches & tributes", "3": "Yielding minutes",
+                  "4": "Quorum calls", "5": "Motions to table / reconsider",
+                  "6": "Roll-call statements", "7": "Senate consideration", "8": "Yielding a minute",
+                  "9": "Time balance & urging support", "10": "No topic word",
+                  "11": "Short interjection"}
+ },
+ "dict": {
+  "0": "Économie & emploi", "1": "Finances publiques", "2": "Retraites & social",
+  "3": "Immigration & asile", "4": "Europe & souveraineté", "5": "Climat & énergie",
+  "6": "Santé & crise sanitaire", "7": "Institutions & démocratie",
+  "8": "International & défense", "9": "Numérique, IA & info", "10": "No theme term"
+ }
+}

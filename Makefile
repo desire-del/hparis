@@ -1,4 +1,4 @@
-.PHONY: setup parquet preprocess submissions3 mlar0 baseline submit test lint
+.PHONY: setup parquet preprocess submissions3 mlar0 baseline submit test lint task2
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
@@ -26,3 +26,15 @@ submissions3:   ## 3 candidates (NRC raw, shrinkage, learned lexicon), same cali
 
 mlar0:          ## MLAR-0: 3 families, factor weights, diagnostics, 1 candidate (docs/MLAR.md)
 	.venv/bin/python scripts/mlar0.py
+
+task2:          ## Task 2: topics, contextual decomposition, robustness, White Book (docs/TASK2.md)
+	PYTHONPATH=src .venv/bin/python scripts/task2_topics.py compare
+	PYTHONPATH=src .venv/bin/python scripts/task2_topics.py fit
+	PYTHONPATH=src .venv/bin/python scripts/task2_phase1_report.py
+	PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument final
+	PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument final --topics dict --no-figures --n-boot 100
+	for i in m1_affect rank_xview textlex hmvat_T4; do \
+	    PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument $$i --no-figures --n-boot 50; done
+	PYTHONPATH=src .venv/bin/python scripts/task2_phase23_report.py --instrument final
+	PYTHONPATH=src .venv/bin/python scripts/task2_robustness.py
+	PYTHONPATH=src .venv/bin/python scripts/task2_white_book.py

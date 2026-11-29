@@ -19,6 +19,7 @@ make parquet          # one-off CSV -> parquet conversion (fast loading)
 make preprocess       # one-off: adds the columns below -> data/processed/*_prep.parquet
 make submissions3     # 3 label-free candidates, same calibration (docs/LEXIQUE_APPRIS.md)
 make mlar0            # multi-view latent model, diagnostics + 1 candidate (docs/MLAR.md)
+make task2            # Task 2: topics, contextual decomposition, robustness, White Book (docs/TASK2.md)
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
 ```
