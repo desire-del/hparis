@@ -32,7 +32,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from hparis import config
-from hparis.columns import allowed_numeric_columns
+from hparis.columns import GLOVE_PREFIX, allowed_numeric_columns
 from hparis.ensemble import EnsembleScorer
 from hparis.lexicon import NEEDED_COLS, nrc_hits
 
@@ -161,7 +161,10 @@ class DistantStudent:
         """Fit shared preprocessor and one Ridge regressor per axis on teacher pseudo-labels."""
         teacher = teacher or EnsembleScorer.load()
         y_pseudo, weights = pseudo_labels_and_weights(teacher, df)
-        self.numeric_cols = allowed_numeric_columns(df) if self.use_numeric else []
+        # GloVe columns stay out of this student: it was built and validated without them,
+        # before the 28/11 decision that allows them elsewhere (hparis.columns).
+        self.numeric_cols = ([c for c in allowed_numeric_columns(df) if not c.startswith(GLOVE_PREFIX)]
+                             if self.use_numeric else [])
         self.preprocessor = _build_preprocessor(
             self.numeric_cols, self.min_df, self.max_df, self.max_features, self.num_weight
         )

@@ -1,0 +1,403 @@
+{
+ "prevalence": {
+  "Interpersonal exchanges": {
+   "pooled": 14.95,
+   "assemblee": 12.21,
+   "senat": 8.5,
+   "uk_commons": 17.91,
+   "us_congress": 21.19
+  },
+  "Policy measures & services": {
+   "pooled": 12.01,
+   "assemblee": 14.31,
+   "senat": 12.66,
+   "uk_commons": 13.5,
+   "us_congress": 7.55
+  },
+  "Votes & floor procedure": {
+   "pooled": 9.67,
+   "assemblee": 6.91,
+   "senat": 11.24,
+   "uk_commons": 2.56,
+   "us_congress": 17.97
+  },
+  "Institutional business": {
+   "pooled": 9.41,
+   "assemblee": 8.95,
+   "senat": 11.51,
+   "uk_commons": 12.01,
+   "us_congress": 5.16
+  },
+  "Legislative drafting": {
+   "pooled": 9.0,
+   "assemblee": 12.12,
+   "senat": 18.09,
+   "uk_commons": 2.69,
+   "us_congress": 3.11
+  },
+  "Society, education & tributes": {
+   "pooled": 7.89,
+   "assemblee": 3.07,
+   "senat": 1.74,
+   "uk_commons": 13.36,
+   "us_congress": 13.4
+  },
+  "Debate management": {
+   "pooled": 7.28,
+   "assemblee": 4.06,
+   "senat": 3.63,
+   "uk_commons": 14.7,
+   "us_congress": 6.74
+  },
+  "Policy argument": {
+   "pooled": 6.49,
+   "assemblee": 8.27,
+   "senat": 5.58,
+   "uk_commons": 8.71,
+   "us_congress": 3.4
+  },
+  "Figures (money, time)": {
+   "pooled": 6.31,
+   "assemblee": 1.2,
+   "senat": 0.76,
+   "uk_commons": 3.77,
+   "us_congress": 19.52
+  },
+  "Names, places & industry": {
+   "pooled": 5.9,
+   "assemblee": 10.56,
+   "senat": 7.16,
+   "uk_commons": 5.5,
+   "us_congress": 0.4
+  },
+  "Short interjections": {
+   "pooled": 11.08,
+   "assemblee": 18.33,
+   "senat": 19.13,
+   "uk_commons": 5.29,
+   "us_congress": 1.56
+  }
+ },
+ "agenda_jsd_mean_by_pair": {
+  "assemblee-senat": 0.0246,
+  "assemblee-uk_commons": 0.1212,
+  "assemblee-us_congress": 0.229,
+  "senat-uk_commons": 0.1798,
+  "senat-us_congress": 0.2564,
+  "uk_commons-us_congress": 0.1553
+ },
+ "agenda_jsd_slope_decade_2007_2019": {
+  "assemblee-senat": -0.0044,
+  "assemblee-uk_commons": 0.0457,
+  "assemblee-us_congress": 0.0151,
+  "senat-uk_commons": 0.057,
+  "senat-us_congress": 0.0371,
+  "uk_commons-us_congress": 0.0019
+ },
+ "agenda_drift_first_last_4y": {
+  "assemblee": 0.0089,
+  "senat": 0.0317,
+  "uk_commons": 0.0084,
+  "us_congress": 0.0619
+ },
+ "largest_share_changes": {
+  "assemblee": {
+   "Policy argument": 6.0,
+   "Votes & floor procedure": -3.0,
+   "Legislative drafting": 2.5,
+   "Institutional business": -2.4
+  },
+  "senat": {
+   "Policy measures & services": 10.9,
+   "Legislative drafting": -4.8,
+   "Institutional business": 4.1,
+   "Policy argument": 2.8
+  },
+  "uk_commons": {
+   "Society, education & tributes": 3.9,
+   "Interpersonal exchanges": 3.9,
+   "Institutional business": -3.5,
+   "Policy argument": 2.0
+  },
+  "us_congress": {
+   "Society, education & tributes": 21.6,
+   "Interpersonal exchanges": -10.3,
+   "Figures (money, time)": -8.9,
+   "Debate management": -5.6
+  }
+ },
+ "local_to_global": {
+  "Assemb · Amendment presentation": {
+   "Names, places & industry": 0.46,
+   "Institutional business": 0.17
+  },
+  "Assemb · Substantive debate": {
+   "Policy measures & services": 0.26,
+   "Interpersonal exchanges": 0.2
+  },
+  "Assemb · Vote results": {
+   "Legislative drafting": 0.49,
+   "Interpersonal exchanges": 0.11
+  },
+  "Assemb · Party groups": {
+   "Institutional business": 0.35,
+   "Names, places & industry": 0.15
+  },
+  "Assemb · Committee opinions": {
+   "Legislative drafting": 0.34,
+   "Institutional business": 0.19
+  },
+  "Assemb · Identical amendments": {
+   "Votes & floor procedure": 0.3,
+   "Legislative drafting": 0.19
+  },
+  "Assemb · Additional articles": {
+   "Legislative drafting": 0.4,
+   "Votes & floor procedure": 0.2
+  },
+  "Assemb · Joint discussion": {
+   "Institutional business": 0.23,
+   "Legislative drafting": 0.21
+  },
+  "Assemb · Grouped amendments": {
+   "Interpersonal exchanges": 0.33,
+   "Votes & floor procedure": 0.33
+  },
+  "Assemb · Public ballot requests": {
+   "Institutional business": 0.38,
+   "Interpersonal exchanges": 0.14
+  },
+  "Assemb · No topic word": {
+   "Interpersonal exchanges": 0.44,
+   "Policy argument": 0.16
+  },
+  "Assemb · Short interjection": {
+   "Short interjections": 1.0,
+   "Policy measures & services": 0.0
+  },
+  "Sénat · Group amendments": {
+   "Legislative drafting": 0.38,
+   "Institutional business": 0.22
+  },
+  "Sénat · Putting to the vote": {
+   "Votes & floor procedure": 0.89,
+   "Legislative drafting": 0.04
+  },
+  "Sénat · Substantive debate": {
+   "Policy measures & services": 0.27,
+   "Interpersonal exchanges": 0.19
+  },
+  "Sénat · Rectified / withdrawn amendments": {
+   "Legislative drafting": 0.44,
+   "Votes & floor procedure": 0.33
+  },
+  "Sénat · Explanations of vote": {
+   "Institutional business": 0.42,
+   "Names, places & industry": 0.38
+  },
+  "Sénat · Ballot count": {
+   "Votes & floor procedure": 0.51,
+   "Institutional business": 0.24
+  },
+  "Sénat · Drafting (alinéas)": {
+   "Legislative drafting": 0.69,
+   "Policy measures & services": 0.19
+  },
+  "Sénat · Committee opinions": {
+   "Legislative drafting": 0.4,
+   "Institutional business": 0.19
+  },
+  "Sénat · General discussion": {
+   "Legislative drafting": 0.36,
+   "Institutional business": 0.32
+  },
+  "Sénat · Sitting suspended": {
+   "Interpersonal exchanges": 0.38,
+   "Institutional business": 0.22
+  },
+  "Sénat · No topic word": {
+   "Interpersonal exchanges": 0.49,
+   "Debate management": 0.18
+  },
+  "Sénat · Short interjection": {
+   "Short interjections": 1.0,
+   "Policy measures & services": 0.0
+  },
+  "UK Hou · Funding, health & children": {
+   "Policy measures & services": 0.29,
+   "Society, education & tributes": 0.25
+  },
+  "UK Hou · Order & time limits": {
+   "Interpersonal exchanges": 0.31,
+   "Debate management": 0.23
+  },
+  "UK Hou · Ministerial questions": {
+   "Institutional business": 0.35,
+   "Policy measures & services": 0.15
+  },
+  "UK Hou · Local government & housing": {
+   "Policy measures & services": 0.29,
+   "Society, education & tributes": 0.23
+  },
+  "UK Hou · Party politics & elections": {
+   "Debate management": 0.21,
+   "Institutional business": 0.18
+  },
+  "UK Hou · Prime Minister's questions": {
+   "Institutional business": 0.39,
+   "Debate management": 0.25
+  },
+  "UK Hou · Committee & general matters": {
+   "Interpersonal exchanges": 0.26,
+   "Debate management": 0.21
+  },
+  "UK Hou · Europe & trade": {
+   "Institutional business": 0.25,
+   "Policy measures & services": 0.17
+  },
+  "UK Hou · Debate scheduling": {
+   "Debate management": 0.26,
+   "Interpersonal exchanges": 0.22
+  },
+  "UK Hou · Points raised": {
+   "Interpersonal exchanges": 0.26,
+   "Debate management": 0.2
+  },
+  "UK Hou · No topic word": {
+   "Interpersonal exchanges": 0.91,
+   "Debate management": 0.04
+  },
+  "UK Hou · Short interjection": {
+   "Short interjections": 1.0,
+   "Policy measures & services": 0.0
+  },
+  "US Con · Unanimous consent requests": {
+   "Votes & floor procedure": 0.57,
+   "Interpersonal exchanges": 0.19
+  },
+  "US Con · Revise & extend remarks": {
+   "Votes & floor procedure": 0.37,
+   "Figures (money, time)": 0.35
+  },
+  "US Con · Substantive speeches & tributes": {
+   "Society, education & tributes": 0.26,
+   "Interpersonal exchanges": 0.25
+  },
+  "US Con · Yielding minutes": {
+   "Figures (money, time)": 0.53,
+   "Interpersonal exchanges": 0.16
+  },
+  "US Con · Quorum calls": {
+   "Votes & floor procedure": 0.69,
+   "Debate management": 0.13
+  },
+  "US Con · Motions to table / reconsider": {
+   "Votes & floor procedure": 0.6,
+   "Policy argument": 0.12
+  },
+  "US Con · Roll-call statements": {
+   "Votes & floor procedure": 0.36,
+   "Interpersonal exchanges": 0.22
+  },
+  "US Con · Senate consideration": {
+   "Votes & floor procedure": 0.37,
+   "Institutional business": 0.29
+  },
+  "US Con · Yielding a minute": {
+   "Figures (money, time)": 0.67,
+   "Interpersonal exchanges": 0.14
+  },
+  "US Con · Time balance & urging support": {
+   "Interpersonal exchanges": 0.48,
+   "Figures (money, time)": 0.31
+  },
+  "US Con · No topic word": {
+   "Figures (money, time)": 0.85,
+   "Interpersonal exchanges": 0.09
+  },
+  "US Con · Short interjection": {
+   "Short interjections": 1.0,
+   "Policy measures & services": 0.0
+  }
+ },
+ "dictionary_coverage_any": {
+  "assemblee": 0.282,
+  "senat": 0.269,
+  "uk_commons": 0.426,
+  "us_congress": 0.367
+ },
+ "dictionary_theme_rate": {
+  "Économie & emploi": {
+   "assemblee": 0.078,
+   "senat": 0.071,
+   "uk_commons": 0.111,
+   "us_congress": 0.065
+  },
+  "Finances publiques": {
+   "assemblee": 0.057,
+   "senat": 0.059,
+   "uk_commons": 0.067,
+   "us_congress": 0.086
+  },
+  "Retraites & social": {
+   "assemblee": 0.043,
+   "senat": 0.045,
+   "uk_commons": 0.051,
+   "us_congress": 0.057
+  },
+  "Immigration & asile": {
+   "assemblee": 0.014,
+   "senat": 0.011,
+   "uk_commons": 0.019,
+   "us_congress": 0.014
+  },
+  "Europe & souveraineté": {
+   "assemblee": 0.021,
+   "senat": 0.017,
+   "uk_commons": 0.044,
+   "us_congress": 0.005
+  },
+  "Climat & énergie": {
+   "assemblee": 0.032,
+   "senat": 0.025,
+   "uk_commons": 0.031,
+   "us_congress": 0.028
+  },
+  "Santé & crise sanitaire": {
+   "assemblee": 0.041,
+   "senat": 0.036,
+   "uk_commons": 0.057,
+   "us_congress": 0.059
+  },
+  "Institutions & démocratie": {
+   "assemblee": 0.094,
+   "senat": 0.117,
+   "uk_commons": 0.125,
+   "us_congress": 0.145
+  },
+  "International & défense": {
+   "assemblee": 0.021,
+   "senat": 0.012,
+   "uk_commons": 0.062,
+   "us_congress": 0.111
+  },
+  "Numérique, IA & info": {
+   "assemblee": 0.016,
+   "senat": 0.011,
+   "uk_commons": 0.014,
+   "us_congress": 0.01
+  }
+ },
+ "dictionary_best_global": {
+  "Économie & emploi": "Policy measures & services",
+  "Finances publiques": "Policy measures & services",
+  "Retraites & social": "Policy measures & services",
+  "Immigration & asile": "Society, education & tributes",
+  "Europe & souveraineté": "Policy measures & services",
+  "Climat & énergie": "Policy measures & services",
+  "Santé & crise sanitaire": "Policy measures & services",
+  "Institutions & démocratie": "Institutional business",
+  "International & défense": "Society, education & tributes",
+  "Numérique, IA & info": "Policy measures & services"
+ }
+}
