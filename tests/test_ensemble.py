@@ -166,3 +166,96 @@ def test_vader_component_english_only_and_output_scale(fitted_ensemble, toy):
     target = config.TARGETS[0]
     fitted_ensemble.output_scale = {target: (0.5, 0.0)}
     np.testing.assert_allclose(fitted_ensemble.predict(toy)[target], 0.5)
+
+
+class FakeTransfer:
+    """Stub transfer component that needs two provided feature columns."""
+
+    feature_cols = ("ctx_fake", "nrc_V_mean")
+
+    def fit_target_scaler(self, df: pd.DataFrame) -> "FakeTransfer":
+        """No-op unsupervised scaler fit."""
+        return self
+
+    def predict(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Return synthetic scores derived from `ctx_fake`."""
+        return pd.DataFrame({t: df["ctx_fake"].to_numpy(dtype=float) for t in config.TARGETS},
+                            index=df.index)
+
+
+def test_transfer_columns_are_requested_and_missing_ones_raise(fitted_ensemble, toy):
+    """Transfer inputs are read at predict time, and a missing one raises instead of skipping."""
+    from hparis.ensemble import COLUMNS
+    from hparis.unsup_predict import needed_columns
+
+    assert fitted_ensemble.required_columns() == COLUMNS
+    fitted_ensemble.transfer = FakeTransfer()
+    cols = needed_columns("ensemble", fitted_ensemble)
+    assert "ctx_fake" in cols and cols.count("nrc_V_mean") == 1
+
+    with_ctx = toy.assign(ctx_fake=np.linspace(0.0, 1.0, len(toy)))
+    fitted_ensemble.fit(with_ctx)
+    assert "transfer" in fitted_ensemble.components(with_ctx)
+    with pytest.raises(ValueError, match="ctx_fake"):
+        fitted_ensemble.predict(toy)
+
+
+def test_family_weighting_and_restandardize(fitted_ensemble, toy):
+    """Family weighting changes the mix; restandardize restores the target output spread."""
+    target = config.TARGETS[1]
+    base = fitted_ensemble.predict(toy)[target]
+    fitted_ensemble.family_weighting = True
+    fitted_ensemble.stats["combined"] = {
+        t: (float(s.mean()), float(s.std()))
+        for t, s in fitted_ensemble._combine(fitted_ensemble.components(toy)).items()
+    }
+    fitted_ensemble.restandardize = True
+    fitted_ensemble.output_scale = {target: (0.5, 0.1)}
+    pred = fitted_ensemble.predict(toy)[target]
+    assert not np.allclose(pred, base)
+    assert pred.std() == pytest.approx(0.1, rel=0.05)
+    fitted_ensemble.drop = {target: ["nrc_peak", "lex_peak"]}
+    assert fitted_ensemble.predict(toy)[target].notna().all()
+
+
+class FakeFrNRC:
+    """Stub with the FrenchNRCScorer interface."""
+
+    def score(self, texts: pd.Series) -> pd.DataFrame:
+        """Constant per-speech scores with one NaN (too few hits)."""
+        out = pd.DataFrame({"valence": 0.8, "arousal": 0.6}, index=texts.index)
+        out.iloc[0] = np.nan
+        return out
+
+
+def test_fr_nrc_component_is_french_only(fitted_ensemble, toy):
+    """fr_nrc scores French speeches only and leaves English ones empty."""
+    fitted_ensemble.fr_nrc = FakeFrNRC()
+    comps = fitted_ensemble.components(toy)
+    fr = toy["source"].isin(["assemblee", "senat"])
+    assert comps["fr_nrc"].loc[~fr].isna().all().all()
+    assert comps["fr_nrc"].loc[fr].notna().any().any()
+
+
+def test_arousal_teacher_mix_changes_only_arousal(fitted_ensemble, toy):
+    """Mixing the EmoBank teacher into arousal leaves valence untouched."""
+    from hparis.meta import MetaStack
+
+    lang = pd.Series("en", index=toy.index).where(toy["source"].isin(["uk_commons", "us_congress"]), "fr")
+    comps = fitted_ensemble.components(toy)
+    v, a = config.TARGETS
+    fitted_ensemble.meta = MetaStack(mode="simplex_ridge", components={
+        "en": {v: ("nrc", "emobank"), a: ("nrc", "emobank")},
+        "fr": {v: ("nrc",), a: ("nrc",)},
+        "other": {v: ("nrc",), a: ("nrc",)},
+    })
+    z = {t: pd.DataFrame({n: (c[t] - fitted_ensemble.stats[n][t][0]) / fitted_ensemble.stats[n][t][1]
+                          for n, c in comps.items() if n in fitted_ensemble.stats}).fillna(0.0)
+         for t in config.TARGETS}
+    y = {t: z[t].mean(axis=1).to_numpy() for t in config.TARGETS}
+    fitted_ensemble.meta.fit(z, y)
+    base = fitted_ensemble._combine(comps, lang)
+    fitted_ensemble.arousal_teacher_mix = 0.5
+    mixed = fitted_ensemble._combine(comps, lang)
+    np.testing.assert_allclose(mixed[config.TARGETS[0]], base[config.TARGETS[0]])
+    assert not np.allclose(mixed[config.TARGETS[1]], base[config.TARGETS[1]])
