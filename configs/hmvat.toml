@@ -1,0 +1,66 @@
+# HMVAT configuration (docs/HMVAT.md). Precedence:
+# dataclass defaults < these base tables < variant preset (hmvat/config.py) < [variants.X] < --set
+#
+# Budgets are sized for the team laptop CPU (Art. 7 ter forbids personal GPUs): about
+# 1 s per step for the tabular variants, 2-3 s with the text branch. With an allowed GPU,
+# set train.device="cuda" and raise the steps / batch.
+
+[model]
+d = 128
+heads = 4
+ff = 256
+dropout = 0.1
+feat_layers = 3
+text_layers = 3
+chunk_layers = 1
+xview_layers = 2
+glove_tokens = 4
+pooling = "weighted"        # mean | weighted | attention
+nuisance = ["coverage"]     # factor-decoder nuisance: coverage | length | source
+
+[text]
+backend = "tiktoken"
+encoding = "cl100k_base"
+chunk_len = 128
+min_count = 3
+mlm_prob = 0.15
+aug_mask_prob = 0.10
+
+[loss]
+mfm = 1.0
+mlm = 1.0
+xview = 2.0
+rank = 0.5
+cons = 0.1
+var = 0.1
+balance = "ema"
+mfm_ratio = 0.30
+group_mask_prob = 0.5
+pref_min_conf = 0.05
+pref_min_sources = 1
+max_pairs = 4096
+
+[train]
+lr = 3e-4
+wd = 1e-2
+clip = 1.0
+warmup_frac = 0.05
+batch = 128
+accum = 1
+steps_ssl = 500
+steps_xview = 500
+steps_affect = 1000
+device = "cpu"
+amp = "auto"
+threads = 0
+seed = 42
+train_sample = 0
+val_sample = 20000
+log_every = 50
+eval_every = 400
+ckpt_every = 400
+length_buckets = 4
+
+# Per-variant overrides (on top of the presets of src/hparis/hmvat/config.py), e.g.
+# [variants.T5.train]
+# steps_affect = 800
