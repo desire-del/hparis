@@ -16,7 +16,7 @@ HEAVY_DEPENDENCIES = ("lightgbm", "scipy", "nltk")
 
 # Test files whose imports need the heavy dependencies above.
 NEEDS_HEAVY = [
-    "test_bridge.py", "test_bridge_v2.py", "test_explain_v6.py", "test_meta.py",
+    "test_bridge.py", "test_bridge_v2.py", "test_explain_v6.py", "test_fr_nrc.py", "test_meta.py",
     "test_robustness.py", "test_speed_v6.py", "test_student.py", "test_train_v6.py",
     "test_transfer.py", "test_transfer_sent.py", "test_v7_mimic.py",
 ]

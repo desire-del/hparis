@@ -239,6 +239,7 @@ def test_fr_nrc_component_is_french_only(fitted_ensemble, toy):
 
 def test_arousal_teacher_mix_changes_only_arousal(fitted_ensemble, toy):
     """Mixing the EmoBank teacher into arousal leaves valence untouched."""
+    pytest.importorskip("lightgbm")  # MetaStack imports LightGBM
     from hparis.meta import MetaStack
 
     lang = pd.Series("en", index=toy.index).where(toy["source"].isin(["uk_commons", "us_congress"]), "fr")
