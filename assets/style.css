@@ -395,3 +395,13 @@ details.jury[open] summary::before { content: "−"; }
 details.jury[open] { padding-bottom: 18px; }
 details.jury h3 { font-size: 15px; margin-bottom: 6px; }
 @media (max-width: 900px) { .howto { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 34px; } .hero::after { display: none; } }
+
+/* ---- form pass 2 ---- */
+.hero p.headline { font: 600 17px/1.45 var(--serif); color: var(--navy); border-left: 3px solid #D97706; padding: 2px 0 2px 12px; margin: 4px 0 12px; max-width: 640px; }
+.lede { font-size: 16.5px; }
+.tbl.intl td { padding: 9px 8px; }
+.tbl.intl td b { font-size: 15px; }
+#parliaments .fig h3 { font-size: 16.5px; }
+section .wrap > h2 + .lede { margin-top: 2px; }
+footer { background: #0F1E2E; color: #CBD5E1; border-top: 0; }
+footer a { color: #fff; }
