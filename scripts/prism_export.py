@@ -61,7 +61,7 @@ def rnd(x, d: int = 4):
 
 
 def load_json(p: Path):
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def period_label(i: int) -> str:
@@ -428,10 +428,10 @@ def materials() -> list:
 # ------------------------------------------------------------------ main
 def bundle():
     """site/prism.html: CSS, app and data inlined (Plotly and fonts still from CDN)."""
-    html = (SITE / "index.html").read_text()
-    css = (SITE / "assets" / "style.css").read_text()
-    js = (SITE / "assets" / "app.js").read_text()
-    data = (SITE / "data" / "prism-data.js").read_text()
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
+    js = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
+    data = (SITE / "data" / "prism-data.js").read_text(encoding="utf-8")
     head, payload = data.split("window.PRISM_DATA = ", 1)
     d = json.loads(payload.rstrip().rstrip(";"))
     # a single file cannot carry materials/*.pdf: keep only links that still resolve
@@ -443,7 +443,9 @@ def bundle():
     html = html.replace('<script src="data/prism-data.js"></script>',
                         f"<script>\n{data}\n</script>")
     html = html.replace('<script src="assets/app.js"></script>', f"<script>\n{js}\n</script>")
-    (SITE / "prism.html").write_text(html)
+    v7 = (SITE / "assets" / "v7.js").read_text(encoding="utf-8")
+    html = html.replace('<script src="assets/v7.js"></script>', f"<script>\n{v7}\n</script>")
+    (SITE / "prism.html").write_text(html, encoding="utf-8")
     print(f"wrote {SITE / 'prism.html'} ({len(html) / 1e6:.2f} MB)")
 
 
