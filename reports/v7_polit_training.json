@@ -1,0 +1,388 @@
+{
+  "chosen": {
+    "cochrane_weight_V": 0.3,
+    "cochrane_weight_A": 0.05,
+    "gennaro_ash_weight_A": 2.0
+  },
+  "grid_V": [
+    {
+      "axis": "V",
+      "weight": 0.0,
+      "oof_pearson": 0.6158,
+      "oof_spearman": 0.6181,
+      "fold_spearman_mean": 0.6209,
+      "fold_spearman_std": 0.0371,
+      "label": "cochrane",
+      "grid_weight": 0.0,
+      "cochrane_weight": 0.0,
+      "emobank_test": {
+        "pearson": 0.6067,
+        "spearman": 0.6107
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 4.1
+    },
+    {
+      "axis": "V",
+      "weight": 0.05,
+      "oof_pearson": 0.6738,
+      "oof_spearman": 0.6754,
+      "fold_spearman_mean": 0.6737,
+      "fold_spearman_std": 0.0311,
+      "label": "cochrane",
+      "grid_weight": 0.05,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.6066,
+        "spearman": 0.6107
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 25.0
+    },
+    {
+      "axis": "V",
+      "weight": 0.1,
+      "oof_pearson": 0.6987,
+      "oof_spearman": 0.7008,
+      "fold_spearman_mean": 0.6976,
+      "fold_spearman_std": 0.0273,
+      "label": "cochrane",
+      "grid_weight": 0.1,
+      "cochrane_weight": 0.1,
+      "emobank_test": {
+        "pearson": 0.6056,
+        "spearman": 0.6101
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 24.8
+    },
+    {
+      "axis": "V",
+      "weight": 0.2,
+      "oof_pearson": 0.7172,
+      "oof_spearman": 0.7223,
+      "fold_spearman_mean": 0.7181,
+      "fold_spearman_std": 0.0272,
+      "label": "cochrane",
+      "grid_weight": 0.2,
+      "cochrane_weight": 0.2,
+      "emobank_test": {
+        "pearson": 0.6031,
+        "spearman": 0.6096
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 25.2
+    },
+    {
+      "axis": "V",
+      "weight": 0.3,
+      "oof_pearson": 0.7239,
+      "oof_spearman": 0.7312,
+      "fold_spearman_mean": 0.7264,
+      "fold_spearman_std": 0.0257,
+      "label": "cochrane",
+      "grid_weight": 0.3,
+      "cochrane_weight": 0.3,
+      "emobank_test": {
+        "pearson": 0.6002,
+        "spearman": 0.6077
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 23.9
+    },
+    {
+      "axis": "V",
+      "weight": 0.5,
+      "oof_pearson": 0.7301,
+      "oof_spearman": 0.7404,
+      "fold_spearman_mean": 0.7376,
+      "fold_spearman_std": 0.0234,
+      "label": "cochrane",
+      "grid_weight": 0.5,
+      "cochrane_weight": 0.5,
+      "emobank_test": {
+        "pearson": 0.5945,
+        "spearman": 0.6044
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 24.0
+    },
+    {
+      "axis": "V",
+      "weight": 1.0,
+      "oof_pearson": 0.7379,
+      "oof_spearman": 0.7509,
+      "fold_spearman_mean": 0.7471,
+      "fold_spearman_std": 0.0189,
+      "label": "cochrane",
+      "grid_weight": 1.0,
+      "cochrane_weight": 1.0,
+      "emobank_test": {
+        "pearson": 0.5822,
+        "spearman": 0.5968
+      },
+      "emobank_test_base_pearson": 0.6067,
+      "seconds": 24.3
+    }
+  ],
+  "grid_A": [
+    {
+      "axis": "A",
+      "weight": 0.0,
+      "oof_pearson": 0.285,
+      "oof_spearman": 0.2648,
+      "fold_spearman_mean": 0.266,
+      "fold_spearman_std": 0.0582,
+      "label": "cochrane",
+      "grid_weight": 0.0,
+      "cochrane_weight": 0.0,
+      "emobank_test": {
+        "pearson": 0.3795,
+        "spearman": 0.3279
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 3.5
+    },
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.3059,
+      "oof_spearman": 0.2989,
+      "fold_spearman_mean": 0.3372,
+      "fold_spearman_std": 0.057,
+      "label": "cochrane",
+      "grid_weight": 0.05,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.375,
+        "spearman": 0.3271
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 20.2
+    },
+    {
+      "axis": "A",
+      "weight": 0.1,
+      "oof_pearson": 0.2833,
+      "oof_spearman": 0.2737,
+      "fold_spearman_mean": 0.343,
+      "fold_spearman_std": 0.0503,
+      "label": "cochrane",
+      "grid_weight": 0.1,
+      "cochrane_weight": 0.1,
+      "emobank_test": {
+        "pearson": 0.3692,
+        "spearman": 0.3249
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 19.8
+    },
+    {
+      "axis": "A",
+      "weight": 0.2,
+      "oof_pearson": 0.2704,
+      "oof_spearman": 0.2572,
+      "fold_spearman_mean": 0.3501,
+      "fold_spearman_std": 0.0651,
+      "label": "cochrane",
+      "grid_weight": 0.2,
+      "cochrane_weight": 0.2,
+      "emobank_test": {
+        "pearson": 0.3584,
+        "spearman": 0.3195
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 19.0
+    },
+    {
+      "axis": "A",
+      "weight": 0.3,
+      "oof_pearson": 0.2708,
+      "oof_spearman": 0.2556,
+      "fold_spearman_mean": 0.3606,
+      "fold_spearman_std": 0.0744,
+      "label": "cochrane",
+      "grid_weight": 0.3,
+      "cochrane_weight": 0.3,
+      "emobank_test": {
+        "pearson": 0.3496,
+        "spearman": 0.3143
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 19.7
+    },
+    {
+      "axis": "A",
+      "weight": 0.5,
+      "oof_pearson": 0.2787,
+      "oof_spearman": 0.2611,
+      "fold_spearman_mean": 0.3792,
+      "fold_spearman_std": 0.0814,
+      "label": "cochrane",
+      "grid_weight": 0.5,
+      "cochrane_weight": 0.5,
+      "emobank_test": {
+        "pearson": 0.3364,
+        "spearman": 0.3067
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 20.0
+    },
+    {
+      "axis": "A",
+      "weight": 1.0,
+      "oof_pearson": 0.2979,
+      "oof_spearman": 0.2807,
+      "fold_spearman_mean": 0.4132,
+      "fold_spearman_std": 0.0853,
+      "label": "cochrane",
+      "grid_weight": 1.0,
+      "cochrane_weight": 1.0,
+      "emobank_test": {
+        "pearson": 0.3155,
+        "spearman": 0.2936
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 19.7
+    }
+  ],
+  "grid_gennaro_ash": [
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.3059,
+      "oof_spearman": 0.2989,
+      "fold_spearman_mean": 0.3372,
+      "fold_spearman_std": 0.057,
+      "label": "gennaro_ash",
+      "grid_weight": 0.0,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.375,
+        "spearman": 0.3271
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 19.9
+    },
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.3424,
+      "oof_spearman": 0.3314,
+      "fold_spearman_mean": 0.3614,
+      "fold_spearman_std": 0.0585,
+      "label": "gennaro_ash",
+      "grid_weight": 0.25,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.3775,
+        "spearman": 0.333
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 33.5
+    },
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.355,
+      "oof_spearman": 0.341,
+      "fold_spearman_mean": 0.3694,
+      "fold_spearman_std": 0.0544,
+      "label": "gennaro_ash",
+      "grid_weight": 0.5,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.377,
+        "spearman": 0.3334
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 34.5
+    },
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.3679,
+      "oof_spearman": 0.3521,
+      "fold_spearman_mean": 0.3776,
+      "fold_spearman_std": 0.0538,
+      "label": "gennaro_ash",
+      "grid_weight": 1.0,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.3755,
+        "spearman": 0.3334
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 33.5
+    },
+    {
+      "axis": "A",
+      "weight": 0.05,
+      "oof_pearson": 0.3772,
+      "oof_spearman": 0.3575,
+      "fold_spearman_mean": 0.3822,
+      "fold_spearman_std": 0.0553,
+      "label": "gennaro_ash",
+      "grid_weight": 2.0,
+      "cochrane_weight": 0.05,
+      "emobank_test": {
+        "pearson": 0.3722,
+        "spearman": 0.3304
+      },
+      "emobank_test_base_pearson": 0.3795,
+      "seconds": 33.4
+    }
+  ],
+  "gennaro_ash_cv": [
+    {
+      "ga_weight": 0.0,
+      "pairwise_accuracy": 0.8124,
+      "bt_pearson": 0.5706,
+      "bt_spearman": 0.5628
+    },
+    {
+      "ga_weight": 2.0,
+      "pairwise_accuracy": 0.8515,
+      "bt_pearson": 0.7149,
+      "bt_spearman": 0.689
+    }
+  ],
+  "final": {
+    "polit": {
+      "emobank_V": {
+        "pearson": 0.6002280652720392,
+        "spearman": 0.6077463691531348
+      },
+      "emobank_A": {
+        "pearson": 0.3722338674246007,
+        "spearman": 0.3304234410571638
+      },
+      "parlasent_3": {
+        "pearson": 0.5285069755272321,
+        "spearman": 0.5360110246233953
+      },
+      "parlasent_6": {
+        "pearson": 0.603610214791519,
+        "spearman": 0.6118684764131721
+      }
+    },
+    "base": {
+      "emobank_V": {
+        "pearson": 0.6067358500558864,
+        "spearman": 0.6107155034192127
+      },
+      "emobank_A": {
+        "pearson": 0.3795458806083561,
+        "spearman": 0.3278349700144925
+      },
+      "parlasent_3": {
+        "pearson": 0.5322701834224686,
+        "spearman": 0.5384658295179605
+      },
+      "parlasent_6": {
+        "pearson": 0.6099178368321873,
+        "spearman": 0.6206381780139105
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "cochrane": {
+    "n": 1020,
+    "speakers": 413,
+    "V_A_pearson": -0.6858
+  },
+  "gennaro_ash": {
+    "sentences": 3368,
+    "pairs": 1716,
+    "judgements": 5346,
+    "majority_agreement": 0.9406
+  },
+  "table": [
+    {
+      "teacher": "tfidf_emobank",
+      "dataset": "cochrane",
+      "label": "V_raw",
+      "n": 1020,
+      "pearson": 0.5086,
+      "spearman": 0.5017
+    },
+    {
+      "teacher": "tfidf_emobank",
+      "dataset": "cochrane",
+      "label": "A_raw",
+      "n": 1020,
+      "pearson": 0.1881,
+      "spearman": 0.1748
+    },
+    {
+      "teacher": "tfidf_emobank",
+      "dataset": "gennaro_ash",
+      "label": "A_raw",
+      "n": 3368,
+      "pearson": 0.5173,
+      "spearman": 0.5129
+    },
+    {
+      "teacher": "neural_emobank",
+      "dataset": "cochrane",
+      "label": "V_raw",
+      "n": 1020,
+      "pearson": 0.6158,
+      "spearman": 0.6181
+    },
+    {
+      "teacher": "neural_emobank",
+      "dataset": "cochrane",
+      "label": "A_raw",
+      "n": 1020,
+      "pearson": 0.285,
+      "spearman": 0.2648
+    },
+    {
+      "teacher": "neural_emobank",
+      "dataset": "gennaro_ash",
+      "label": "A_raw",
+      "n": 3368,
+      "pearson": 0.5938,
+      "spearman": 0.5881
+    }
+  ],
+  "ga_pairwise_accuracy": {
+    "tfidf_emobank": 0.7875,
+    "neural_emobank": 0.8217
+  }
+}
