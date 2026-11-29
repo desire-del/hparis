@@ -15,7 +15,8 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from hparis import config, validity
+from hparis import config
+from hparis import validity_checks as validity
 from hparis.columns import REACTION_COLS
 from hparis.ensemble import EnsembleScorer
 from hparis.meta_fit import build_human_oof_dataset

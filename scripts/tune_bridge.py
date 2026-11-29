@@ -24,7 +24,8 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from hparis import config, validity
+from hparis import config
+from hparis import validity_checks as validity
 from hparis.bridge import FrenchBridge, arousal_bridge_columns, valence_bridge_columns
 from hparis.ensemble import FRENCH, EnsembleScorer, _language
 from hparis.groups import group_folds

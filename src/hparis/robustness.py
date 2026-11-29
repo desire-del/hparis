@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from hparis import config, validity
+from hparis import config
+from hparis import validity_checks as validity
 from hparis.bridge import FrenchBridge
 from hparis.ensemble_text import _language
 from hparis.meta import DEFAULT_COMPONENTS, MetaStack

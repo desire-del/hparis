@@ -22,7 +22,7 @@ from hparis.europarl import (
     load_europarl_sample,
     score_english_sentences,
 )
-from hparis.validity import CONVERGENT, LENGTH_COL, run_checks
+from hparis.validity_checks import CONVERGENT, LENGTH_COL, run_checks
 
 SAMPLE_TEST_FILE = config.DATA_RAW / "sample_x_test.csv"
 V6_MODEL_FILE = config.MODELS_DIR / "ensemble_v6.joblib"

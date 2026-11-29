@@ -22,7 +22,7 @@ from scipy.stats import pearsonr, spearmanr
 from hparis import config
 from hparis.columns import REACTION_COLS
 from hparis.ensemble import ENSEMBLE_FILE, EnsembleScorer
-from hparis.validity import CONVERGENT, LENGTH_COL, run_checks
+from hparis.validity_checks import CONVERGENT, LENGTH_COL, run_checks
 
 ITALY_FILE = config.DATA_RAW / "x_Italia.csv"
 SAMPLE_FILE = config.DATA_RAW / "sample_x_test.csv"

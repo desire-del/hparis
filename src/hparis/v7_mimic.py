@@ -321,7 +321,7 @@ def _checks_summary(checks: pd.DataFrame) -> str:
 def validate(model: EmoBankMimic, v6_path: Path = config.MODELS_DIR / "ensemble_v6.joblib") -> None:
     """Validity checks (ALL / EN / FR), agreement with v6 and level per parliament."""
     from hparis.ensemble import EnsembleScorer
-    from hparis.validity import CONVERGENT, LENGTH_COL, run_checks
+    from hparis.validity_checks import CONVERGENT, LENGTH_COL, run_checks
 
     v6 = EnsembleScorer.load(v6_path)
     extra = [col for _, col, _ in CONVERGENT] + REACTION_COLS + [LENGTH_COL]
