@@ -1,0 +1,83 @@
+{
+  "n_rows": 150000,
+  "n_folds": 5,
+  "n_features": 208,
+  "teacher_mix": {
+    "valence_chunks_weighted_mean": [
+      "v5",
+      "v7"
+    ],
+    "arousal_chunks_weighted_mean": [
+      "v6",
+      "v7"
+    ]
+  },
+  "oof_pearson_vs_teacher": {
+    "valence_chunks_weighted_mean": {
+      "all": 0.9425,
+      "assemblee": 0.989,
+      "senat": 0.9906,
+      "uk_commons": 0.8754,
+      "us_congress": 0.919
+    },
+    "arousal_chunks_weighted_mean": {
+      "all": 0.9198,
+      "assemblee": 0.9851,
+      "senat": 0.9886,
+      "uk_commons": 0.789,
+      "us_congress": 0.883
+    }
+  },
+  "oof_pearson_vs_members": {
+    "v5_valence_chunks_weighted_mean": 0.9163,
+    "v7_valence_chunks_weighted_mean": 0.8448,
+    "v6_arousal_chunks_weighted_mean": 0.8758,
+    "v7_arousal_chunks_weighted_mean": 0.8197
+  },
+  "teacher_pearson_vs_members": {
+    "v5_valence_chunks_weighted_mean": 0.9343,
+    "v7_valence_chunks_weighted_mean": 0.9343,
+    "v6_arousal_chunks_weighted_mean": 0.9216,
+    "v7_arousal_chunks_weighted_mean": 0.9216
+  },
+  "importance_top15": {
+    "valence_chunks_weighted_mean": {
+      "nrc_V_mean": 0.3987,
+      "nrc_V_q90": 0.0915,
+      "en_negation_density": 0.0541,
+      "nrc_V_q10": 0.0376,
+      "ctx_extreme_positive_fraction": 0.0341,
+      "ctx_extreme_negative_fraction": 0.0252,
+      "nrc_V_max": 0.0241,
+      "ctx_valence_abs_neutral_q90": 0.0199,
+      "negation_word_fraction_zlang": 0.0169,
+      "nrc_V_min": 0.0156,
+      "glove_mean_01": 0.0132,
+      "glove_mean_31": 0.0104,
+      "ctx_negative_high_arousal_fraction": 0.0101,
+      "en_thanks_density": 0.0086,
+      "glove_mean_24": 0.0078
+    },
+    "arousal_chunks_weighted_mean": {
+      "glove_mean_28": 0.1052,
+      "en_exclamation_sentence_fraction": 0.0972,
+      "native_exclamation_sentence_fraction": 0.0911,
+      "glove_mean_31": 0.0438,
+      "nrc_A_mean": 0.0367,
+      "ctx_valence_abs_neutral_q90": 0.0366,
+      "glove_mean_21": 0.0365,
+      "nrc_V_mean_abs_neutral": 0.0349,
+      "glove_mean_24": 0.0343,
+      "nrc_A_q90": 0.0302,
+      "native_exclamation_last_quarter": 0.0301,
+      "nrc_V_std": 0.0295,
+      "glove_mean_44": 0.0202,
+      "nrc_A_fraction_above_060": 0.02,
+      "glove_mean_09": 0.0183
+    }
+  },
+  "seconds": {
+    "teacher_and_load": 728.1,
+    "final_fit": 71.1
+  }
+}
