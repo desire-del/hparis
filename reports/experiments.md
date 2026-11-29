@@ -16,6 +16,12 @@ calibration, so their CCC differs only through the ranking ([docs/LEXIQUE_APPRIS
 | 28/11 | Desire | feat/textlex | `textlex_20261128_1235.csv` | learned lexicon, original text, cross-fitted | same | 0.30 | 0.16 | 0.23 | batch 1, **submitted**; previous best submission was V 0.27 / A 0.16 (different method and calibration, so the gain mixes ranking and calibration); uncalibrated std V 0.057, A 0.042 |
 | 28/11 | Desire | feat/mlar0 | `mlar0_20261128_1404.csv` | MLAR-0: textlex + GloVe seed axis + linguistic markers, factor weights from cross-family triads (docs/MLAR.md) | same as textlex | | | | not submitted yet; corr with textlex V 0.96, A 0.66; mainly tests the French arousal factor (GloVe axis weight 0.70) |
 
+Affect-transfer candidates (merged from `feat/affect-transfer`, columns as logged there):
+
+| Date | Who | Branch | File | Method | Scale (V; A) | CCC valence | CCC arousal | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 28/11 | Desire | feat/affect-transfer | `m1_affect_20261128_1531.csv` | EmoBank teacher by sentence (EN) + LightGBM bridge on B/D/G/H (FR), FR spread = fidelity x EN (docs/AFFECT_TRANSFER.md) | 0.491 ± 0.083; 0.4591 ± 0.0566 | 0.43 | 0.34 | best arousal so far (textlex 0.16 at the same A scale); corr with textlex V 0.53, A 0.09 |
+
 ## Task 2 (contextual decomposition, no model trained on emotions)
 
 | Date | Who | Branch | Analysis | Instruments | Main numbers | Notes |

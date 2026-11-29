@@ -22,6 +22,7 @@ make mlar0            # multi-view latent model, diagnostics + 1 candidate (docs
 make task2            # Task 2: topics, contextual decomposition, robustness, White Book (docs/TASK2.md)
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
+make emobank affect   # best label-free candidate so far (CCC V 0.43, A 0.34): docs/AFFECT_TRANSFER.md
 ```
 
 ## Data (`data/raw/`, gitignored: ~3.7 GB)
