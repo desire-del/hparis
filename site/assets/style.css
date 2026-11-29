@@ -336,3 +336,62 @@ h2 { margin-bottom: 14px; }
 .grid2 .lims { columns: 1; }
 .browser { max-height: 820px; }
 .speech-text { max-height: 150px; font-size: 14.5px; }
+
+/* ---- v7 model + parliaments compared (assets/v7.js) ---- */
+#model, #parliaments { padding: 34px 0; }
+.kpis.kpis4 { grid-template-columns: repeat(4, 1fr); margin-bottom: 18px; background: var(--surface); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.tbl th { text-align: left; font: 600 11.5px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding: 6px 8px; }
+.tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; vertical-align: top; }
+.tbl td b { color: var(--navy); }
+.tbl.intl td i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
+.methods.one { grid-template-columns: 1fr; }
+pre.cmd { background: #0F1E2E; color: #E2E8F0; border-radius: 6px; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 8px 0; }
+@media (max-width: 860px) { .kpis.kpis4 { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- design pass: hero, rhythm, reading guide, plain-language model ---- */
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+.nav { backdrop-filter: saturate(1.4) blur(8px); background: rgba(255,255,255,.88); }
+.hero { position: relative; overflow: hidden; padding: 46px 0 40px;
+  background: radial-gradient(1100px 420px at 85% -10%, #DCE8F7 0%, rgba(220,232,247,0) 60%),
+              linear-gradient(180deg, #F4F7FB 0%, var(--bg) 100%); }
+.hero::after { content: ""; position: absolute; right: -120px; top: 40px; width: 520px; height: 260px; pointer-events: none;
+  border-radius: 520px 520px 0 0; border: 34px solid rgba(24,51,76,.035); border-bottom: 0; }
+.hero h1 { font-size: 44px; }
+.hero .wrap { position: relative; z-index: 1; }
+.kpis { background: var(--surface); box-shadow: 0 1px 2px rgba(15,30,46,.04), 0 8px 24px -12px rgba(15,30,46,.12); border-radius: 8px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 16px; }
+.btn { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 999px; font: 600 13.5px/1 var(--sans);
+  text-decoration: none; color: var(--navy); background: var(--surface); border: 1px solid var(--border); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(15,30,46,.35); }
+.btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn.ghost { background: transparent; }
+.legend-read { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 13px; color: var(--muted);
+  padding: 10px 14px; margin-bottom: 20px; border: 1px dashed #CBD5E1; border-radius: 8px; background: rgba(255,255,255,.6); }
+.legend-read b { color: var(--ink); margin-right: 8px; }
+.legend-read .scale { display: inline-flex; width: 210px; height: 20px; border-radius: 999px; overflow: hidden; vertical-align: middle; font: 600 10.5px/20px var(--sans); }
+.legend-read .scale i { flex: 1; font-style: normal; color: #fff; padding: 0 8px; }
+.legend-read .scale .neg { background: linear-gradient(90deg, #1c5cab, #9ec5f4); }
+.legend-read .scale .pos { background: linear-gradient(90deg, #f2a7a6, #c0392b); text-align: right; }
+.legend-read .scale .calm { background: linear-gradient(90deg, #278B77, #a7d8cc); }
+.legend-read .scale .hot { background: linear-gradient(90deg, #f6c58a, #D97706); text-align: right; }
+.finding { box-shadow: 0 1px 2px rgba(15,30,46,.04); border-top: 3px solid var(--navy); border-radius: 8px; transition: box-shadow .15s, transform .15s; }
+.finding:hover { box-shadow: 0 10px 28px -14px rgba(15,30,46,.35); transform: translateY(-2px); }
+.fig { border-radius: 8px; box-shadow: 0 1px 2px rgba(15,30,46,.04); }
+/* alternate section backgrounds for rhythm */
+#parliaments, #dynamics, #explorer, #research { background: #F3F6FA; }
+.chapter { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #E6EEF8; color: var(--navy); margin-bottom: 12px; }
+h2 { font-size: 31px; max-width: 900px; }
+#parliaments h2 { font-size: 34px; }
+/* plain-language model */
+.howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 4px 0 18px; }
+.hstep { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
+.hstep span { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font: 600 13px/1 var(--sans); margin-bottom: 8px; }
+.hstep b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 4px; }
+details.jury { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 18px; }
+details.jury summary { cursor: pointer; padding: 14px 0; font: 600 14px var(--sans); color: var(--navy); list-style: none; }
+details.jury summary::before { content: "+"; display: inline-block; width: 18px; font-weight: 700; }
+details.jury[open] summary::before { content: "−"; }
+details.jury[open] { padding-bottom: 18px; }
+details.jury h3 { font-size: 15px; margin-bottom: 6px; }
+@media (max-width: 900px) { .howto { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 34px; } .hero::after { display: none; } }
