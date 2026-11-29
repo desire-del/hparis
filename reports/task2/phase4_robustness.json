@@ -1,0 +1,1697 @@
+{
+ "instruments": [
+  "final",
+  "m1_affect",
+  "rank_xview",
+  "textlex",
+  "hmvat_T4"
+ ],
+ "agreement": {
+  "valence": {
+   "final": {
+    "topic_rank_spearman_vs_final": 1.0,
+    "topic_z": {
+     "0": -0.379,
+     "1": -0.436,
+     "2": -0.301,
+     "3": -0.426,
+     "4": 0.311,
+     "5": 0.01,
+     "6": -0.075,
+     "7": -0.153,
+     "8": -0.025,
+     "9": 0.073,
+     "10": 0.603
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.006,
+     "senat": -0.003,
+     "uk_commons": 0.04,
+     "us_congress": 0.038
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.034,
+     "senat": 0.001,
+     "uk_commons": 0.032,
+     "us_congress": -0.004
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.012,
+      "composition": -0.042,
+      "within": 0.054
+     },
+     "senat": {
+      "total": 0.009,
+      "composition": -0.001,
+      "within": 0.01
+     },
+     "uk_commons": {
+      "total": 0.145,
+      "composition": 0.011,
+      "within": 0.134
+     },
+     "us_congress": {
+      "total": 0.084,
+      "composition": 0.114,
+      "within": -0.031
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0573,
+     "local topic": 0.0433,
+     "parliament": 0.0006,
+     "time": 0.0007,
+     "format": 0.0463
+    },
+    "r2_full_oof": 0.1629,
+    "ced_sd_ratio": {
+     "assemblee": 0.925,
+     "senat": 0.89,
+     "uk_commons": 0.944,
+     "us_congress": 0.897
+    },
+    "lb_ccc": 0.52
+   },
+   "m1_affect": {
+    "topic_rank_spearman_vs_final": 0.881818181818182,
+    "topic_z": {
+     "0": -0.212,
+     "1": -0.255,
+     "2": -0.452,
+     "3": -0.315,
+     "4": 0.387,
+     "5": 0.202,
+     "6": 0.054,
+     "7": -0.141,
+     "8": -0.04,
+     "9": 0.051,
+     "10": 0.293
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.043,
+     "senat": -0.013,
+     "uk_commons": 0.053,
+     "us_congress": 0.054
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.051,
+     "senat": -0.014,
+     "uk_commons": 0.041,
+     "us_congress": -0.004
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.056,
+      "composition": -0.015,
+      "within": 0.071
+     },
+     "senat": {
+      "total": -0.019,
+      "composition": 0.016,
+      "within": -0.035
+     },
+     "uk_commons": {
+      "total": 0.166,
+      "composition": 0.019,
+      "within": 0.147
+     },
+     "us_congress": {
+      "total": 0.126,
+      "composition": 0.158,
+      "within": -0.032
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0439,
+     "local topic": 0.0436,
+     "parliament": 0.0006,
+     "time": 0.0007,
+     "format": 0.0132
+    },
+    "r2_full_oof": 0.1107,
+    "ced_sd_ratio": {
+     "assemblee": 0.957,
+     "senat": 0.908,
+     "uk_commons": 0.978,
+     "us_congress": 0.919
+    },
+    "lb_ccc": 0.43
+   },
+   "rank_xview": {
+    "topic_rank_spearman_vs_final": 0.9818181818181818,
+    "topic_z": {
+     "0": -0.416,
+     "1": -0.473,
+     "2": -0.173,
+     "3": -0.428,
+     "4": 0.218,
+     "5": -0.103,
+     "6": -0.139,
+     "7": -0.134,
+     "8": -0.012,
+     "9": 0.076,
+     "10": 0.699
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": -0.016,
+     "senat": 0.002,
+     "uk_commons": 0.024,
+     "us_congress": 0.021
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.02,
+     "senat": 0.009,
+     "uk_commons": 0.021,
+     "us_congress": -0.003
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": -0.015,
+      "composition": -0.051,
+      "within": 0.036
+     },
+     "senat": {
+      "total": 0.023,
+      "composition": -0.011,
+      "within": 0.034
+     },
+     "uk_commons": {
+      "total": 0.107,
+      "composition": 0.004,
+      "within": 0.103
+     },
+     "us_congress": {
+      "total": 0.044,
+      "composition": 0.069,
+      "within": -0.025
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0537,
+     "local topic": 0.0525,
+     "parliament": 0.0008,
+     "time": 0.0006,
+     "format": 0.065
+    },
+    "r2_full_oof": 0.1879,
+    "ced_sd_ratio": {
+     "assemblee": 0.894,
+     "senat": 0.893,
+     "uk_commons": 0.928,
+     "us_congress": 0.889
+    },
+    "lb_ccc": 0.49
+   },
+   "textlex": {
+    "topic_rank_spearman_vs_final": 0.9636363636363637,
+    "topic_z": {
+     "0": -0.308,
+     "1": -0.34,
+     "2": -0.266,
+     "3": -0.676,
+     "4": 0.151,
+     "5": -0.044,
+     "6": -0.0,
+     "7": -0.169,
+     "8": -0.103,
+     "9": 0.079,
+     "10": 0.847
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": -0.024,
+     "senat": -0.015,
+     "uk_commons": 0.034,
+     "us_congress": -0.034
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": -0.002,
+     "senat": -0.001,
+     "uk_commons": 0.027,
+     "us_congress": -0.042
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": -0.028,
+      "composition": -0.03,
+      "within": 0.002
+     },
+     "senat": {
+      "total": -0.029,
+      "composition": -0.023,
+      "within": -0.006
+     },
+     "uk_commons": {
+      "total": 0.134,
+      "composition": 0.009,
+      "within": 0.124
+     },
+     "us_congress": {
+      "total": -0.09,
+      "composition": 0.042,
+      "within": -0.132
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0355,
+     "local topic": 0.0386,
+     "parliament": -0.0025,
+     "time": -0.0027,
+     "format": 0.3002
+    },
+    "r2_full_oof": 0.3777,
+    "ced_sd_ratio": {
+     "assemblee": 0.785,
+     "senat": 0.746,
+     "uk_commons": 0.955,
+     "us_congress": 0.874
+    },
+    "lb_ccc": 0.3
+   },
+   "hmvat_T4": {
+    "topic_rank_spearman_vs_final": 0.8272727272727273,
+    "topic_z": {
+     "0": -0.477,
+     "1": -0.538,
+     "2": -0.079,
+     "3": -0.384,
+     "4": -0.003,
+     "5": -0.285,
+     "6": -0.022,
+     "7": -0.104,
+     "8": -0.121,
+     "9": 0.196,
+     "10": 0.844
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": -0.039,
+     "senat": -0.022,
+     "uk_commons": 0.042,
+     "us_congress": -0.046
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.009,
+     "senat": 0.009,
+     "uk_commons": 0.035,
+     "us_congress": -0.026
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": -0.05,
+      "composition": -0.066,
+      "within": 0.016
+     },
+     "senat": {
+      "total": -0.056,
+      "composition": -0.07,
+      "within": 0.015
+     },
+     "uk_commons": {
+      "total": 0.151,
+      "composition": 0.008,
+      "within": 0.143
+     },
+     "us_congress": {
+      "total": -0.123,
+      "composition": -0.039,
+      "within": -0.085
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0662,
+     "local topic": 0.0834,
+     "parliament": 0.0025,
+     "time": 0.0007,
+     "format": 0.0961
+    },
+    "r2_full_oof": 0.2578,
+    "ced_sd_ratio": {
+     "assemblee": 0.861,
+     "senat": 0.832,
+     "uk_commons": 0.927,
+     "us_congress": 0.823
+    },
+    "lb_ccc": null
+   }
+  },
+  "arousal": {
+   "final": {
+    "topic_rank_spearman_vs_final": 1.0,
+    "topic_z": {
+     "0": 0.154,
+     "1": -0.725,
+     "2": -0.347,
+     "3": -0.434,
+     "4": 0.309,
+     "5": -0.294,
+     "6": 0.159,
+     "7": 0.08,
+     "8": -0.576,
+     "9": 0.545,
+     "10": 0.564
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.03,
+     "senat": -0.05,
+     "uk_commons": 0.161,
+     "us_congress": 0.117
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.067,
+     "senat": -0.001,
+     "uk_commons": 0.123,
+     "us_congress": 0.084
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.035,
+      "composition": -0.066,
+      "within": 0.101
+     },
+     "senat": {
+      "total": -0.084,
+      "composition": -0.095,
+      "within": 0.011
+     },
+     "uk_commons": {
+      "total": 0.427,
+      "composition": 0.063,
+      "within": 0.364
+     },
+     "us_congress": {
+      "total": 0.292,
+      "composition": 0.07,
+      "within": 0.223
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.1538,
+     "local topic": 0.13,
+     "parliament": 0.0014,
+     "time": 0.0068,
+     "format": 0.0026
+    },
+    "r2_full_oof": 0.3028,
+    "ced_sd_ratio": {
+     "assemblee": 0.788,
+     "senat": 0.775,
+     "uk_commons": 0.945,
+     "us_congress": 0.826
+    },
+    "lb_ccc": 0.38
+   },
+   "m1_affect": {
+    "topic_rank_spearman_vs_final": 0.9090909090909091,
+    "topic_z": {
+     "0": -0.022,
+     "1": -0.703,
+     "2": -0.275,
+     "3": -0.127,
+     "4": 0.063,
+     "5": -0.539,
+     "6": 0.203,
+     "7": 0.088,
+     "8": -0.611,
+     "9": 0.608,
+     "10": 0.595
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": -0.015,
+     "senat": -0.084,
+     "uk_commons": 0.137,
+     "us_congress": 0.075
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.047,
+     "senat": -0.015,
+     "uk_commons": 0.104,
+     "us_congress": 0.08
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": -0.028,
+      "composition": -0.099,
+      "within": 0.072
+     },
+     "senat": {
+      "total": -0.181,
+      "composition": -0.146,
+      "within": -0.035
+     },
+     "uk_commons": {
+      "total": 0.349,
+      "composition": 0.052,
+      "within": 0.297
+     },
+     "us_congress": {
+      "total": 0.174,
+      "composition": -0.029,
+      "within": 0.203
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.1529,
+     "local topic": 0.1095,
+     "parliament": 0.0073,
+     "time": 0.0069,
+     "format": 0.0798
+    },
+    "r2_full_oof": 0.3621,
+    "ced_sd_ratio": {
+     "assemblee": 0.65,
+     "senat": 0.61,
+     "uk_commons": 0.937,
+     "us_congress": 0.845
+    },
+    "lb_ccc": 0.34
+   },
+   "rank_xview": {
+    "topic_rank_spearman_vs_final": 0.6545454545454547,
+    "topic_z": {
+     "0": 0.379,
+     "1": -0.442,
+     "2": -0.412,
+     "3": -0.301,
+     "4": 0.459,
+     "5": 0.248,
+     "6": -0.02,
+     "7": 0.089,
+     "8": -0.189,
+     "9": 0.184,
+     "10": 0.074
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.102,
+     "senat": 0.001,
+     "uk_commons": 0.121,
+     "us_congress": 0.148
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.094,
+     "senat": 0.001,
+     "uk_commons": 0.099,
+     "us_congress": 0.068
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.137,
+      "composition": -0.004,
+      "within": 0.141
+     },
+     "senat": {
+      "total": 0.025,
+      "composition": 0.01,
+      "within": 0.015
+     },
+     "uk_commons": {
+      "total": 0.334,
+      "composition": 0.038,
+      "within": 0.296
+     },
+     "us_congress": {
+      "total": 0.421,
+      "composition": 0.191,
+      "within": 0.23
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.0505,
+     "local topic": 0.1124,
+     "parliament": 0.0096,
+     "time": 0.0034,
+     "format": -0.1354
+    },
+    "r2_full_oof": 0.0511,
+    "ced_sd_ratio": {
+     "assemblee": 1.053,
+     "senat": 1.021,
+     "uk_commons": 0.985,
+     "us_congress": 0.853
+    },
+    "lb_ccc": 0.23
+   },
+   "textlex": {
+    "topic_rank_spearman_vs_final": 0.18181818181818182,
+    "topic_z": {
+     "0": 0.305,
+     "1": -0.058,
+     "2": 0.035,
+     "3": -0.96,
+     "4": 0.286,
+     "5": 0.242,
+     "6": 0.123,
+     "7": -0.014,
+     "8": 0.051,
+     "9": -0.007,
+     "10": -0.078
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.045,
+     "senat": 0.021,
+     "uk_commons": 0.148,
+     "us_congress": 0.015
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.026,
+     "senat": 0.016,
+     "uk_commons": 0.129,
+     "us_congress": -0.028
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.062,
+      "composition": 0.021,
+      "within": 0.041
+     },
+     "senat": {
+      "total": 0.084,
+      "composition": 0.035,
+      "within": 0.049
+     },
+     "uk_commons": {
+      "total": 0.398,
+      "composition": 0.028,
+      "within": 0.371
+     },
+     "us_congress": {
+      "total": 0.037,
+      "composition": 0.136,
+      "within": -0.099
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.117,
+     "local topic": 0.1999,
+     "parliament": 0.0108,
+     "time": 0.0024,
+     "format": 0.0237
+    },
+    "r2_full_oof": 0.3769,
+    "ced_sd_ratio": {
+     "assemblee": 0.719,
+     "senat": 0.84,
+     "uk_commons": 0.926,
+     "us_congress": 0.911
+    },
+    "lb_ccc": 0.16
+   },
+   "hmvat_T4": {
+    "topic_rank_spearman_vs_final": 0.8545454545454546,
+    "topic_z": {
+     "0": 0.247,
+     "1": -0.474,
+     "2": -0.205,
+     "3": -0.684,
+     "4": 0.081,
+     "5": -0.166,
+     "6": -0.068,
+     "7": 0.001,
+     "8": -0.154,
+     "9": 0.131,
+     "10": 0.996
+    },
+    "trend_raw_sd_decade": {
+     "assemblee": 0.017,
+     "senat": -0.054,
+     "uk_commons": 0.092,
+     "us_congress": 0.058
+    },
+    "trend_constant_mix_sd_decade": {
+     "assemblee": 0.051,
+     "senat": -0.006,
+     "uk_commons": 0.093,
+     "us_congress": 0.041
+    },
+    "shift_share": {
+     "assemblee": {
+      "total": 0.021,
+      "composition": -0.057,
+      "within": 0.078
+     },
+     "senat": {
+      "total": -0.051,
+      "composition": -0.086,
+      "within": 0.034
+     },
+     "uk_commons": {
+      "total": 0.262,
+      "composition": -0.006,
+      "within": 0.268
+     },
+     "us_congress": {
+      "total": 0.181,
+      "composition": 0.038,
+      "within": 0.143
+     }
+    },
+    "shapley_r2": {
+     "global topic": 0.116,
+     "local topic": 0.1664,
+     "parliament": 0.0004,
+     "time": 0.0022,
+     "format": -0.0048
+    },
+    "r2_full_oof": 0.2922,
+    "ced_sd_ratio": {
+     "assemblee": 0.801,
+     "senat": 0.791,
+     "uk_commons": 0.98,
+     "us_congress": 0.922
+    },
+    "lb_ccc": null
+   }
+  }
+ },
+ "ced_overlap": {
+  "valence": {
+   "final": {
+    "corr_zced": 1.0,
+    "top1pct_overlap": 1.0
+   },
+   "m1_affect": {
+    "corr_zced": 0.806,
+    "top1pct_overlap": 0.55
+   },
+   "rank_xview": {
+    "corr_zced": 0.941,
+    "top1pct_overlap": 0.65
+   },
+   "textlex": {
+    "corr_zced": 0.653,
+    "top1pct_overlap": 0.244
+   },
+   "hmvat_T4": {
+    "corr_zced": 0.825,
+    "top1pct_overlap": 0.423
+   }
+  },
+  "arousal": {
+   "final": {
+    "corr_zced": 1.0,
+    "top1pct_overlap": 1.0
+   },
+   "m1_affect": {
+    "corr_zced": 0.867,
+    "top1pct_overlap": 0.564
+   },
+   "rank_xview": {
+    "corr_zced": 0.612,
+    "top1pct_overlap": 0.278
+   },
+   "textlex": {
+    "corr_zced": 0.527,
+    "top1pct_overlap": 0.171
+   },
+   "hmvat_T4": {
+    "corr_zced": 0.561,
+    "top1pct_overlap": 0.281
+   }
+  }
+ },
+ "breaks": {
+  "final": {
+   "valence": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": 0.156,
+     "slope_after_decade": -0.152,
+     "linear_slope_decade": 0.034,
+     "delta_bic": -18.7
+    },
+    "senat": {
+     "break_year": 2008,
+     "slope_before_decade": 0.108,
+     "slope_after_decade": -0.053,
+     "linear_slope_decade": 0.001,
+     "delta_bic": -23.6
+    },
+    "uk_commons": {
+     "break_year": 2008,
+     "slope_before_decade": -0.013,
+     "slope_after_decade": 0.124,
+     "linear_slope_decade": 0.032,
+     "delta_bic": -15.8
+    },
+    "us_congress": {
+     "break_year": 1997,
+     "slope_before_decade": 0.344,
+     "slope_after_decade": -0.022,
+     "linear_slope_decade": -0.004,
+     "delta_bic": -3.6
+    }
+   },
+   "arousal": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": -0.038,
+     "slope_after_decade": 0.228,
+     "linear_slope_decade": 0.067,
+     "delta_bic": -15.2
+    },
+    "senat": {
+     "break_year": 2010,
+     "slope_before_decade": 0.101,
+     "slope_after_decade": -0.079,
+     "linear_slope_decade": -0.001,
+     "delta_bic": -31.0
+    },
+    "uk_commons": {
+     "break_year": 2008,
+     "slope_before_decade": 0.078,
+     "slope_after_decade": 0.216,
+     "linear_slope_decade": 0.123,
+     "delta_bic": -28.7
+    },
+    "us_congress": {
+     "break_year": 2007,
+     "slope_before_decade": 0.154,
+     "slope_after_decade": 0.02,
+     "linear_slope_decade": 0.084,
+     "delta_bic": -21.4
+    }
+   }
+  },
+  "m1_affect": {
+   "valence": {
+    "assemblee": {
+     "break_year": 2018,
+     "slope_before_decade": 0.102,
+     "slope_after_decade": -0.064,
+     "linear_slope_decade": 0.051,
+     "delta_bic": -11.8
+    },
+    "senat": {
+     "break_year": 2011,
+     "slope_before_decade": 0.044,
+     "slope_after_decade": -0.069,
+     "linear_slope_decade": -0.014,
+     "delta_bic": -14.6
+    },
+    "uk_commons": {
+     "break_year": 2008,
+     "slope_before_decade": -0.003,
+     "slope_after_decade": 0.131,
+     "linear_slope_decade": 0.041,
+     "delta_bic": -25.9
+    },
+    "us_congress": {
+     "break_year": 1997,
+     "slope_before_decade": 0.267,
+     "slope_after_decade": -0.018,
+     "linear_slope_decade": -0.004,
+     "delta_bic": -2.6
+    }
+   },
+   "arousal": {
+    "assemblee": {
+     "break_year": 2018,
+     "slope_before_decade": -0.008,
+     "slope_after_decade": 0.171,
+     "linear_slope_decade": 0.047,
+     "delta_bic": -8.8
+    },
+    "senat": {
+     "break_year": 2010,
+     "slope_before_decade": 0.079,
+     "slope_after_decade": -0.086,
+     "linear_slope_decade": -0.015,
+     "delta_bic": -31.0
+    },
+    "uk_commons": {
+     "break_year": 2007,
+     "slope_before_decade": 0.053,
+     "slope_after_decade": 0.192,
+     "linear_slope_decade": 0.104,
+     "delta_bic": -32.3
+    },
+    "us_congress": {
+     "break_year": 2009,
+     "slope_before_decade": 0.127,
+     "slope_after_decade": 0.015,
+     "linear_slope_decade": 0.08,
+     "delta_bic": -21.3
+    }
+   }
+  },
+  "rank_xview": {
+   "valence": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": 0.155,
+     "slope_after_decade": -0.188,
+     "linear_slope_decade": 0.02,
+     "delta_bic": -16.3
+    },
+    "senat": {
+     "break_year": 2008,
+     "slope_before_decade": 0.119,
+     "slope_after_decade": -0.046,
+     "linear_slope_decade": 0.009,
+     "delta_bic": -23.3
+    },
+    "uk_commons": {
+     "break_year": 2005,
+     "slope_before_decade": -0.029,
+     "slope_after_decade": 0.078,
+     "linear_slope_decade": 0.021,
+     "delta_bic": -8.6
+    },
+    "us_congress": {
+     "break_year": 1997,
+     "slope_before_decade": 0.33,
+     "slope_after_decade": -0.02,
+     "linear_slope_decade": -0.003,
+     "delta_bic": -1.7
+    }
+   },
+   "arousal": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": -0.03,
+     "slope_after_decade": 0.284,
+     "linear_slope_decade": 0.094,
+     "delta_bic": -13.6
+    },
+    "senat": {
+     "break_year": 2010,
+     "slope_before_decade": 0.064,
+     "slope_after_decade": -0.046,
+     "linear_slope_decade": 0.001,
+     "delta_bic": -11.0
+    },
+    "uk_commons": {
+     "break_year": 2009,
+     "slope_before_decade": 0.093,
+     "slope_after_decade": 0.117,
+     "linear_slope_decade": 0.099,
+     "delta_bic": 5.7
+    },
+    "us_congress": {
+     "break_year": 2013,
+     "slope_before_decade": 0.059,
+     "slope_after_decade": 0.095,
+     "linear_slope_decade": 0.068,
+     "delta_bic": 5.2
+    }
+   }
+  },
+  "textlex": {
+   "valence": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": 0.138,
+     "slope_after_decade": -0.217,
+     "linear_slope_decade": -0.002,
+     "delta_bic": -36.6
+    },
+    "senat": {
+     "break_year": 2015,
+     "slope_before_decade": 0.064,
+     "slope_after_decade": -0.146,
+     "linear_slope_decade": -0.001,
+     "delta_bic": -24.7
+    },
+    "uk_commons": {
+     "break_year": 2009,
+     "slope_before_decade": -0.003,
+     "slope_after_decade": 0.103,
+     "linear_slope_decade": 0.027,
+     "delta_bic": -10.2
+    },
+    "us_congress": {
+     "break_year": 1997,
+     "slope_before_decade": 0.288,
+     "slope_after_decade": -0.059,
+     "linear_slope_decade": -0.042,
+     "delta_bic": -5.9
+    }
+   },
+   "arousal": {
+    "assemblee": {
+     "break_year": 2015,
+     "slope_before_decade": -0.075,
+     "slope_after_decade": 0.102,
+     "linear_slope_decade": 0.026,
+     "delta_bic": -8.1
+    },
+    "senat": {
+     "break_year": 2016,
+     "slope_before_decade": 0.057,
+     "slope_after_decade": -0.102,
+     "linear_slope_decade": 0.016,
+     "delta_bic": -13.9
+    },
+    "uk_commons": {
+     "break_year": 2016,
+     "slope_before_decade": 0.133,
+     "slope_after_decade": 0.027,
+     "linear_slope_decade": 0.129,
+     "delta_bic": 3.9
+    },
+    "us_congress": {
+     "break_year": 2007,
+     "slope_before_decade": 0.042,
+     "slope_after_decade": -0.093,
+     "linear_slope_decade": -0.028,
+     "delta_bic": -8.0
+    }
+   }
+  },
+  "hmvat_T4": {
+   "valence": {
+    "assemblee": {
+     "break_year": 2017,
+     "slope_before_decade": 0.091,
+     "slope_after_decade": -0.119,
+     "linear_slope_decade": 0.009,
+     "delta_bic": -7.7
+    },
+    "senat": {
+     "break_year": 2018,
+     "slope_before_decade": 0.036,
+     "slope_after_decade": -0.117,
+     "linear_slope_decade": 0.009,
+     "delta_bic": -11.5
+    },
+    "uk_commons": {
+     "break_year": 2005,
+     "slope_before_decade": -0.022,
+     "slope_after_decade": 0.1,
+     "linear_slope_decade": 0.035,
+     "delta_bic": -12.8
+    },
+    "us_congress": {
+     "break_year": 1997,
+     "slope_before_decade": 0.269,
+     "slope_after_decade": -0.042,
+     "linear_slope_decade": -0.026,
+     "delta_bic": 0.6
+    }
+   },
+   "arousal": {
+    "assemblee": {
+     "break_year": 2019,
+     "slope_before_decade": -0.02,
+     "slope_after_decade": 0.292,
+     "linear_slope_decade": 0.051,
+     "delta_bic": -14.7
+    },
+    "senat": {
+     "break_year": 2006,
+     "slope_before_decade": 0.044,
+     "slope_after_decade": -0.022,
+     "linear_slope_decade": -0.006,
+     "delta_bic": 1.0
+    },
+    "uk_commons": {
+     "break_year": 2007,
+     "slope_before_decade": 0.07,
+     "slope_after_decade": 0.13,
+     "linear_slope_decade": 0.093,
+     "delta_bic": -3.0
+    },
+    "us_congress": {
+     "break_year": 2021,
+     "slope_before_decade": 0.046,
+     "slope_after_decade": -0.146,
+     "linear_slope_decade": 0.041,
+     "delta_bic": 4.2
+    }
+   }
+  }
+ },
+ "extra_final": {
+  "valence": {
+   "jaccard_top5_raw_vs_ced": 0.301,
+   "share_top5raw_not_top5ced": 0.537,
+   "share_top5ced_below_median_raw": 0.0,
+   "topic_mix_top5raw": {
+    "Short interjections": 0.356,
+    "Society, education & tributes": 0.221,
+    "Interpersonal exchanges": 0.211,
+    "Policy measures & services": 0.083
+   },
+   "topic_mix_top5ced": {
+    "Interpersonal exchanges": 0.175,
+    "Policy measures & services": 0.138,
+    "Debate management": 0.092,
+    "Institutional business": 0.091
+   },
+   "cells_tested": 215,
+   "cells_significant": 20,
+   "unusual_cells": [
+    {
+     "topic": "Votes & floor procedure",
+     "source": "assemblee",
+     "period": "2005-2009",
+     "n": 908,
+     "effect_sd": -0.233
+    },
+    {
+     "topic": "Institutional business",
+     "source": "senat",
+     "period": "2020-2024",
+     "n": 2093,
+     "effect_sd": 0.182
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "senat",
+     "period": "1995-1999",
+     "n": 1000,
+     "effect_sd": -0.157
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "1995-1999",
+     "n": 1928,
+     "effect_sd": 0.14
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "1990-1994",
+     "n": 2240,
+     "effect_sd": 0.132
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "2000-2004",
+     "n": 2263,
+     "effect_sd": 0.117
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "2010-2014",
+     "n": 3400,
+     "effect_sd": 0.117
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "2015-2019",
+     "n": 3821,
+     "effect_sd": 0.108
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "senat",
+     "period": "2015-2019",
+     "n": 1736,
+     "effect_sd": -0.107
+    },
+    {
+     "topic": "Institutional business",
+     "source": "us_congress",
+     "period": "2010-2014",
+     "n": 714,
+     "effect_sd": 0.107
+    }
+   ]
+  },
+  "arousal": {
+   "jaccard_top5_raw_vs_ced": 0.343,
+   "share_top5raw_not_top5ced": 0.489,
+   "share_top5ced_below_median_raw": 0.009,
+   "topic_mix_top5raw": {
+    "Short interjections": 0.423,
+    "Interpersonal exchanges": 0.287,
+    "Society, education & tributes": 0.11,
+    "Debate management": 0.047
+   },
+   "topic_mix_top5ced": {
+    "Short interjections": 0.157,
+    "Interpersonal exchanges": 0.137,
+    "Policy measures & services": 0.104,
+    "Names, places & industry": 0.102
+   },
+   "cells_tested": 215,
+   "cells_significant": 19,
+   "unusual_cells": [
+    {
+     "topic": "Policy argument",
+     "source": "us_congress",
+     "period": "1995-1999",
+     "n": 605,
+     "effect_sd": -0.176
+    },
+    {
+     "topic": "Policy argument",
+     "source": "us_congress",
+     "period": "2015-2019",
+     "n": 474,
+     "effect_sd": 0.17
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "assemblee",
+     "period": "2005-2009",
+     "n": 908,
+     "effect_sd": -0.134
+    },
+    {
+     "topic": "Names, places & industry",
+     "source": "senat",
+     "period": "1995-1999",
+     "n": 712,
+     "effect_sd": -0.125
+    },
+    {
+     "topic": "Policy argument",
+     "source": "senat",
+     "period": "1995-1999",
+     "n": 317,
+     "effect_sd": 0.124
+    },
+    {
+     "topic": "Interpersonal exchanges",
+     "source": "uk_commons",
+     "period": "2015-2019",
+     "n": 3821,
+     "effect_sd": 0.108
+    },
+    {
+     "topic": "Policy argument",
+     "source": "senat",
+     "period": "2000-2004",
+     "n": 627,
+     "effect_sd": 0.101
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "assemblee",
+     "period": "2015-2019",
+     "n": 2161,
+     "effect_sd": 0.101
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "senat",
+     "period": "2010-2014",
+     "n": 1673,
+     "effect_sd": -0.1
+    },
+    {
+     "topic": "Votes & floor procedure",
+     "source": "senat",
+     "period": "2015-2019",
+     "n": 1736,
+     "effect_sd": -0.099
+    }
+   ]
+  }
+ },
+ "sensitivity_final": {
+  "valence": {
+   "topics=glove_rm0_seed0": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.039,
+     "within": 0.05
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": -0.021,
+     "within": 0.03
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": -0.049,
+     "within": 0.194
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": 0.166,
+     "within": -0.083
+    }
+   },
+   "topics=glove_rm2_seed0": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.029,
+     "within": 0.04
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": 0.024,
+     "within": -0.015
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.028,
+     "within": 0.117
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": 0.172,
+     "within": -0.089
+    }
+   },
+   "topics=glove_rm1_seed11": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.043,
+     "within": 0.054
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": 0.002,
+     "within": 0.007
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.006,
+     "within": 0.139
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": 0.103,
+     "within": -0.02
+    }
+   },
+   "topics=organisers_themes": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.013,
+     "within": 0.024
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": 0.001,
+     "within": 0.008
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": -0.011,
+     "within": 0.155
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": -0.0,
+     "within": 0.084
+    }
+   },
+   "topics=main": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.042,
+     "within": 0.054
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": -0.001,
+     "within": 0.01
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.011,
+     "within": 0.134
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": 0.114,
+     "within": -0.031
+    }
+   },
+   "topics=no_topic": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": 0.0,
+     "within": 0.012
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": 0.0,
+     "within": 0.009
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.0,
+     "within": 0.145
+    },
+    "us_congress": {
+     "total": 0.084,
+     "composition": 0.0,
+     "within": 0.084
+    }
+   },
+   "drop short+formula": {
+    "assemblee": {
+     "total": 0.013,
+     "composition": -0.007,
+     "within": 0.02
+    },
+    "senat": {
+     "total": 0.12,
+     "composition": 0.04,
+     "within": 0.08
+    },
+    "uk_commons": {
+     "total": 0.137,
+     "composition": 0.019,
+     "within": 0.118
+    },
+    "us_congress": {
+     "total": 0.094,
+     "composition": 0.128,
+     "within": -0.034
+    }
+   },
+   "drop >300 words": {
+    "assemblee": {
+     "total": 0.012,
+     "composition": -0.043,
+     "within": 0.055
+    },
+    "senat": {
+     "total": 0.009,
+     "composition": -0.001,
+     "within": 0.01
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.011,
+     "within": 0.134
+    },
+    "us_congress": {
+     "total": 0.072,
+     "composition": 0.1,
+     "within": -0.028
+    }
+   },
+   "window 3y": {
+    "assemblee": {
+     "total": 0.001,
+     "composition": -0.031,
+     "within": 0.031
+    },
+    "senat": {
+     "total": 0.01,
+     "composition": -0.014,
+     "within": 0.024
+    },
+    "uk_commons": {
+     "total": 0.136,
+     "composition": 0.008,
+     "within": 0.128
+    },
+    "us_congress": {
+     "total": 0.119,
+     "composition": 0.123,
+     "within": -0.004
+    }
+   },
+   "window 6y": {
+    "assemblee": {
+     "total": 0.023,
+     "composition": -0.04,
+     "within": 0.063
+    },
+    "senat": {
+     "total": 0.025,
+     "composition": 0.0,
+     "within": 0.024
+    },
+    "uk_commons": {
+     "total": 0.103,
+     "composition": 0.014,
+     "within": 0.089
+    },
+    "us_congress": {
+     "total": 0.071,
+     "composition": 0.105,
+     "within": -0.034
+    }
+   },
+   "winsorised 1%": {
+    "assemblee": {
+     "total": 0.009,
+     "composition": -0.041,
+     "within": 0.05
+    },
+    "senat": {
+     "total": 0.012,
+     "composition": 0.0,
+     "within": 0.012
+    },
+    "uk_commons": {
+     "total": 0.145,
+     "composition": 0.011,
+     "within": 0.134
+    },
+    "us_congress": {
+     "total": 0.087,
+     "composition": 0.116,
+     "within": -0.029
+    }
+   }
+  },
+  "arousal": {
+   "topics=glove_rm0_seed0": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": -0.081,
+     "within": 0.116
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": -0.158,
+     "within": 0.074
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.041,
+     "within": 0.386
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": -0.0,
+     "within": 0.293
+    }
+   },
+   "topics=glove_rm2_seed0": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": -0.046,
+     "within": 0.081
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": -0.021,
+     "within": -0.063
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.059,
+     "within": 0.367
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.09,
+     "within": 0.202
+    }
+   },
+   "topics=glove_rm1_seed11": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": -0.069,
+     "within": 0.104
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": -0.106,
+     "within": 0.022
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.065,
+     "within": 0.362
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.061,
+     "within": 0.232
+    }
+   },
+   "topics=organisers_themes": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": -0.016,
+     "within": 0.052
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": -0.013,
+     "within": -0.07
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": -0.008,
+     "within": 0.435
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.059,
+     "within": 0.233
+    }
+   },
+   "topics=main": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": -0.066,
+     "within": 0.101
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": -0.095,
+     "within": 0.011
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.063,
+     "within": 0.364
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.07,
+     "within": 0.223
+    }
+   },
+   "topics=no_topic": {
+    "assemblee": {
+     "total": 0.035,
+     "composition": 0.0,
+     "within": 0.035
+    },
+    "senat": {
+     "total": -0.084,
+     "composition": 0.0,
+     "within": -0.084
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.0,
+     "within": 0.427
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.0,
+     "within": 0.292
+    }
+   },
+   "drop short+formula": {
+    "assemblee": {
+     "total": 0.095,
+     "composition": 0.015,
+     "within": 0.08
+    },
+    "senat": {
+     "total": 0.054,
+     "composition": -0.011,
+     "within": 0.065
+    },
+    "uk_commons": {
+     "total": 0.433,
+     "composition": 0.06,
+     "within": 0.373
+    },
+    "us_congress": {
+     "total": 0.303,
+     "composition": 0.073,
+     "within": 0.23
+    }
+   },
+   "drop >300 words": {
+    "assemblee": {
+     "total": 0.034,
+     "composition": -0.068,
+     "within": 0.102
+    },
+    "senat": {
+     "total": -0.087,
+     "composition": -0.097,
+     "within": 0.009
+    },
+    "uk_commons": {
+     "total": 0.427,
+     "composition": 0.063,
+     "within": 0.364
+    },
+    "us_congress": {
+     "total": 0.289,
+     "composition": 0.065,
+     "within": 0.224
+    }
+   },
+   "window 3y": {
+    "assemblee": {
+     "total": 0.08,
+     "composition": -0.047,
+     "within": 0.127
+    },
+    "senat": {
+     "total": -0.104,
+     "composition": -0.104,
+     "within": 0.0
+    },
+    "uk_commons": {
+     "total": 0.436,
+     "composition": 0.062,
+     "within": 0.374
+    },
+    "us_congress": {
+     "total": 0.284,
+     "composition": 0.076,
+     "within": 0.208
+    }
+   },
+   "window 6y": {
+    "assemblee": {
+     "total": 0.016,
+     "composition": -0.053,
+     "within": 0.068
+    },
+    "senat": {
+     "total": -0.061,
+     "composition": -0.094,
+     "within": 0.033
+    },
+    "uk_commons": {
+     "total": 0.412,
+     "composition": 0.066,
+     "within": 0.345
+    },
+    "us_congress": {
+     "total": 0.279,
+     "composition": 0.073,
+     "within": 0.206
+    }
+   },
+   "winsorised 1%": {
+    "assemblee": {
+     "total": 0.032,
+     "composition": -0.063,
+     "within": 0.095
+    },
+    "senat": {
+     "total": -0.078,
+     "composition": -0.093,
+     "within": 0.015
+    },
+    "uk_commons": {
+     "total": 0.41,
+     "composition": 0.062,
+     "within": 0.348
+    },
+    "us_congress": {
+     "total": 0.292,
+     "composition": 0.07,
+     "within": 0.223
+    }
+   }
+  }
+ }
+}

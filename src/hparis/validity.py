@@ -2,131 +2,90 @@
 # The present code is developed during a contest called « HI!CKATHON » organized at the
 # request of HEC Paris and Institut Polytechnique de Paris, in the context of the
 # Hi ! PARIS Center.
-"""Label-free validity checks for [0, 1] valence / arousal scores.
+"""Label-free validity checks based on chamber reactions (proxies, never labels).
 
-Implements the measurement-validity protocol (`docs/METHOD_V6.md`, `docs/V6_EXPERIMENTS.md`):
-8 convergent lexical correlations, 1 external audience-reaction AUC (non-circular because
-`REACTION_COLS` are excluded from inputs), and 3 discriminant checks (V/A, length).
-Shared validator called by `italy.py`, `robustness.py`, and evaluation scripts.
+Reactions (interruptions, applause, laughter) describe how the chamber reacted, so they are
+excluded from model inputs (`hparis.columns`) and from the preference experts; they are kept
+here as an outside criterion. `parenthesis_density` is reserved too: its rank correlation
+with `native_bracketed_stage_density` is 0.99 on test (it is the stage-direction cue).
+
+Metrics, all invariant to any increasing affine calibration:
+- stratified AUC: P(score of a speech with the cue > score of one without), within the same
+  parliament and length decile, averaged over the speeches with the cue;
+- stratified SMD: standardised mean difference within the same strata;
+- neighbour concordance: same AUC idea restricted to GloVe-neighbour pairs of the same
+  parliament with similar length (topic control), one speech with the cue, one without.
+Reactions are rare (0.1-1.3 % of speeches), so differences of a few AUC points are noise.
 """
 from __future__ import annotations
 
-import argparse
-
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
-from sklearn.metrics import roc_auc_score
 
-from hparis import config
 from hparis.columns import REACTION_COLS
 
-VALENCE, AROUSAL = config.TARGETS
-
-# (target, column, expected sign). The en_* columns come from fixed English word lists,
-# built independently of the NRC lexicon.
-CONVERGENT = [
-    (VALENCE, "en_positive_frame_density", +1),
-    (VALENCE, "en_thanks_density", +1),
-    (VALENCE, "en_cooperation_density", +1),
-    (VALENCE, "en_negative_frame_density", -1),
-    (VALENCE, "en_confrontation_density", -1),
-    (AROUSAL, "exclamation_density", +1),
-    (AROUSAL, "en_emphasis_density", +1),
-    (AROUSAL, "en_intensifier_density", +1),
-]
-LENGTH_COL = "log_n_words"
-MAX_ABS_RHO_VA = 0.5      # valence and arousal should not be near-duplicates
-MAX_ABS_RHO_LENGTH = 0.3  # a score should not be mostly a length proxy
-MIN_POSITIVES_FOR_AUC = 20
-
-CHECK_COLUMNS = ["check", "target", "detail", "value", "expected", "ok"]
+RESERVED = [*REACTION_COLS, "parenthesis_density"]
+CUES = {
+    "interruption": ["interruption_cue_present", "native_interruption_cue"],
+    "applause": ["native_applause_cue"],
+    "laughter": ["native_laughter_cue"],
+}
 
 
-def _rho(a, b) -> float:
-    """Spearman correlation (nan-safe)."""
-    return float(spearmanr(a, b, nan_policy="omit").statistic)
+def cue_flags(df: pd.DataFrame) -> dict[str, np.ndarray]:
+    flags = {k: (df[cols].to_numpy() > 0).any(1) for k, cols in CUES.items()}
+    flags["any"] = np.any(list(flags.values()), axis=0)
+    return flags
 
 
-def convergent_checks(df: pd.DataFrame, scores: pd.DataFrame) -> list[dict]:
-    """Spearman correlation with each independent signal, and whether its sign is as expected."""
-    rows = []
-    for target, col, sign in CONVERGENT:
-        if col not in df.columns:
-            continue
-        rho = _rho(scores[target], df[col])
-        rows.append({"check": "convergent", "target": target, "detail": col, "value": rho,
-                     "expected": "> 0" if sign > 0 else "< 0", "ok": rho * sign > 0})
-    return rows
+def strata(df: pd.DataFrame, n_bins: int = 10) -> np.ndarray:
+    """Parliament x length-decile (deciles computed within each parliament)."""
+    dec = df.groupby("source")["log_n_words"].rank(pct=True).mul(n_bins).clip(0, n_bins - 1e-9)
+    codes = pd.factorize(df["source"])[0]
+    return codes * n_bins + dec.astype(int).to_numpy()
 
 
-def reaction_checks(df: pd.DataFrame, scores: pd.DataFrame) -> list[dict]:
-    """AUC of arousal for speeches with any audience-reaction cue (expected > 0.5)."""
-    cols = [c for c in REACTION_COLS if c in df.columns]
-    if not cols:
-        return []
-    has_cue = (df[cols].to_numpy() > 0).any(axis=1)
-    n_pos = int(has_cue.sum())
-    if n_pos < MIN_POSITIVES_FOR_AUC or n_pos == len(df):
-        return [{"check": "external_reaction", "target": AROUSAL,
-                 "detail": f"only {n_pos} speeches with a cue", "value": np.nan,
-                 "expected": "> 0.5", "ok": None}]
-    auc = float(roc_auc_score(has_cue, scores[AROUSAL]))
-    return [{"check": "external_reaction", "target": AROUSAL,
-             "detail": f"AUC, {n_pos} speeches with a cue", "value": auc,
-             "expected": "> 0.5", "ok": auc > 0.5}]
+def stratified_auc(score: np.ndarray, flag: np.ndarray, st: np.ndarray) -> float:
+    d = pd.DataFrame({"s": score, "f": flag, "g": st})
+    d["r"] = d.groupby("g")["s"].rank()
+    g = d.groupby("g").agg(n=("f", "size"), npos=("f", "sum"),
+                           rsum=("r", lambda r: r[d.loc[r.index, "f"]].sum()))
+    g = g[(g.npos > 0) & (g.npos < g.n)]
+    auc = (g.rsum - g.npos * (g.npos + 1) / 2) / (g.npos * (g.n - g.npos))
+    return float(np.average(auc, weights=g.npos)) if len(g) else float("nan")
 
 
-def discriminant_checks(df: pd.DataFrame, scores: pd.DataFrame) -> list[dict]:
-    """Valence vs arousal, and each score vs text length."""
-    rho_va = _rho(scores[VALENCE], scores[AROUSAL])
-    rows = [{"check": "discriminant", "target": "both", "detail": "valence vs arousal",
-             "value": rho_va, "expected": f"|rho| < {MAX_ABS_RHO_VA}",
-             "ok": abs(rho_va) < MAX_ABS_RHO_VA}]
-    if LENGTH_COL in df.columns:
-        for target in config.TARGETS:
-            rho = _rho(scores[target], df[LENGTH_COL])
-            rows.append({"check": "discriminant", "target": target, "detail": "vs text length",
-                         "value": rho, "expected": f"|rho| < {MAX_ABS_RHO_LENGTH}",
-                         "ok": abs(rho) < MAX_ABS_RHO_LENGTH})
-    return rows
+def stratified_smd(score: np.ndarray, flag: np.ndarray, st: np.ndarray) -> float:
+    d = pd.DataFrame({"s": score, "g": st})
+    grp = d.groupby("g")["s"]
+    z = ((d.s - grp.transform("mean")) / grp.transform("std").replace(0, np.nan)).fillna(0)
+    return float(z[flag].mean() - z[~flag].mean()) if flag.any() else float("nan")
 
 
-def run_checks(df: pd.DataFrame, scores: pd.DataFrame) -> pd.DataFrame:
-    """All label-free checks as one tidy table."""
-    rows = convergent_checks(df, scores) + reaction_checks(df, scores)
-    rows += discriminant_checks(df, scores)
-    return pd.DataFrame(rows, columns=CHECK_COLUMNS)
+def neighbour_concordance(score, flag, i, j, log_len, max_len_gap=0.5):
+    """(concordance, n pairs) on neighbour pairs with exactly one speech carrying the cue."""
+    m = (flag[i] != flag[j]) & (np.abs(log_len[i] - log_len[j]) < max_len_gap)
+    pos = np.where(flag[i[m]], i[m], j[m])
+    neg = np.where(flag[i[m]], j[m], i[m])
+    diff = score[pos] - score[neg]
+    return float(np.mean((diff > 0) + 0.5 * (diff == 0))) if m.any() else float("nan"), int(m.sum())
 
 
-def per_source_summary(df: pd.DataFrame, scores: pd.DataFrame) -> pd.DataFrame:
-    """Mean and std of each score by parliament (fairness / comparability)."""
-    if "source" not in df.columns:
-        return pd.DataFrame()
-    return scores.groupby(df["source"].to_numpy()).agg(["mean", "std"]).round(4)
-
-
-def main() -> None:
-    """Score a dataset with one method and print the validity report."""
-    from hparis.data import load
-    from hparis.unsup_fit import PARAMS_FILE
-    from hparis.unsup_predict import build_model
-
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--method", default="shrink")
-    p.add_argument("--name", default=config.TRAIN_FILE)
-    p.add_argument("--nrows", type=int, default=None)
-    p.add_argument("--params", default=str(PARAMS_FILE))
-    args = p.parse_args()
-
-    df = load(args.name, nrows=args.nrows)
-    scores = build_model(args.method, args.params).predict(df)
-    checks = run_checks(df, scores)
-    with pd.option_context("display.width", 140, "display.max_colwidth", 50):
-        print(checks.round(4).to_string(index=False))
-        print(per_source_summary(df, scores).to_string())
-    print(f"{int(checks.ok.fillna(False).sum())}/{int(checks.ok.notna().sum())} checks passed")
-
-
-if __name__ == "__main__":
-    main()
+def reaction_report(score: np.ndarray, df: pd.DataFrame, pairs=None) -> dict:
+    """Flat dict of validity metrics for one score vector aligned with `df`."""
+    st, flags, out = strata(df), cue_flags(df), {}
+    src = df["source"].to_numpy()
+    for k, f in flags.items():
+        out[f"auc_{k}"] = stratified_auc(score, f, st)
+        out[f"smd_{k}"] = stratified_smd(score, f, st)
+    for s in np.unique(src):
+        m = src == s
+        out[f"auc_any_{s}"] = stratified_auc(score[m], flags["any"][m], st[m])
+    # Equal weight per parliament (the pooled AUC is dominated by the Assemblee's cues).
+    # On test it ranks the 4 scored arousal files like the leaderboard except the closest
+    # pair (textlex 0.16 / NRC 0.11); it does NOT track valence.
+    out["auc_any_bal"] = float(np.nanmean([out[f"auc_any_{s}"] for s in np.unique(src)]))
+    if pairs is not None:
+        out["nconc_any"], out["n_npairs_any"] = neighbour_concordance(
+            score, flags["any"], pairs[0], pairs[1], df["log_n_words"].to_numpy())
+    return out
