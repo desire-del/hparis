@@ -19,6 +19,8 @@ make parquet          # one-off CSV -> parquet conversion (fast loading)
 make preprocess       # one-off: adds the columns below -> data/processed/*_prep.parquet
 make submissions3     # 3 label-free candidates, same calibration (docs/LEXIQUE_APPRIS.md)
 make mlar0            # multi-view latent model, diagnostics + 1 candidate (docs/MLAR.md)
+make hmvat-prepare    # HMVAT: label-free multi-view Transformer, from scratch, CPU (docs/HMVAT.md)
+make hmvat-t3         #   tabular variant (its phases also give T1, T2); hmvat-t4 / hmvat-t5 add text
 make task2            # Task 2: topics, contextual decomposition, robustness, White Book (docs/TASK2.md)
 make baseline         # CV + saves models/lgbm.joblib
 make submit           # writes submissions/<model>_<timestamp>.csv
@@ -71,7 +73,8 @@ notebooks/        01_eda · 02_features · 03_models · 04_nlp   (name files <in
 scripts/          one-off utilities
 tests/            smoke tests (run before every PR)
 models/ submissions/ data/   (gitignored)
-docs/             sprint plan · problem statement · data audit · preprocessing · learned lexicon · MLAR
+docs/             sprint plan · problem statement · data audit · preprocessing · learned lexicon · MLAR · HMVAT
+configs/          hmvat.toml (HMVAT configuration and ablation variants)
 ```
 
 ## Git workflow
