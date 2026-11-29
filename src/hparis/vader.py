@@ -6,22 +6,20 @@
 
 VADER is a human-rated lexicon of about 7,500 English entries plus hand-written rules
 (negation, intensifiers, capitals, punctuation); it is not a learned model. It is read
-through `nltk` from a local copy (`data/external/nltk_data`, fetched once with
-`nltk.download("vader_lexicon", download_dir=...)`), so scoring runs offline.
+through `nltk` from a local copy (`data/external/nltk_data`), so scoring runs offline.
 
-Each speech is cut into sentences; every sentence gets
-- valence: the VADER `compound` score (-1 to 1),
-- arousal: `1 - neu`, the share of emotionally loaded text (0 to 1),
-and sentence scores are averaged with weights equal to the sentence length, like the
-"chunks weighted mean" construction of the target. On ParlaSent EN (UK parliament,
-human sentiment) VADER reaches Spearman 0.48 (3 levels) and 0.57 (6 levels), the best
-single English valence scorer we tested; on EmoBank test arousal, adding it to the
-EmoBank model raises Spearman from 0.32 to 0.34.
+Scored at sentence level (`chunk_words=1` in `ensemble_build.py`) and aggregated by word
+count to match the target construction (`docs/V6_EXPERIMENTS.md`, `docs/METHOD_V6.md`). On
+ParlaSent EN (human sentiment) VADER reaches Spearman 0.48 (3 levels) and 0.57 (6 levels),
+the best single English valence scorer we tested. In `ensemble_build.py`, VADER is excluded
+from the arousal axis because `1 - neu` tracks speech length (rho 0.38) and hurts reaction AUC.
+Used by `ensemble_build.py`, `ensemble.py` / `ensemble_text.py`, `meta_fit.py`, `benchmarks.py`.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import numpy as np
 import pandas as pd
 
 from hparis import config
@@ -47,6 +45,16 @@ class VaderScorer:
 
     def score_sentences(self, sentences: pd.Series) -> pd.DataFrame:
         """Return `valence` (compound) and `arousal` (1 - neutral share) per sentence."""
-        rows = [self.analyzer.polarity_scores(s) for s in sentences.fillna("").astype(str)]
-        scores = pd.DataFrame(rows, index=sentences.index)
-        return pd.DataFrame({"valence": scores["compound"], "arousal": 1.0 - scores["neu"]})
+        if len(sentences) == 0:
+            return pd.DataFrame({"valence": np.empty(0), "arousal": np.empty(0)}, index=sentences.index)
+        codes, uniques = pd.factorize(sentences.fillna("").astype(str), sort=False)
+        n = len(uniques)
+        val = np.empty(n, dtype=float)
+        aro = np.empty(n, dtype=float)
+        ps = self.analyzer.polarity_scores
+        for i, s in enumerate(uniques):
+            d = ps(s)
+            val[i] = d["compound"]
+            aro[i] = 1.0 - d["neu"]
+        # Arousal is kept for standalone benchmarks; ensemble_build.py drops vader on arousal.
+        return pd.DataFrame({"valence": val[codes], "arousal": aro[codes]}, index=sentences.index)
