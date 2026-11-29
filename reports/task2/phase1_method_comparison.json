@@ -1,0 +1,165 @@
+{
+ "global": [
+  {
+   "method": "glove_kmeans_rm0",
+   "k": 10,
+   "lang_sep": 0.38275000000000003,
+   "len_eta2": 0.4180922136686709,
+   "stability_ari": 0.6949937777895832,
+   "silhouette": 0.15708200633525848,
+   "min_share": 0.05425
+  },
+  {
+   "method": "glove_kmeans_rm1",
+   "k": 10,
+   "lang_sep": 0.34959999999999997,
+   "len_eta2": 0.20924048378961307,
+   "stability_ari": 0.6951855679348298,
+   "silhouette": 0.13401901721954346,
+   "min_share": 0.06775
+  },
+  {
+   "method": "glove_kmeans_rm2",
+   "k": 10,
+   "lang_sep": 0.35345000000000004,
+   "len_eta2": 0.10073576016499916,
+   "stability_ari": 0.6536723499213958,
+   "silhouette": 0.09753964096307755,
+   "min_share": 0.074625
+  },
+  {
+   "method": "pooled_tfidf_svdkm",
+   "k": 10,
+   "lang_sep": 0.8548000000000001,
+   "len_eta2": 0.4700570292276601
+  },
+  {
+   "method": "pooled_tfidf_lda",
+   "k": 10,
+   "lang_sep": 0.9853500000000001,
+   "len_eta2": 0.3307995134074643
+  }
+ ],
+ "local": [
+  {
+   "source": "assemblee",
+   "method": "nmf",
+   "k": 10,
+   "npmi": 0.2486606384229122,
+   "diversity": 0.9,
+   "stability": 0.9544928669929504,
+   "max_topic_share": 0.5968666666666667,
+   "seconds": 0.8412443499983056
+  },
+  {
+   "source": "assemblee",
+   "method": "lda",
+   "k": 10,
+   "npmi": 0.1538725048303604,
+   "diversity": 0.81,
+   "stability": 0.6141962801353043,
+   "max_topic_share": 0.1794,
+   "seconds": 40.95307865999348
+  },
+  {
+   "source": "assemblee",
+   "method": "svdkm",
+   "k": 10,
+   "npmi": 0.2004744000826031,
+   "diversity": 0.83,
+   "stability": 0.8830817341804504,
+   "max_topic_share": 0.24866666666666667,
+   "seconds": 0.8851440750004258
+  },
+  {
+   "source": "senat",
+   "method": "nmf",
+   "k": 10,
+   "npmi": 0.3072667806429672,
+   "diversity": 0.85,
+   "stability": 0.885570228099823,
+   "max_topic_share": 0.40846666666666664,
+   "seconds": 0.30323331100225914
+  },
+  {
+   "source": "senat",
+   "method": "lda",
+   "k": 10,
+   "npmi": 0.23864628374576569,
+   "diversity": 0.78,
+   "stability": 0.6030727545465301,
+   "max_topic_share": 0.3904666666666667,
+   "seconds": 37.42084219600656
+  },
+  {
+   "source": "senat",
+   "method": "svdkm",
+   "k": 10,
+   "npmi": 0.2398208463032885,
+   "diversity": 0.83,
+   "stability": 0.7708658576011658,
+   "max_topic_share": 0.20233333333333334,
+   "seconds": 1.302456664008787
+  },
+  {
+   "source": "uk_commons",
+   "method": "nmf",
+   "k": 10,
+   "npmi": 0.13980611555032535,
+   "diversity": 0.92,
+   "stability": 0.8519189953804016,
+   "max_topic_share": 0.2504,
+   "seconds": 0.6096961830044165
+  },
+  {
+   "source": "uk_commons",
+   "method": "lda",
+   "k": 10,
+   "npmi": 0.12867832196481888,
+   "diversity": 0.88,
+   "stability": 0.5759790048412403,
+   "max_topic_share": 0.22326666666666667,
+   "seconds": 41.888988409002195
+  },
+  {
+   "source": "uk_commons",
+   "method": "svdkm",
+   "k": 10,
+   "npmi": 0.11118072506066205,
+   "diversity": 0.75,
+   "stability": 0.7746549844741821,
+   "max_topic_share": 0.30933333333333335,
+   "seconds": 1.2159996819973458
+  },
+  {
+   "source": "us_congress",
+   "method": "nmf",
+   "k": 10,
+   "npmi": 0.2943030943832774,
+   "diversity": 0.95,
+   "stability": 0.910921573638916,
+   "max_topic_share": 0.4149333333333333,
+   "seconds": 0.36658021301263943
+  },
+  {
+   "source": "us_congress",
+   "method": "lda",
+   "k": 10,
+   "npmi": 0.2217091848771876,
+   "diversity": 0.89,
+   "stability": 0.6835351520571052,
+   "max_topic_share": 0.29486666666666667,
+   "seconds": 34.356625760003226
+  },
+  {
+   "source": "us_congress",
+   "method": "svdkm",
+   "k": 10,
+   "npmi": 0.21883469777078265,
+   "diversity": 0.81,
+   "stability": 0.8105670809745789,
+   "max_topic_share": 0.24926666666666666,
+   "seconds": 1.8878896179958247
+  }
+ ]
+}
