@@ -2,13 +2,13 @@
 # The present code is developed during a contest called « HI!CKATHON » organized at the
 # request of HEC Paris and Institut Polytechnique de Paris, in the context of the
 # Hi ! PARIS Center.
-"""Unit tests for hparis.validity, on synthetic data."""
+"""Unit tests for hparis.validity_checks, on synthetic data."""
 import numpy as np
 import pandas as pd
 import pytest
 
 from hparis import config
-from hparis.validity import CHECK_COLUMNS, run_checks
+from hparis.validity_checks import CHECK_COLUMNS, run_checks
 
 
 @pytest.fixture
