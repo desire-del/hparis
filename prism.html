@@ -349,6 +349,65 @@ h2 { margin-bottom: 14px; }
 .browser { max-height: 820px; }
 .speech-text { max-height: 150px; font-size: 14.5px; }
 
+/* ---- v7 model + parliaments compared (assets/v7.js) ---- */
+#model, #parliaments { padding: 34px 0; }
+.kpis.kpis4 { grid-template-columns: repeat(4, 1fr); margin-bottom: 18px; background: var(--surface); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.tbl th { text-align: left; font: 600 11.5px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding: 6px 8px; }
+.tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; vertical-align: top; }
+.tbl td b { color: var(--navy); }
+.tbl.intl td i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
+.methods.one { grid-template-columns: 1fr; }
+pre.cmd { background: #0F1E2E; color: #E2E8F0; border-radius: 6px; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 8px 0; }
+@media (max-width: 860px) { .kpis.kpis4 { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---- design pass: hero, rhythm, reading guide, plain-language model ---- */
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+.nav { backdrop-filter: saturate(1.4) blur(8px); background: rgba(255,255,255,.88); }
+.hero { position: relative; overflow: hidden; padding: 46px 0 40px;
+  background: radial-gradient(1100px 420px at 85% -10%, #DCE8F7 0%, rgba(220,232,247,0) 60%),
+              linear-gradient(180deg, #F4F7FB 0%, var(--bg) 100%); }
+.hero::after { content: ""; position: absolute; right: -120px; top: 40px; width: 520px; height: 260px; pointer-events: none;
+  border-radius: 520px 520px 0 0; border: 34px solid rgba(24,51,76,.035); border-bottom: 0; }
+.hero h1 { font-size: 44px; }
+.hero .wrap { position: relative; z-index: 1; }
+.kpis { background: var(--surface); box-shadow: 0 1px 2px rgba(15,30,46,.04), 0 8px 24px -12px rgba(15,30,46,.12); border-radius: 8px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 16px; }
+.btn { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 999px; font: 600 13.5px/1 var(--sans);
+  text-decoration: none; color: var(--navy); background: var(--surface); border: 1px solid var(--border); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(15,30,46,.35); }
+.btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn.ghost { background: transparent; }
+.legend-read { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 13px; color: var(--muted);
+  padding: 10px 14px; margin-bottom: 20px; border: 1px dashed #CBD5E1; border-radius: 8px; background: rgba(255,255,255,.6); }
+.legend-read b { color: var(--ink); margin-right: 8px; }
+.legend-read .scale { display: inline-flex; width: 210px; height: 20px; border-radius: 999px; overflow: hidden; vertical-align: middle; font: 600 10.5px/20px var(--sans); }
+.legend-read .scale i { flex: 1; font-style: normal; color: #fff; padding: 0 8px; }
+.legend-read .scale .neg { background: linear-gradient(90deg, #1c5cab, #9ec5f4); }
+.legend-read .scale .pos { background: linear-gradient(90deg, #f2a7a6, #c0392b); text-align: right; }
+.legend-read .scale .calm { background: linear-gradient(90deg, #278B77, #a7d8cc); }
+.legend-read .scale .hot { background: linear-gradient(90deg, #f6c58a, #D97706); text-align: right; }
+.finding { box-shadow: 0 1px 2px rgba(15,30,46,.04); border-top: 3px solid var(--navy); border-radius: 8px; transition: box-shadow .15s, transform .15s; }
+.finding:hover { box-shadow: 0 10px 28px -14px rgba(15,30,46,.35); transform: translateY(-2px); }
+.fig { border-radius: 8px; box-shadow: 0 1px 2px rgba(15,30,46,.04); }
+/* alternate section backgrounds for rhythm */
+#parliaments, #dynamics, #explorer, #research { background: #F3F6FA; }
+.chapter { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #E6EEF8; color: var(--navy); margin-bottom: 12px; }
+h2 { font-size: 31px; max-width: 900px; }
+#parliaments h2 { font-size: 34px; }
+/* plain-language model */
+.howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 4px 0 18px; }
+.hstep { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
+.hstep span { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; align-items: center; justify-content: center; font: 600 13px/1 var(--sans); margin-bottom: 8px; }
+.hstep b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 4px; }
+details.jury { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 18px; }
+details.jury summary { cursor: pointer; padding: 14px 0; font: 600 14px var(--sans); color: var(--navy); list-style: none; }
+details.jury summary::before { content: "+"; display: inline-block; width: 18px; font-weight: 700; }
+details.jury[open] summary::before { content: "−"; }
+details.jury[open] { padding-bottom: 18px; }
+details.jury h3 { font-size: 15px; margin-bottom: 6px; }
+@media (max-width: 900px) { .howto { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 34px; } .hero::after { display: none; } }
+
 </style>
 </head>
 <body>
@@ -368,11 +427,13 @@ h2 { margin-bottom: 14px; }
     </a>
     <ul>
       <li><a href="#overview">Overview</a></li>
+      <li><a href="#parliaments">Parliaments</a></li>
       <li><a href="#topics">Topics</a></li>
-      <li><a href="#dynamics">Emotional Dynamics</a></li>
-      <li><a href="#decomposition">Decomposition</a></li>
-      <li><a href="#explorer">Speech Explorer</a></li>
-      <li><a href="#research">Research</a></li>
+      <li><a href="#dynamics">Dynamics</a></li>
+      <li><a href="#decomposition">Agenda vs tone</a></li>
+      <li><a href="#explorer">Speech explorer</a></li>
+      <li><a href="#model">How we measure</a></li>
+      <li><a href="#research">Method</a></li>
     </ul>
   </div>
 </nav>
@@ -390,14 +451,56 @@ h2 { margin-bottom: 14px; }
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
+    <div class="cta">
+      <a class="btn primary" href="#parliaments">Compare the four parliaments</a>
+      <a class="btn" href="#explorer">Read a speech</a>
+      <a class="btn ghost" href="materials/white_book.pdf">White Book (PDF)</a>
+    </div>
+    <div class="legend-read" aria-label="How to read the scores">
+      <div><b>Valence</b><span class="scale"><i class="neg">unpleasant</i><i class="pos">pleasant</i></span></div>
+      <div><b>Arousal</b><span class="scale"><i class="calm">calm</i><i class="hot">heated</i></span></div>
+      <div><b>0 SD</b>usual for that parliament · <b>+1 SD</b> one standard deviation above it</div>
+    </div>
     <div class="findings" id="findings"></div>
+  </div>
+</section>
+
+<!-- ================================================================ PARLIAMENTS COMPARED -->
+<section id="parliaments">
+  <div class="wrap">
+    <div class="chapter"><span>1</span> · Compare</div>
+    <h2>Four parliaments, one yardstick: who is heating up?</h2>
+    <p class="lede">Each line is a parliament compared with its own average, at a <b>constant topic mix</b>: a change cannot come from a new agenda, only from a new tone. This makes French and English chambers comparable without assuming their raw levels are.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Emotional dimension" id="intlAxis">
+        <button aria-pressed="false" data-v="valence">Valence</button>
+        <button aria-pressed="true" data-v="arousal">Arousal</button>
+      </div>
+      <div class="seg" role="group" aria-label="Series" id="intlKind">
+        <button aria-pressed="true" data-v="cm">Constant topic mix</button>
+        <button aria-pressed="false" data-v="raw">Raw</button>
+      </div>
+    </div>
+    <div class="grid-6-4">
+      <div class="fig">
+        <h3 id="intlTitle">Arousal rises in three chambers out of four, the Sénat stays calm</h3>
+        <div id="chIntl" class="chart" role="img" aria-label="Emotional trend by parliament"></div>
+        <p class="take" id="intlTake"></p>
+      </div>
+      <div class="fig">
+        <h3>Change from the first to the last five years (SD)</h3>
+        <table class="tbl intl" id="intlTable"></table>
+        <p class="note">Constant topic mix, z within each parliament; 3-year moving average on the chart. Italy (438k speeches) is held out: it has no prediction target and is out of domain (adversarial AUC 1.00), so we do not compare it on this scale.</p>
+        <p class="note">Reading: these are associations measured on predicted scores, not causes. They echo the rise of the emotional register in the French National Assembly reported by Algan, Subtil &amp; Renault (<i>La fièvre parlementaire</i>, 2025).</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ================================================================ TOPICS -->
 <section id="topics">
   <div class="wrap">
-    <div class="chapter"><span>1</span> · Discover</div>
+    <div class="chapter"><span>2</span> · Discover</div>
     <h2>What do parliaments discuss?</h2>
     <div class="fig">
       <div class="fig-head">
@@ -430,7 +533,7 @@ h2 { margin-bottom: 14px; }
 <!-- ================================================================ DYNAMICS -->
 <section id="dynamics">
   <div class="wrap">
-    <div class="chapter"><span>2</span> · Analyze</div>
+    <div class="chapter"><span>3</span> · Analyze</div>
     <h2>How do emotions vary across topics, institutions and time?</h2>
     <p class="lede">Scores are standardised within each parliament (z): 0 is its average, ±1 one standard deviation of its speeches.</p>
     <div class="controls toolbar">
@@ -461,7 +564,7 @@ h2 { margin-bottom: 14px; }
 <!-- ================================================================ DECOMPOSITION -->
 <section id="decomposition">
   <div class="wrap">
-    <div class="chapter"><span>3</span> · Explain</div>
+    <div class="chapter"><span>4</span> · Explain</div>
     <h2>New agenda, or a new tone on the same topics?</h2>
     <div class="controls">
       <label class="ctl">Parliament <select id="ssSrc"></select></label>
@@ -503,7 +606,7 @@ h2 { margin-bottom: 14px; }
 <!-- ================================================================ SPEECH EXPLORER -->
 <section id="explorer">
   <div class="wrap">
-    <div class="chapter"><span>4</span> · Decompose</div>
+    <div class="chapter"><span>5</span> · Decompose</div>
     <h2>Is this speech unusually emotional for its context?</h2>
     <p class="lede">Predicted score = what its context predicts + the <b>Contextual Emotional Deviation</b> (CED). <span id="spStat"></span></p>
     <div class="examples" id="examples"></div>
@@ -544,10 +647,61 @@ h2 { margin-bottom: 14px; }
   </div>
 </section>
 
+<!-- ================================================================ MODEL v7 (how we measure) -->
+<section id="model">
+  <div class="wrap">
+    <div class="chapter"><span>6</span> · Measure</div>
+    <h2>How does a computer read the emotion of a speech?</h2>
+    <p class="lede">No one labelled these 1.2 million speeches. Our model (v7) learned what “pleasant” and “heated” mean from thousands of sentences that <b>people rated by hand</b>, including speeches from the Canadian Commons and the US Congress. It then scores every speech the same way, in French and in English.</p>
+    <div class="howto">
+      <div class="hstep"><span>1</span><b>Learn from people</b>Public datasets where humans rated sentences from unpleasant to pleasant and from calm to heated.</div>
+      <div class="hstep"><span>2</span><b>Read English speeches</b>Sentence by sentence, with punctuation and capitals that signal excitement.</div>
+      <div class="hstep"><span>3</span><b>Bridge to French</b>The French chambers are scored through measures shared by both languages, after removing those that only reveal the language.</div>
+      <div class="hstep"><span>4</span><b>One common scale</b>Every speech gets a valence and an arousal score between 0 and 1, comparable across parliaments.</div>
+    </div>
+    <div class="kpis kpis4">
+      <div class="kpi"><div class="v">0.52 · 0.46</div><div class="l">best leaderboard score (CCC)</div><div class="d">valence · arousal, team submissions</div></div>
+      <div class="kpi"><div class="v">14 s</div><div class="l">to score 10,000 speeches</div><div class="d">light, frugal, no GPU needed</div></div>
+      <div class="kpi"><div class="v">0</div><div class="l">pre-trained models or APIs</div><div class="d">everything learned from scratch</div></div>
+      <div class="kpi"><div class="v">1 file</div><div class="l">self-contained model</div><div class="d">a speech always gets the same score</div></div>
+    </div>
+    <details class="jury">
+      <summary>For the jury: technical choices and evidence</summary>
+      <div class="grid2">
+        <div>
+          <h3>Each choice was kept only if held-out human ratings improved</h3>
+          <table class="tbl">
+            <thead><tr><th>Choice</th><th>Held-out evidence</th></tr></thead>
+            <tbody>
+              <tr><td>Neural teacher learned from scratch (PPMI+SVD vectors, SIF, TF-IDF + Ridge and MLP)</td><td class="num">ParlaSent EN 6 levels, Spearman <b>0.62</b> vs 0.49 (TF-IDF)</td></tr>
+              <tr><td>Political labels (Cochrane et al. 2022, Gennaro &amp; Ash 2022)</td><td class="num">Cochrane valence 0.62 → <b>0.73</b>; pair accuracy 0.81 → <b>0.85</b> (speaker-grouped CV)</td></tr>
+              <tr><td>Punctuation and capitals</td><td class="num">EmoBank arousal, Pearson 0.36 → <b>0.45</b></td></tr>
+              <tr><td>Bridge v2 to French (LightGBM + MLP, 173 columns)</td><td class="num">fidelity <b>0.92</b> V / <b>0.84</b> A, session-grouped 5-fold CV; 6 columns with adversarial AUC &gt; 0.70 removed</td></tr>
+              <tr><td>Europarl French projection</td><td class="na">rejected: reactions AUC 0.40 on French debates</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Frugal, robust and fair by construction</h3>
+          <dl class="methods one">
+            <dt>Frugality</dt><dd>10,000 speeches in 13.6 s (preset s14) or 27.3 s (s13), read in chunks of 2,000 rows with only the needed columns.</dd>
+            <dt>Robustness</dt><dd>Reference moments are stored in the model: a speech gets the same score alone, in 10,000 rows or in the full test set (checked to 1e-12).</dd>
+            <dt>Fairness across parliaments</dt><dd>One common scale; French weighted 2 : 1 toward the direct reader; language-revealing columns removed.</dd>
+            <dt>No circularity</dt><dd>Applause, laughter and interruptions are never inputs: they serve as an external validity test (11 of 12 checks passed).</dd>
+          </dl>
+          <h3 style="margin-top:14px">Live assessment, one command</h3>
+          <pre class="cmd"><code>PYTHONPATH=src python -m hparis.live_predict --model models/v7_final_s14.joblib --out submissions/live.csv</code></pre>
+          <p class="note">Code: <a href="https://github.com/desire-del/hparis">github.com/desire-del/hparis</a> · method: <code>docs/METHOD_V7.md</code></p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
 <!-- ================================================================ RESEARCH -->
 <section id="research">
   <div class="wrap">
-    <div class="chapter"><span>5</span> · Understand</div>
+    <div class="chapter"><span>7</span> · Understand</div>
     <h2>Method, robustness and limits</h2>
     <div class="pipeline" aria-label="Scientific pipeline">
       <div class="step"><b>Speeches</b><span id="pipeN"></span></div>
@@ -589,7 +743,7 @@ h2 { margin-bottom: 14px; }
 
 <footer>
   <div class="wrap">
-    <span>PRISM — Parliamentary Rhetoric Intelligence through Semantic Modeling · Hi! PARIS Hi!ckathon 2026 (HEC Paris × Institut Polytechnique de Paris), theme <em>AI &amp; Democracy</em>.</span>
+    <span>PRISM — Parliamentary Rhetoric Intelligence through Semantic Modeling · Hi! PARIS Hi!ckathon #7, 2026 (HEC Paris × Institut Polytechnique de Paris), theme <em>AI &amp; Democracy</em>. Team hparis (6 members) · code: <a href="https://github.com/desire-del/hparis">desire-del/hparis</a>, shared under the Hi!ckathon #7 open-source policy.</span>
     <span id="footMeta"></span>
   </div>
 </footer>
@@ -1346,6 +1500,91 @@ window.PRISM_DATA = {"meta":{"generated":"2026-11-29T13:48","instrument":{"name"
   if (window.Plotly) { safe(initTopics, 'topics'); safe(initDyn, 'dynamics'); safe(initSS, 'decomposition'); safe(initExplorer, 'explorer'); }
   safe(renderResearch, 'research');
   initNav();
+})();
+
+</script>
+<script>
+/* PRISM — "Parliaments compared" card (international comparison).
+   Reads only window.PRISM_DATA (series per parliament, standardised within each parliament,
+   raw and constant-topic-mix). No model runs in the browser. */
+(function () {
+  'use strict';
+  const D = window.PRISM_DATA;
+  if (!D || !window.Plotly) return;
+  const $ = id => document.getElementById(id);
+  const SRC = D.meta.sources;
+  const LABEL = { assemblee: 'Assemblée nationale (FR)', senat: 'Sénat (FR)', uk_commons: 'UK House of Commons', us_congress: 'US Congress' };
+  const COLOR = { assemblee: '#184f95', senat: '#9085e9', uk_commons: '#eb6834', us_congress: '#1baf7a' };
+  const ok = x => x !== null && x !== undefined && isFinite(x);
+  const sg = (x, d = 2) => ok(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d) : '–';
+  const state = { ax: 'arousal', kind: 'cm' };
+
+  /** Count-weighted mean of a yearly series between two years (inclusive). */
+  function wmean(s, key, a, b) {
+    let w = 0, t = 0;
+    s.years.forEach((y, i) => { if (y >= a && y <= b && ok(s[key][i])) { w += s.n[i]; t += s[key][i] * s.n[i]; } });
+    return w ? t / w : null;
+  }
+
+  /** Centred 3-year moving average, count-weighted, to make the four trends readable. */
+  function smooth(s, key) {
+    return s.years.map((y, i) => {
+      let w = 0, t = 0;
+      for (let j = Math.max(0, i - 1); j <= Math.min(s.years.length - 1, i + 1); j++) {
+        if (ok(s[key][j])) { w += s.n[j]; t += s[key][j] * s.n[j]; }
+      }
+      return w ? t / w : null;
+    });
+  }
+
+  function chart() {
+    const S = D.series[state.ax];
+    $('intlTitle').textContent = state.ax === 'arousal'
+      ? 'Arousal rises in three chambers out of four, the Sénat stays calm'
+      : 'Valence moves less: UK Commons warmer, US Congress cooler since 2022';
+    const traces = SRC.map(src => ({
+      type: 'scatter', mode: 'lines', name: LABEL[src], x: S[src].years, y: smooth(S[src], state.kind),
+      line: { color: COLOR[src], width: src === 'assemblee' ? 3.2 : 2.2, shape: 'spline' },
+      hovertemplate: '%{x}: %{y:+.2f} SD<extra>' + LABEL[src] + '</extra>'
+    }));
+    const shapes = [2017, 2022].map(x => ({ type: 'line', x0: x, x1: x, yref: 'paper', y0: 0, y1: 1, line: { color: '#94A3B8', width: 1, dash: 'dot' } }));
+    const ann = [{ x: 2022, yref: 'paper', y: 1.02, text: 'FR 16th legislature (2022)', showarrow: false, font: { size: 11, color: '#64748B' } }];
+    Plotly.react($('chIntl'), traces, {
+      margin: { l: 52, r: 12, t: 26, b: 40 }, font: { family: 'Inter, system-ui, sans-serif', size: 12, color: '#0F1E2E' },
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', shapes, annotations: ann,
+      xaxis: { gridcolor: '#EEF2F6', dtick: 4 },
+      yaxis: { title: { text: (state.ax === 'arousal' ? 'Arousal' : 'Valence') + ' (z within parliament)' }, gridcolor: '#EEF2F6', zeroline: true, zerolinecolor: '#CBD5E1' },
+      legend: { orientation: 'h', y: -0.16 }, hovermode: 'x unified'
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  function table() {
+    const rows = SRC.map(src => {
+      const s = D.series.arousal[src], v = D.series.valence[src];
+      const y0 = s.years[0], y1 = s.years[s.years.length - 1];
+      const dA = wmean(s, 'cm', y1 - 4, y1) - wmean(s, 'cm', y0, y0 + 4);
+      const dV = wmean(v, 'cm', y1 - 4, y1) - wmean(v, 'cm', y0, y0 + 4);
+      return `<tr><td><i style="background:${COLOR[src]}"></i>${LABEL[src]}</td><td class="num">${y0}–${y1}</td>` +
+        `<td class="num"><b>${sg(dA)}</b></td><td class="num">${sg(dV)}</td></tr>`;
+    }).join('');
+    $('intlTable').innerHTML = '<thead><tr><th>Parliament</th><th>Years</th><th>Δ arousal</th><th>Δ valence</th></tr></thead><tbody>' + rows + '</tbody>';
+    // Bicameral contrast, computed from the export (not typed by hand).
+    const an = D.series.arousal.assemblee, se = D.series.arousal.senat;
+    const dAn = wmean(an, 'cm', 2022, 2026) - wmean(an, 'cm', 2007, 2016);
+    const dSe = wmean(se, 'cm', 2022, 2026) - wmean(se, 'cm', 2007, 2016);
+    $('intlTake').innerHTML = `Same country, same language, opposite paths: at a constant topic mix, the <b>Assemblée nationale</b> moves <b>${sg(dAn)} SD</b> in arousal ` +
+      `from 2007–2016 to 2022 onwards, while the <b>Sénat</b> moves <b>${sg(dSe)} SD</b>. The rise is an institutional story, not a language artefact.`;
+  }
+
+  function seg(id, key) {
+    $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      state[key] = b.dataset.v;
+      $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      chart();
+    }));
+  }
+
+  if ($('chIntl')) { seg('intlAxis', 'ax'); seg('intlKind', 'kind'); chart(); table(); }
 })();
 
 </script>
