@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM — Parliamentary Emotionality</title>
+<meta name="description" content="PRISM: what drives emotionality in parliamentary discourse? Topics, parliaments, time and speech-level contextual emotional deviation across four parliaments. Hi! PARIS Hi!ckathon 2026 — AI & Democracy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L28 26 H4 Z' fill='none' stroke='%2318334C' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#overview" aria-label="PRISM home">
+      <svg width="26" height="22" viewBox="0 0 52 44" aria-hidden="true">
+        <line x1="0" y1="26" x2="17" y2="24" stroke="#18334C" stroke-width="2.4"/>
+        <path d="M22 3 L40 39 H4 Z" fill="#fff" stroke="#18334C" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="31" y1="22" x2="52" y2="12" stroke="#4C83C3" stroke-width="2.4"/>
+        <line x1="32" y1="25" x2="52" y2="21" stroke="#278B77" stroke-width="2.4"/>
+        <line x1="33" y1="28" x2="52" y2="30" stroke="#D97706" stroke-width="2.4"/>
+        <line x1="34" y1="31" x2="52" y2="39" stroke="#9575CD" stroke-width="2.4"/>
+      </svg>
+      <b>PRISM</b>
+    </a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#dynamics">Emotional Dynamics</a></li>
+      <li><a href="#decomposition">Decomposition</a></li>
+      <li><a href="#explorer">Speech Explorer</a></li>
+      <li><a href="#research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<!-- ================================================================ OVERVIEW -->
+<section id="overview" class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hi! PARIS Hi!ckathon 2026 · AI &amp; Democracy</div>
+    <div class="hero-grid">
+      <div>
+        <h1>What drives emotionality in parliamentary discourse?</h1>
+        <p class="intro">PRISM reads the predicted <b>valence</b> (pleasant ↔ unpleasant) and <b>arousal</b> (calm ↔ activated) of parliamentary speeches against their context: topic, institution and period.</p>
+        <p class="acr"><b>PRISM</b> · Parliamentary Rhetoric Intelligence through Semantic Modeling</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="findings" id="findings"></div>
+  </div>
+</section>
+
+<!-- ================================================================ TOPICS -->
+<section id="topics">
+  <div class="wrap">
+    <div class="chapter"><span>1</span> · Discover</div>
+    <h2>What do parliaments discuss?</h2>
+    <div class="fig">
+      <div class="fig-head">
+        <h3 id="thTitle"></h3>
+        <div class="head-ctl">
+          <label class="ctl hidden" id="locSrcWrap">Parliament <select id="locSrc"></select></label>
+          <div class="tabs" role="tablist" id="topicTabs">
+            <button role="tab" aria-selected="true" data-t="global">Global topics</button>
+            <button role="tab" aria-selected="false" data-t="local">Local topics</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-6-4 inner">
+        <div><div id="chTopic" class="chart tall" role="img" aria-label="Topic heatmap"></div><p class="take" id="thTake"></p></div>
+        <div class="detail" id="topicDetail"></div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <h3 id="evoTitle"></h3>
+        <label class="ctl">Parliament <select id="evoSrc"></select></label>
+      </div>
+      <div class="chips" id="evoTopics" aria-label="Topics to display"></div>
+      <div id="chTopicEvo" class="chart" role="img" aria-label="Topic share over time"></div>
+      <p class="take" id="evoTake"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DYNAMICS -->
+<section id="dynamics">
+  <div class="wrap">
+    <div class="chapter"><span>2</span> · Analyze</div>
+    <h2>How do emotions vary across topics, institutions and time?</h2>
+    <p class="lede">Scores are standardised within each parliament (z): 0 is its average, ±1 one standard deviation of its speeches.</p>
+    <div class="controls toolbar">
+      <div class="seg" role="group" aria-label="Emotional dimension" id="dynAxis">
+        <button aria-pressed="false" data-v="valence">Valence</button>
+        <button aria-pressed="true" data-v="arousal">Arousal</button>
+      </div>
+      <label class="ctl">Parliament <select id="dynSrc"></select></label>
+      <label class="ctl">Topic <select id="dynTopic"></select></label>
+      <label class="ctl">Period <select id="dynPeriod"></select></label>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <h3 id="dynTitle"></h3>
+        <div class="tabs" role="tablist" id="dynTabs">
+          <button role="tab" aria-selected="true" data-t="ts">Over time</button>
+          <button role="tab" aria-selected="false" data-t="tsh">Topic × parliament</button>
+          <button role="tab" aria-selected="false" data-t="tt">Topic × time</button>
+          <button role="tab" aria-selected="false" data-t="va">Valence–arousal</button>
+        </div>
+      </div>
+      <div id="chDyn" class="chart tall" role="img" aria-label="Emotional dynamics chart"></div>
+      <p class="take" id="dynTake"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DECOMPOSITION -->
+<section id="decomposition">
+  <div class="wrap">
+    <div class="chapter"><span>3</span> · Explain</div>
+    <h2>New agenda, or a new tone on the same topics?</h2>
+    <div class="controls">
+      <label class="ctl">Parliament <select id="ssSrc"></select></label>
+      <div class="seg" role="group" aria-label="Emotional dimension" id="ssAxis">
+        <button aria-pressed="false" data-v="valence">Valence</button>
+        <button aria-pressed="true" data-v="arousal">Arousal</button>
+      </div>
+      <label class="ctl">Periods <select id="ssWin"></select></label>
+      <span id="ssCustom" class="controls hidden" style="margin:0">
+        <label class="ctl">From <select id="ssP0"></select></label>
+        <label class="ctl">to <select id="ssP1"></select></label>
+      </span>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <h3 id="ssTitle"></h3>
+        <div class="tabs" role="tablist" id="ssTabs">
+          <button role="tab" aria-selected="true" data-t="wf">Agenda vs tone</button>
+          <button role="tab" aria-selected="false" data-t="topic">By topic</button>
+        </div>
+      </div>
+      <div id="chSS" class="chart" role="img" aria-label="Agenda and within-topic decomposition"></div>
+      <p class="take" id="ssTake"></p>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <h3 id="r2Title"></h3>
+        <div class="tabs" role="tablist" id="r2Tabs">
+          <button role="tab" aria-selected="true" data-t="shap">Explained variance</button>
+          <button role="tab" aria-selected="false" data-t="resid">Residual spread</button>
+        </div>
+      </div>
+      <div id="chR2" class="chart short" role="img" aria-label="Explanatory power of context"></div>
+      <div class="take" id="r2Take"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SPEECH EXPLORER -->
+<section id="explorer">
+  <div class="wrap">
+    <div class="chapter"><span>4</span> · Decompose</div>
+    <h2>Is this speech unusually emotional for its context?</h2>
+    <p class="lede">Predicted score = what its context predicts + the <b>Contextual Emotional Deviation</b> (CED). <span id="spStat"></span></p>
+    <div class="examples" id="examples"></div>
+    <div class="explorer">
+      <aside class="browser" aria-label="Speech browser">
+        <div class="filters">
+          <div class="seg" role="group" aria-label="Emotional dimension" id="spAxis" style="width:max-content">
+            <button aria-pressed="false" data-v="valence">Valence</button>
+            <button aria-pressed="true" data-v="arousal">Arousal</button>
+          </div>
+          <div class="row">
+            <select id="spSrc" aria-label="Parliament"></select>
+            <select id="spTopic" aria-label="Global topic"></select>
+          </div>
+          <div class="row">
+            <select id="spCat" aria-label="Example type"></select>
+            <select id="spSort" aria-label="Sort by"></select>
+          </div>
+          <input type="search" id="spSearch" placeholder="Search excerpts…" aria-label="Search speech excerpts">
+        </div>
+        <div class="count" id="spCount"></div>
+        <div class="list" id="spList"></div>
+      </aside>
+      <div>
+        <div class="fig" id="spDetail"></div>
+        <div class="fig">
+          <div class="fig-head">
+            <h3 id="spTitle"></h3>
+            <div class="tabs" role="tablist" id="spTabs">
+              <button role="tab" aria-selected="true" data-t="wf">Decomposition</button>
+              <button role="tab" aria-selected="false" data-t="dist">Similar speeches</button>
+            </div>
+          </div>
+          <div id="chSp" class="chart" role="img" aria-label="Speech decomposition"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="chapter"><span>5</span> · Understand</div>
+    <h2>Method, robustness and limits</h2>
+    <div class="pipeline" aria-label="Scientific pipeline">
+      <div class="step"><b>Speeches</b><span id="pipeN"></span></div>
+      <div class="step"><b>Frozen emotion model</b><span id="pipeModel"></span></div>
+      <div class="step"><b>Topics</b><span>global: GloVe-mean k-means · local: TF-IDF + NMF per parliament</span></div>
+      <div class="step"><b>Statistics</b><span>within-parliament z · constant-mix trends · shift-share</span></div>
+      <div class="step"><b>Decomposition</b><span>additive ridge, cross-fitted · Shapley R² · CED</span></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Robustness</h3>
+        <div id="robust"></div>
+      </div>
+      <div>
+        <h3>Limitations</h3>
+        <ul class="lims">
+          <li>Scores are predictions of a frozen model, not human ratings; there is no independent ground truth.</li>
+          <li>Topics are unsupervised clusters with uncertain boundaries.</li>
+          <li>Languages and transcription styles differ: we compare positions within each parliament, not raw levels.</li>
+          <li>All results are associations, not causes; explained variance is not causal importance.</li>
+          <li>The CED mixes unobserved context, style and measurement error. It is never a speaker's intention.</li>
+          <li>No speaker data: speech-level only, names masked. Emotionality is not a measure of democratic quality.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:26px 0 8px">Why it matters</h3>
+    <div class="audiences">
+      <div class="aud"><b>Researchers</b>Rerun the same method with any frozen emotion model.</div>
+      <div class="aud"><b>Journalists</b>Test whether a "more heated" story is about agenda or tone.</div>
+      <div class="aud"><b>Citizens</b>Read a debate's tone against what is usual for its topic.</div>
+      <div class="aud"><b>Institutions</b>Monitor discourse with speech-level, non-personal indicators.</div>
+    </div>
+    <div class="usecase" id="usecase"></div>
+    <h3 style="margin:26px 0 8px">Research materials</h3>
+    <div class="materials" id="materials"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PRISM — Parliamentary Rhetoric Intelligence through Semantic Modeling · Hi! PARIS Hi!ckathon 2026 (HEC Paris × Institut Polytechnique de Paris), theme <em>AI &amp; Democracy</em>.</span>
+    <span id="footMeta"></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js"></script>
+<script src="data/prism-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
