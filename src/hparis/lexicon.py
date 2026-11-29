@@ -4,13 +4,9 @@
 # Hi ! PARIS Center.
 """Unsupervised valence / arousal scores built from the provided NRC VAD columns.
 
-No label is used anywhere in this module.
-
-- `NRCBaseline`: the mean NRC score of the words found in the speech (`nrc_V_mean`,
-  `nrc_A_mean`). The data already sets it to 0.5 (neutral) when no word is found.
-- `NRCShrinkage`: empirical-Bayes shrinkage of that mean towards the parliament average.
-  A speech where NRC recognises 2 words gets a very noisy mean; it is pulled towards its
-  parliament mean, with a strength that is estimated from the data itself.
+Provides `NRCBaseline` (raw `nrc_V_mean`/`nrc_A_mean`) and `NRCShrinkage` (empirical-Bayes
+shrinkage of noisy low-hit means toward the parliament average, estimated without labels;
+`docs/METHOD_V6.md`). Used as the base `nrc` component in `EnsembleScorer`.
 """
 from __future__ import annotations
 

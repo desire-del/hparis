@@ -1,0 +1,142 @@
+% Article scientifique (2 pages max) — Hi!ckathon 2026, IA & Démocratie, tâche 1.
+% Compilation : xelatex article_v7.tex (deux passes) ou pdflatex article_v7.tex.
+% Figure : python make_figures.py (régénère fig_gains.png depuis les valeurs des rapports).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+% babel en mode « ini » (locale française) : évite french.ldf, qui exige scalefnt.sty,
+% absent de cette installation MiKTeX.
+\usepackage{babel}
+\babelprovide[import,main,hyphenrules=french]{french}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.6cm,columnsep=0.55cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{microtype}
+
+\setlist{nosep,leftmargin=1.1em}
+\titleformat{\section}{\normalfont\bfseries\large}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{0.8em}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{5pt}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\Large\bfseries Apprendre l'émotion là où des humains l'ont notée, puis la transporter :\\[1pt]
+valence et éveil de discours parlementaires sans étiquettes ni modèle pré-entraîné}\\[4pt]
+{\small Hi!ckathon 2026 (HEC Paris, IP Paris, Hi!\,PARIS) · IA \& Démocratie · Équipe : [à compléter]}
+\end{center}
+\vspace{2pt}}]
+
+\section{I. Vue d'ensemble}
+
+\textbf{Problème.} L'émotionnalité du débat parlementaire (sa \emph{valence}, du négatif au positif, et son \emph{éveil}, du calme à l'activé) est un indicateur de la qualité de la délibération démocratique : polarisation, théâtralisation, apaisement. Encore faut-il pouvoir la mesurer de façon comparable, à grande échelle et dans plusieurs langues. Le corpus couvre quatre chambres (Assemblée nationale, Sénat, Chambre des communes, Congrès des États-Unis ; 1988--2026 ; 869\,896 interventions d'apprentissage, 372\,812 de test), plus 438\,394 interventions italiennes pour comparaison. La métrique est le coefficient de concordance de Lin (CCC, \cite{lin}), qui pénalise à la fois l'ordre, le biais de moyenne et la dispersion. Trois verrous rendent la tâche inhabituelle : (i) \textbf{aucune étiquette d'entraînement} n'est fournie, (ii) \textbf{tout modèle pré-entraîné et toute API sont interdits}, (iii) la moitié du corpus est en français, langue pour laquelle nous ne disposons d'aucune note humaine au niveau de la phrase politique.
+
+\textbf{Notre solution.} Puisque le corpus n'a pas de cible, nous \emph{apprenons l'émotion là où des humains l'ont notée}, puis nous la \emph{transportons} vers les discours qui n'en ont pas. Un professeur anglais appris de zéro est entraîné sur des notes humaines publiques, spécialisé au discours politique, puis transmis au français par un pont fondé sur les colonnes fournies. Tout est appris de zéro, sur CPU, à partir de nos données et de corpus et lexiques de recherche cités.
+
+\section{III. Approche scientifique}
+
+\subsection{Prétraitement et prévention des fuites}
+Les plis de validation sont toujours groupés : par texte exact (21,5\,\% de doublons procéduraux), par séance (\texttt{source|date}) ou par orateur. Les colonnes de réaction de l'assemblée (applaudissements, rires, interruptions) sont \textbf{exclues de toutes les entrées} et servent seulement de critère externe de validité. Les discours sont découpés en phrases ; la tokenisation conserve la ponctuation expressive.
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[node distance=3mm and 4mm, font=\scriptsize,
+  box/.style={draw=black!55, rounded corners=1.5pt, align=center, inner sep=2.5pt, fill=#1},
+  box/.default=white, >=latex]
+\node[box=black!6, minimum width=2.2cm] (hum) {Notes humaines\\EmoBank, SemEval\\Cochrane\\Gennaro-Ash};
+\node[box=black!6, minimum width=2.2cm, below=of hum] (cor) {200\,000 discours\\EN (nos données)};
+\node[box=blue!10, minimum width=2.4cm, right=of hum, yshift=-5mm] (prof) {\textbf{[1--3] Professeur}\\\textbf{anglais}\\PPMI+SVD, SIF\\Ridge + MLP\\ponctuation};
+\node[box=blue!10, minimum width=2.2cm, right=6mm of prof] (pont) {\textbf{[4] Pont FR}\\LightGBM + MLP\\173 colonnes};
+\node[box, minimum width=2.4cm, below=6mm of prof] (ech) {\textbf{[5]} Échelle\\commune\\(notes EmoBank)};
+\node[box, minimum width=2.2cm, below=6mm of pont] (ens) {Ensemble final\\V : v5 + professeur\\A : professeur};
+\draw[->] (hum) -- (prof); \draw[->] (cor) -- (prof);
+\draw[->] (prof) -- (pont);
+\draw[->] (prof) -- node[left,font=\tiny]{EN} (ech);
+\draw[->] (pont.south west) -- node[midway,above,sloped,font=\tiny]{FR, IT} (ech.north east);
+\draw[->] (ech) -- (ens);
+\end{tikzpicture}
+\caption{Chaîne v7 : apprendre là où des humains ont noté (gauche), puis transporter vers les discours sans cible (étapes [1] à [5]).}
+\label{fig:chaine}
+\end{figure}
+
+\subsection{Modèle (figure~\ref{fig:chaine})}
+\textbf{(1) Professeur anglais appris de zéro.} Des plongements de mots (300 dimensions, 35\,000 mots) sont appris par factorisation SVD d'une matrice PPMI \cite{levy} construite sur 200\,000 discours anglais du concours et les phrases d'EmoBank (209\,061 documents, 83\,s sur CPU). Les phrases sont encodées par moyenne SIF \cite{sif}. La tête retenue mélange 0,85 d'une régression Ridge sur TF-IDF (mots 1--2, caractères 3--5) concaténé aux vecteurs SIF et 0,15 d'un perceptron (256, 64), entraînés sur les notes humaines d'EmoBank \cite{emobank} (environ 10\,000 phrases) et, pour la valence, sur SemEval-2018 V-reg \cite{semeval}.
+\textbf{(2) Adaptation au discours politique.} Nous ajoutons deux corpus politiques notés par des humains : 1\,020 phrases de la Chambre des communes du Canada notées en sentiment et activation \cite{cochrane}, et 5\,346 jugements par paires sur 3\,368 phrases du Congrès \cite{gennaro}, convertis en score latent par un modèle de Bradley-Terry codé de zéro. Les poids de domaine (Cochrane V 0,3, A 0,05 ; Gennaro-Ash A 2,0) sont choisis par validation croisée à 5 plis groupés par orateur, sous la contrainte de ne pas perdre plus de 0,01 sur EmoBank.
+\textbf{(3) Ponctuation.} Jetons \texttt{!}, \texttt{?}, \texttt{...}, mots en majuscules et cinq traits explicites, car l'éveil d'une transcription passe largement par ces marques. Le professeur note chaque phrase ; la note du discours est la moyenne pondérée par le nombre de mots.
+\textbf{(4) Pont français.} Appliquer un modèle anglais à du texte français serait arbitraire. Nous apprenons donc, sur 150\,000 discours anglais (75\,000 UK, 75\,000 US), à reproduire la note du professeur à partir des seules colonnes fournies par les organisateurs et calculées sur une traduction anglaise (lexique NRC VAD \cite{nrc}, GloVe moyens fournis, marqueurs rhétoriques), avec LightGBM moyenné à un perceptron (128, 64). Une \textbf{validation adverse} par colonne (AUC de séparation anglais/français > 0,70) écarte 6 colonnes qui trahissent la langue (par ex. part de caractères non ASCII, AUC 0,89) ; 173 entrées sont conservées.
+\textbf{(5) Échelle commune et ensemble.} Aucune standardisation par langue n'est appliquée au professeur : sa moyenne brute est gardée et seule la dispersion globale est ramenée à celle des notes humaines d'EmoBank, ce qui préserve les écarts réels entre chambres. Les constantes d'échelle sont fixées une fois pour toutes : la note d'un discours ne dépend pas des autres lignes du lot. En valence, le professeur est combiné à notre ensemble antérieur (v5 : TF-IDF EmoBank, lexiques NRC VAD, Warriner \cite{warriner}, VADER, NRC français et méta-modèle appris sur notes humaines hors pli) selon une règle par langue : 1:1 en anglais, où les deux voies lisent le texte, 2:1 en français en faveur de v5, puisque le professeur n'y lit le texte qu'à travers le pont ; cette règle égalise les niveaux de valence entre les deux langues. L'éveil vient du professeur seul et garde l'échelle commune.
+
+\subsection{Frugalité, robustesse, équité}
+\textbf{Frugalité.} Aucun GPU. Inférence de 10\,000 discours en 13,6\,s sur CPU (pic de 461\,Mo), à partir d'un seul fichier modèle, sans réseau. Apprentissage : 83\,s pour les plongements, moins d'une minute par réglage de l'adaptation politique, environ 25\,min pour noter 150\,000 discours et ajuster le pont, sur un ordinateur portable.
+\textbf{Robustesse.} Validation croisée groupée partout ; validation adverse contre les biais de langue ; la note d'un discours ne dépend pas du lot (écart maximal $< 10^{-7}$ entre 10\,000 lignes et test entier). Sur le pont v6, deux ponts appris sur des parlements anglais disjoints (UK seul, US seul) donnent des notes françaises très proches ($r = 0{,}955$ en valence, $0{,}953$ en éveil) et trois graines donnent $r \geq 0{,}997$.
+\textbf{Équité.} Analyse par parlement, décennie et longueur avec intervalles bootstrap (v6) : l'éveil reste indépendant de la longueur dans chaque chambre ($|\rho| < 0{,}09$) ; seules les interventions de 10 mots ou moins restent fragiles. Aucune analyse ne porte sur un individu nommé.
+
+\section{IV. Résultats et perspectives}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gains.png}
+\caption{Gains mesurés sur des notes humaines tenues à l'écart, par étape de la figure~\ref{fig:chaine}. [1] TF-IDF + Ridge $\to$ professeur PPMI+SVD (ParlaSent EN, 6 niveaux) ; [2] professeur EmoBank $\to$ adaptation politique (CV 5 plis groupés par orateur ; précision par paire pour Gennaro-Ash) ; [3] sans $\to$ avec ponctuation (EmoBank test) ; [4] pont à colonnes antérieures $\to$ pont v2 (fidélité au professeur hors pli, 5 plis par séance, 150\,000 discours). $\rho$ : Spearman, $r$ : Pearson. Sources : \cite{emobank,cochrane,gennaro,parlasent} ; rapports du dépôt.}
+\label{fig:gains}
+\end{figure}
+
+\textbf{Preuves chiffrées (figure~\ref{fig:gains}).} Chaque composante du professeur et du pont a été retenue sur une mesure tenue à l'écart : notes humaines ou fidélité hors pli. Les plongements appris sur nos propres discours font le plus grand saut : sur ParlaSent \cite{parlasent}, phrases parlementaires britanniques notées par des humains, la corrélation passe de 0,49 à 0,62. Sans aucun réentraînement, le professeur neuronal bat déjà le TF-IDF sur les phrases canadiennes (valence : 0,62 contre 0,50) ; l'adaptation politique porte ce score à 0,73 en valence et de 0,27 à 0,38 en éveil, en validation croisée par orateur. La ponctuation fait passer l'éveil EmoBank de 0,37 à 0,46. Le pont reproduit le professeur avec une fidélité hors pli de 0,92 en valence et 0,90 en éveil : le français hérite de l'essentiel du signal anglais.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mesure humaine & TF-IDF & PPMI & + polit. & + ponct. \\
+\midrule
+Cochrane, valence ($\rho$) & 0,50 & 0,62 & 0,73 & \textbf{0,74} \\
+Cochrane, éveil ($\rho$) & 0,17 & 0,26 & 0,36 & \textbf{0,38} \\
+Gennaro-Ash, préc. paire & 0,79 & 0,82 & \textbf{0,85} & \textbf{0,85} \\
+ParlaSent, valence ($\rho$) & 0,49 & \textbf{0,62} & 0,61 & 0,61 \\
+\bottomrule
+\end{tabular}
+\caption{Professeurs successifs sur le discours politique noté par des humains : TF-IDF + Ridge, professeur PPMI+SVD, + étiquettes politiques, + ponctuation (professeur final). Colonnes 1--2 sans réentraînement ; colonnes 3--4 hors pli (5 plis par orateur pour Cochrane, par paire pour Gennaro-Ash), $\rho$ poolé.}
+\label{tab:prof}
+\end{table}
+
+\textbf{Comparaisons (tableau~\ref{tab:prof}).} L'adaptation politique se paie d'une perte d'au plus 0,01 sur ParlaSent et sur EmoBank : nous spécialisons le professeur au débat parlementaire, au prix d'un léger recul sur le texte général, et nous le mesurons.
+
+\textbf{Interprétation.} Trois enseignements. D'abord, le vocabulaire du domaine compte plus que la complexité du modèle : des vecteurs appris sur 200\,000 discours, sans pré-entraînement externe, apportent plus que tout réglage de tête. Ensuite, la valence se lit bien dans le texte, l'éveil beaucoup moins : il plafonne vers 0,4 même avec des étiquettes politiques, comme l'observent Cochrane et al. \cite{cochrane}, car il passe aussi par la voix. Enfin, l'éveil se transfère moins bien entre chambres que la valence (UK vers US : $r = 0{,}89$ en valence contre $0{,}62$ en éveil pour le pont v6) : l'activation est en partie propre aux usages de chaque parlement, ce qui justifie une échelle commune qui garde les écarts de niveau plutôt que de les effacer.
+
+\textbf{Limites.} (i) Nos cibles sont des étiquettes « argent » : EmoBank vient d'actualités, de blogs et de fiction, et les corpus politiques sont petits (1\,020 phrases). (ii) Le français est lu à travers une traduction anglaise fournie : les nuances idiomatiques peuvent s'y perdre, et la dispersion de l'éveil français dépend du pont. (iii) Il n'existe pas de note humaine française pour valider directement. (iv) L'échelle de sortie découle des notes EmoBank et n'est pas garantie identique à celle de la cible cachée. (v) Nos mesures sont des corrélations, pas des causes, et un corpus parlementaire n'est pas la population.
+
+\textbf{Ce qui reste ouvert.} Une campagne d'annotation française d'un millier de phrases suffirait à remplacer le pont par une validation directe ; l'audio des séances permettrait de mesurer l'éveil là où le texte échoue ; l'Italie, déjà notée par le même pont, ouvre la comparaison internationale.
+
+\vspace{-2pt}
+{\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{emobank} S. Buechel, U. Hahn. EmoBank. \emph{EACL}, 2017.
+\bibitem{cochrane} C. Cochrane et al. The automatic analysis of emotion in political speech based on transcripts. \emph{Political Communication} 39(1), 2022.
+\bibitem{gennaro} G. Gennaro, E. Ash. Emotion and reason in political language. \emph{The Economic Journal} 132(643), 2022.
+\bibitem{parlasent} M. Mochtak, P. Rupnik, N. Ljube\v{s}i\'c. The ParlaSent multilingual training dataset for sentiment identification in parliamentary proceedings. \emph{LREC-COLING}, 2024.
+\bibitem{nrc} S. M. Mohammad. Obtaining reliable human ratings of valence, arousal, and dominance for 20,000 English words. \emph{ACL}, 2018 ; NRC VAD v2.1, 2025.
+\bibitem{semeval} S. M. Mohammad et al. SemEval-2018 Task 1: Affect in tweets. 2018.
+\bibitem{warriner} A. B. Warriner, V. Kuperman, M. Brysbaert. Norms of valence, arousal, and dominance for 13,915 English lemmas. \emph{Behavior Research Methods} 45, 2013.
+\bibitem{levy} O. Levy, Y. Goldberg, I. Dagan. Improving distributional similarity with lessons learned from word embeddings. \emph{TACL} 3, 2015.
+\bibitem{sif} S. Arora, Y. Liang, T. Ma. A simple but tough-to-beat baseline for sentence embeddings. \emph{ICLR}, 2017.
+\bibitem{lin} L. I.-K. Lin. A concordance correlation coefficient to evaluate reproducibility. \emph{Biometrics} 45(1), 1989.
+\end{thebibliography}}
+
+\end{document}

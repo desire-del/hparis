@@ -45,9 +45,11 @@ def build_model(method: str, params_path: Path):
 
 
 def needed_columns(method: str, model=None) -> list[str] | None:
-    """Columns to read: ensemble reads text; distant models also read their numeric inputs."""
+    """Columns to read: the ensemble and distant models declare their own inputs."""
     if method in ("distant", "distant_combo"):
         return model.needed_columns() if model is not None else None
+    if method == "ensemble" and model is not None:
+        return model.required_columns()
     extra = [config.TEXT_COL] if method == "ensemble" else []
     return [config.ID_COL, *NEEDED_COLS, *extra]
 
