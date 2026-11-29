@@ -1,4 +1,4 @@
-.PHONY: setup parquet preprocess submissions3 mlar0 baseline submit test lint task2
+.PHONY: setup parquet preprocess submissions3 mlar0 baseline submit test lint task2 prism
 
 setup:          ## create venv + install deps
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
@@ -38,3 +38,6 @@ task2:          ## Task 2: topics, contextual decomposition, robustness, White B
 	PYTHONPATH=src .venv/bin/python scripts/task2_phase23_report.py --instrument final
 	PYTHONPATH=src .venv/bin/python scripts/task2_robustness.py
 	PYTHONPATH=src .venv/bin/python scripts/task2_white_book.py
+
+prism:          ## PRISM web observatory: export Task 2 results to site/ (+ single-file site/prism.html)
+	PYTHONPATH=src .venv/bin/python scripts/prism_export.py --bundle
