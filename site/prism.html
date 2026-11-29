@@ -408,6 +408,16 @@ details.jury[open] { padding-bottom: 18px; }
 details.jury h3 { font-size: 15px; margin-bottom: 6px; }
 @media (max-width: 900px) { .howto { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 34px; } .hero::after { display: none; } }
 
+/* ---- form pass 2 ---- */
+.hero p.headline { font: 600 17px/1.45 var(--serif); color: var(--navy); border-left: 3px solid #D97706; padding: 2px 0 2px 12px; margin: 4px 0 12px; max-width: 640px; }
+.lede { font-size: 16.5px; }
+.tbl.intl td { padding: 9px 8px; }
+.tbl.intl td b { font-size: 15px; }
+#parliaments .fig h3 { font-size: 16.5px; }
+section .wrap > h2 + .lede { margin-top: 2px; }
+footer { background: #0F1E2E; color: #CBD5E1; border-top: 0; }
+footer a { color: #fff; }
+
 </style>
 </head>
 <body>
@@ -432,7 +442,6 @@ details.jury h3 { font-size: 15px; margin-bottom: 6px; }
       <li><a href="#dynamics">Dynamics</a></li>
       <li><a href="#decomposition">Agenda vs tone</a></li>
       <li><a href="#explorer">Speech explorer</a></li>
-      <li><a href="#model">How we measure</a></li>
       <li><a href="#research">Method</a></li>
     </ul>
   </div>
@@ -447,6 +456,7 @@ details.jury h3 { font-size: 15px; margin-bottom: 6px; }
       <div>
         <h1>What drives emotionality in parliamentary discourse?</h1>
         <p class="intro">PRISM reads the predicted <b>valence</b> (pleasant ↔ unpleasant) and <b>arousal</b> (calm ↔ activated) of parliamentary speeches against their context: topic, institution and period.</p>
+        <p class="headline">Since 2022, the French Assemblée nationale speaks in a more heated tone on the same topics. The Sénat does not.</p>
         <p class="acr"><b>PRISM</b> · Parliamentary Rhetoric Intelligence through Semantic Modeling</p>
       </div>
       <div class="kpis" id="kpis"></div>
@@ -470,7 +480,7 @@ details.jury h3 { font-size: 15px; margin-bottom: 6px; }
   <div class="wrap">
     <div class="chapter"><span>1</span> · Compare</div>
     <h2>Four parliaments, one yardstick: who is heating up?</h2>
-    <p class="lede">Each line is a parliament compared with its own average, at a <b>constant topic mix</b>: a change cannot come from a new agenda, only from a new tone. This makes French and English chambers comparable without assuming their raw levels are.</p>
+    <p class="lede">Each line compares a parliament with its own average, <b>topics held constant</b>: a change can only come from a new tone, not from a new agenda.</p>
     <div class="controls">
       <div class="seg" role="group" aria-label="Emotional dimension" id="intlAxis">
         <button aria-pressed="false" data-v="valence">Valence</button>
@@ -490,8 +500,7 @@ details.jury h3 { font-size: 15px; margin-bottom: 6px; }
       <div class="fig">
         <h3>Change from the first to the last five years (SD)</h3>
         <table class="tbl intl" id="intlTable"></table>
-        <p class="note">Constant topic mix, z within each parliament; 3-year moving average on the chart. Italy (438k speeches) is held out: it has no prediction target and is out of domain (adversarial AUC 1.00), so we do not compare it on this scale.</p>
-        <p class="note">Reading: these are associations measured on predicted scores, not causes. They echo the rise of the emotional register in the French National Assembly reported by Algan, Subtil &amp; Renault (<i>La fièvre parlementaire</i>, 2025).</p>
+        <p class="note">Scores in standard deviations (SD) within each parliament, topics held constant; 3-year average on the chart. Associations, not causes. Consistent with <i>La fièvre parlementaire</i> (Algan, Subtil &amp; Renault, 2025).</p>
       </div>
     </div>
   </div>
@@ -647,61 +656,10 @@ details.jury h3 { font-size: 15px; margin-bottom: 6px; }
   </div>
 </section>
 
-<!-- ================================================================ MODEL v7 (how we measure) -->
-<section id="model">
-  <div class="wrap">
-    <div class="chapter"><span>6</span> · Measure</div>
-    <h2>How does a computer read the emotion of a speech?</h2>
-    <p class="lede">No one labelled these 1.2 million speeches. Our model (v7) learned what “pleasant” and “heated” mean from thousands of sentences that <b>people rated by hand</b>, including speeches from the Canadian Commons and the US Congress. It then scores every speech the same way, in French and in English.</p>
-    <div class="howto">
-      <div class="hstep"><span>1</span><b>Learn from people</b>Public datasets where humans rated sentences from unpleasant to pleasant and from calm to heated.</div>
-      <div class="hstep"><span>2</span><b>Read English speeches</b>Sentence by sentence, with punctuation and capitals that signal excitement.</div>
-      <div class="hstep"><span>3</span><b>Bridge to French</b>The French chambers are scored through measures shared by both languages, after removing those that only reveal the language.</div>
-      <div class="hstep"><span>4</span><b>One common scale</b>Every speech gets a valence and an arousal score between 0 and 1, comparable across parliaments.</div>
-    </div>
-    <div class="kpis kpis4">
-      <div class="kpi"><div class="v">0.52 · 0.46</div><div class="l">best leaderboard score (CCC)</div><div class="d">valence · arousal, team submissions</div></div>
-      <div class="kpi"><div class="v">14 s</div><div class="l">to score 10,000 speeches</div><div class="d">light, frugal, no GPU needed</div></div>
-      <div class="kpi"><div class="v">0</div><div class="l">pre-trained models or APIs</div><div class="d">everything learned from scratch</div></div>
-      <div class="kpi"><div class="v">1 file</div><div class="l">self-contained model</div><div class="d">a speech always gets the same score</div></div>
-    </div>
-    <details class="jury">
-      <summary>For the jury: technical choices and evidence</summary>
-      <div class="grid2">
-        <div>
-          <h3>Each choice was kept only if held-out human ratings improved</h3>
-          <table class="tbl">
-            <thead><tr><th>Choice</th><th>Held-out evidence</th></tr></thead>
-            <tbody>
-              <tr><td>Neural teacher learned from scratch (PPMI+SVD vectors, SIF, TF-IDF + Ridge and MLP)</td><td class="num">ParlaSent EN 6 levels, Spearman <b>0.62</b> vs 0.49 (TF-IDF)</td></tr>
-              <tr><td>Political labels (Cochrane et al. 2022, Gennaro &amp; Ash 2022)</td><td class="num">Cochrane valence 0.62 → <b>0.73</b>; pair accuracy 0.81 → <b>0.85</b> (speaker-grouped CV)</td></tr>
-              <tr><td>Punctuation and capitals</td><td class="num">EmoBank arousal, Pearson 0.36 → <b>0.45</b></td></tr>
-              <tr><td>Bridge v2 to French (LightGBM + MLP, 173 columns)</td><td class="num">fidelity <b>0.92</b> V / <b>0.84</b> A, session-grouped 5-fold CV; 6 columns with adversarial AUC &gt; 0.70 removed</td></tr>
-              <tr><td>Europarl French projection</td><td class="na">rejected: reactions AUC 0.40 on French debates</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div>
-          <h3>Frugal, robust and fair by construction</h3>
-          <dl class="methods one">
-            <dt>Frugality</dt><dd>10,000 speeches in 13.6 s (preset s14) or 27.3 s (s13), read in chunks of 2,000 rows with only the needed columns.</dd>
-            <dt>Robustness</dt><dd>Reference moments are stored in the model: a speech gets the same score alone, in 10,000 rows or in the full test set (checked to 1e-12).</dd>
-            <dt>Fairness across parliaments</dt><dd>One common scale; French weighted 2 : 1 toward the direct reader; language-revealing columns removed.</dd>
-            <dt>No circularity</dt><dd>Applause, laughter and interruptions are never inputs: they serve as an external validity test (11 of 12 checks passed).</dd>
-          </dl>
-          <h3 style="margin-top:14px">Live assessment, one command</h3>
-          <pre class="cmd"><code>PYTHONPATH=src python -m hparis.live_predict --model models/v7_final_s14.joblib --out submissions/live.csv</code></pre>
-          <p class="note">Code: <a href="https://github.com/desire-del/hparis">github.com/desire-del/hparis</a> · method: <code>docs/METHOD_V7.md</code></p>
-        </div>
-      </div>
-    </details>
-  </div>
-</section>
-
 <!-- ================================================================ RESEARCH -->
 <section id="research">
   <div class="wrap">
-    <div class="chapter"><span>7</span> · Understand</div>
+    <div class="chapter"><span>6</span> · Understand</div>
     <h2>Method, robustness and limits</h2>
     <div class="pipeline" aria-label="Scientific pipeline">
       <div class="step"><b>Speeches</b><span id="pipeN"></span></div>
