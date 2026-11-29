@@ -25,7 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))  # make `hparis` importable without installing the package
 
-from hparis.live_predict import load_model  # noqa: E402
+from hparis.live_predict import load_model
 
 TARGETS = ["valence_chunks_weighted_mean", "arousal_chunks_weighted_mean"]
 
