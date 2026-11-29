@@ -133,3 +133,29 @@ Le leaderboard donne un CCC par axe. À calibration égale avec `textlex` :
 - Les graines sont un choix heuristique. Une autre liste donnerait un autre axe, surtout pour l'arousal (instable).
 - F3 est faible (saturations de 0,1 à 0,3) et repose sur des colonnes souvent nulles.
 - Sans annotation humaine, aucune validation dans le bon domaine : seul le leaderboard tranche.
+
+## 7. Échelle par langue (candidat `rel`, `make rel`)
+
+**Constat (sans étiquette).** Le CCC est calculé sur tout le test, donc la dispersion donnée à chaque langue compte.
+Avec un Ridge par langue, textlex donne au français un écart-type **2 à 2,5 fois** celui de l'anglais (valence :
+0,090 / 0,095 contre 0,038 / 0,054), alors que le français est la langue la moins fiable (interventions très courtes,
+saturation sur le facteur 0,71 contre 0,95). Le bruit français pèse donc trop dans la corrélation globale. En arousal,
+2 % des lignes (formules de procédure d'une ligne) portent 49 % de la variance.
+
+**Principe.** Si un score $z_g$ a une corrélation $r_g$ avec la cible dans le groupe $g$, la meilleure prédiction
+globale est $\mu_g + r_g\,\sigma_Y\,z_g$ : plus un groupe est bruité, plus sa dispersion doit être faible. Avec des
+écarts-types de cible égaux entre langues et $r_g \propto$ la saturation de textlex sur le facteur MLAR-0, le calcul
+donne un ρ global multiplié par environ **1,12** en valence (0,746 c → 0,839 c, où c = corr(facteur, cible)).
+Ce gain est une estimation, pas une mesure.
+
+**Transformation** (par langue, puis calibration globale inchangée) : écrêtage à médiane ± 4 écarts-types robustes
+(1,4826 × MAD), écart-type ∝ saturation (valence EN 0,95, FR 0,71), moyenne de la langue conservée.
+
+**Le candidat teste une idée par axe**, puisque le leaderboard note les deux axes séparément :
+- **valence** = textlex remis à l'échelle (corr 0,88 avec textlex). Hypothèse : *réduire la dispersion du français
+  améliore ρ* ;
+- **arousal** = MLAR-0 tel quel (corr 0,66 avec textlex). Hypothèse : *l'axe GloVe d'arousal français apporte de
+  l'émotion* (section 6).
+
+**Risque.** Si la cible a vraiment une dispersion bien plus forte en français (par exemple parce que les textes
+courts reçoivent des scores extrêmes), la remise à l'échelle fait baisser la valence. Le résultat du leaderboard le dira.
