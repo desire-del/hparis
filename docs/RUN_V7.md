@@ -23,3 +23,13 @@ PYTHONPATH=src python -m hparis.v7_blend build --preset s14 --v5 models/ensemble
 ```
 
 Voir [docs/METHOD_V7.md](docs/METHOD_V7.md) et [docs/LIVE_EVAL.md](docs/LIVE_EVAL.md).
+
+## Évaluation en direct (dimanche 16h)
+
+Le modèle final est un seul point de contrôle, `models/v7_final_s14.joblib` (à copier dans `models/`, il n'est pas dans git). Depuis la racine du dépôt, avec `requirements.txt` installé :
+
+```bash
+python scripts/run_inference.py train.csv
+```
+
+Le script lit les 10 000 premières lignes (`pd.read_csv(path, nrows=10000)`), applique le prétraitement et l'inférence dans `model.predict`, puis écrit `submissions/live.csv`. Mesuré : environ 10 s sur CPU, sans réseau ni ressource externe.
