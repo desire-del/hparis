@@ -6,9 +6,6 @@
 
 Nothing here trains or changes a model. To analyse another existing model, add one line to
 `REGISTRY` (or pass a path): the Task 2 methodology stays identical.
-
-`lb` holds the leaderboard CCC of the file's ranking (Lin's CCC on the hidden test labels,
-reported in reports/experiments.md). It is the only external validity figure we have.
 """
 from __future__ import annotations
 
@@ -28,22 +25,20 @@ class Instrument:
     name: str
     path: Path
     family: str
-    lb: tuple[float | None, float | None]  # leaderboard CCC (valence, arousal) of the ranking
 
 
 REGISTRY = {
     "final": Instrument("final", SUB / "final_20261129_1023.csv",
-                        "stack m1+xview (V) / m1+xview+textlex+intensity (A)", (0.52, 0.38)),
+                        "stack m1+xview (V) / m1+xview+textlex+intensity (A)"),
     "m1_affect": Instrument("m1_affect", SUB / "keep" / "m1_affect_20261128_1531.csv",
-                            "EmoBank-anchored transfer (TF-IDF ridge + FR bridge)", (0.43, 0.34)),
+                            "EmoBank-anchored transfer (TF-IDF ridge + FR bridge)"),
     "rank_xview": Instrument("rank_xview", SUB / "keep" / "rank_xview_20261128_1850.csv",
-                             "pairwise ranking MLP, cross-view", (0.49, 0.23)),
+                             "pairwise ranking MLP, cross-view"),
     "textlex": Instrument("textlex", SUB / "keep" / "textlex_20261128_1235.csv",
-                          "learned lexicon, cross-fitted", (0.30, 0.16)),
+                          "learned lexicon, cross-fitted"),
     "hmvat_T4": Instrument("hmvat_T4", SUB / "hmvat_T4_s42_teamS2_20261129_1135.csv",
-                           "feature + text Transformer from scratch", (None, None)),
+                           "feature + text Transformer from scratch"),
 }
-# `final` A ranking = restack of s1 A (corr 0.998); its LB A 0.38 is on the old calibration.
 
 
 def load(name_or_path: str | Path) -> pd.DataFrame:

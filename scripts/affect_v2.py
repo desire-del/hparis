@@ -4,7 +4,7 @@
 # Hi ! PARIS Center.
 """Human-anchored affect transfer V2: arousal = arousal model + emotional intensity.
 
-Same pipeline as scripts/affect_transfer.py (M1, leaderboard V 0.43 / A 0.34), one idea:
+Same pipeline as scripts/affect_transfer.py (M1), one idea:
 
 Arousal and valence are linked by a V shape: arousal rises when valence moves away from
 neutral (EmoBank: corr(A, |V - mean|) = 0.50, while the TF-IDF arousal model only reaches
@@ -16,7 +16,7 @@ train+dev. Held-out EmoBank test is reported once.
 
 EN speeches: sentence chunks, word-weighted mean. FR speeches: LightGBM bridge on the
 columns computed on the English translation (as M1), spread = bridge fidelity x EN spread.
-Output on the M1 calibration (V 0.491 +- 0.083, A 0.4591 +- 0.0566), so the leaderboard
+Output on the M1 calibration (V 0.491 +- 0.083, A 0.4591 +- 0.0566), so any score
 difference with M1 measures the ranking only. Prints aggregates only, never text.
 
     python scripts/affect_v2.py              # ~15 min

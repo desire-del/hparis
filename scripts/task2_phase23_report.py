@@ -16,7 +16,6 @@ import pandas as pd
 
 from hparis import config
 from hparis.task2 import data, viz
-from hparis.task2.topics import clean_excerpt
 
 OUT = config.ROOT / "reports" / "task2"
 FIG = OUT / "fig"
@@ -179,7 +178,7 @@ def waterfall(ax, row, a, names, plt):
 def examples(instrument, names, plt):
     ced = pd.read_parquet(data.CACHE / f"ced_{instrument}.parquet")
     base, _ = data.build()
-    ced = ced.merge(base[["id", "clean_text", "is_formula"]], on="id")
+    ced = ced.merge(base[["id", "is_formula"]], on="id")
     a = "arousal"
     pct = ced.groupby("source")[a].rank(pct=True)
     zc = ced[f"zced_{a}"]
@@ -200,8 +199,7 @@ def examples(instrument, names, plt):
             rows.append((lab, ced.iloc[i]))
     fig, axes = plt.subplots(1, len(rows), figsize=(3.6 * len(rows), 3.6), sharey=False)
     md = [f"# Phase 3 — speech-level examples (arousal, instrument `{instrument}`)\n",
-          ("Excerpts are short, with personal names masked; they illustrate the method only and "
-          "carry no judgement on any speaker.\n")]
+          "Numbers only: no speech text is written, so no dataset content is published.\n"]
     for ax, (lab, r) in zip(np.atleast_1d(axes), rows):
         waterfall(ax, r, a, names, plt)
         ax.set_title(f"{lab}\n{viz.SRC_LABEL[r['source']]} {int(r['year'])}", fontsize=8)
@@ -214,8 +212,7 @@ def examples(instrument, names, plt):
                   f"{r[f'zced_{a}']:+.2f}); valence {r['valence']:.3f}, CED "
                   f"{r['ced_valence']:+.3f}\n- contributions: " + ", ".join(
                       f"{COMP_LABEL[c]} {r[f'c_{a}_{c}']:+.3f}" for c in COMP_LABEL
-                      if f"c_{a}_{c}" in r.index) +
-                  f"\n- excerpt: « {clean_excerpt(r['clean_text'], 260)} »\n")
+                      if f"c_{a}_{c}" in r.index) + "\n")
     fig.suptitle("Arousal decomposed: baseline + context terms + residual (CED) = score",
                  x=0.01, y=1.08, ha="left", fontweight="bold")
     fig.savefig(FIG / "p3_waterfalls.png")

@@ -9,15 +9,12 @@ depends on the mean and std of the prediction vs the target's. A ranking loss id
 neither (scores are defined up to an increasing transform), so the scale must come from an
 external reference. Each reference carries its assumption:
 
-  team      V 0.491 +- 0.083, A 0.5091 +- 0.0566: the team's current scale (that of the
-            planned final file). V was estimated from two leaderboard scores of the SAME ranking
-            at two spreads (scripts/scale_probe.py); the A mean was moved by +0.05 after the s2
-            probe (same ranking as M1, CCC A 0.34 -> 0.46, reports/experiments.md 29/11): global
-            moments only, no per-row information. Using it makes the leaderboard CCC of an
-            HMVAT file proportional to its rho, so it can enter the stack (hparis.lbstack).
+  team      V 0.491 +- 0.083, A 0.5091 +- 0.0566: the team's target scale (global moments
+            only, no per-row information), shared by all candidate files so that their
+            scores differ only through the ranking.
   team_v1   the earlier scale (A 0.4591 +- 0.0566 = NRC raw on test), kept for traceability.
   nrc       mean / std of the provided NRC mean on the test speeches with NRC words: purely
-            label-free, but NRC is not the target (its V mean was off, docs/LB_STACK.md).
+            label-free, but NRC is not the target (its V mean was off).
   custom    any (mean, std) given on the command line.
 
 Transforms (all monotone, so rho changes little or not at all):

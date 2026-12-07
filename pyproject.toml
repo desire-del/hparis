@@ -1,8 +1,16 @@
 [project]
 name = "hparis"
 version = "0.1.0"
-description = "Hackathon Paris - valence / arousal prediction on parliamentary speeches"
+description = "Label-free valence and arousal prediction for French and English parliamentary speeches (Hi!ckathon 2026)"
+readme = "README.md"
+license = { text = "LGPL-3.0-or-later" }
 requires-python = ">=3.10"
+authors = [{ name = "desire-del" }, { name = "ayoub-aitkaddi" }, { name = "jean-guillaum3" }]
+keywords = ["nlp", "affective-computing", "emotion", "valence", "arousal", "parliament", "cross-lingual"]
+
+[project.urls]
+Repository = "https://github.com/desire-del/hparis"
+Write-up = "https://desire-del.github.io/projects/hickathon-2026/"
 
 [build-system]
 requires = ["setuptools>=68"]

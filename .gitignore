@@ -29,6 +29,6 @@ venv/
 .DS_Store
 .env
 
-# --- Kept local only (not tracked on GitHub) ---
+# --- Internal team notes, kept out of the public repository ---
 docs/
 paper_v7/

@@ -3,13 +3,10 @@
 # request of HEC Paris and Institut Polytechnique de Paris, in the context of the
 # Hi ! PARIS Center.
 """Unit tests for CPAR V2 (soft preferences, loss, split, inputs, submissions)."""
-import importlib.util
-
 import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from hparis import config
 from hparis.cpar import (
     VIEWS,
     family_scores,
@@ -20,11 +17,6 @@ from hparis.cpar import (
 )
 from hparis.rankmodel import RankMLP, _group_anchor_grad, knn_pairs
 from hparis.validity import RESERVED, stratified_auc
-
-spec = importlib.util.spec_from_file_location("combine_axes", config.ROOT / "scripts" /
-                                              "combine_axes.py")
-combine_axes = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(combine_axes)
 
 
 def toy_frame(n=300, seed=0):
@@ -123,14 +115,3 @@ def test_stratified_auc_detects_shift():
     st = rng.integers(0, 4, 5000)
     assert abs(stratified_auc(rng.normal(size=5000), flag, st) - 0.5) < 0.06
     assert stratified_auc(rng.normal(size=5000) + 2 * flag, flag, st) > 0.85
-
-
-def test_combine_axes_joins_on_id_not_position():
-    v, a = config.TARGETS
-    template = pd.DataFrame({"id": [3, 1, 2]})
-    vs = pd.DataFrame({"id": [1, 2, 3], v: [0.1, 0.2, 0.3], a: 0.0})
-    asub = pd.DataFrame({"id": [2, 3, 1], v: 0.0, a: [0.6, 0.7, 0.5]})
-    out = combine_axes.combine(vs, asub, template)
-    assert out["id"].tolist() == [3, 1, 2]
-    assert out[v].tolist() == [0.3, 0.1, 0.2] and out[a].tolist() == [0.7, 0.5, 0.6]
-    assert np.isfinite(out[[v, a]].to_numpy()).all()

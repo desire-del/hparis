@@ -60,7 +60,6 @@ def instrument_agreement(R):
                 "r2_full_oof": round(res[ax]["r2_full_oof"], 4),
                 "ced_sd_ratio": {r["source"]: round(r["sd_ratio"], 3)
                                  for r in res[ax]["ced_by_source"]},
-                "lb_ccc": instruments.REGISTRY[n].lb[AXES.index(ax)],
             }
         out[ax] = rows
     return out

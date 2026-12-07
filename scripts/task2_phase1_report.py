@@ -2,7 +2,7 @@
 # The present code is developed during a contest called « HI!CKATHON » organized at the
 # request of HEC Paris and Institut Polytechnique de Paris, in the context of the
 # Hi ! PARIS Center.
-"""Task 2 phase 1 figures and tables (aggregates only, no speech text except masked excerpts).
+"""Task 2 phase 1 figures and tables (aggregates only, no speech text).
 
     python scripts/task2_phase1_report.py
 Needs data/processed/task2/topics.parquet and reports/task2/topic_names.json.
