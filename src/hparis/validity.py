@@ -82,8 +82,7 @@ def reaction_report(score: np.ndarray, df: pd.DataFrame, pairs=None) -> dict:
         m = src == s
         out[f"auc_any_{s}"] = stratified_auc(score[m], flags["any"][m], st[m])
     # Equal weight per parliament (the pooled AUC is dominated by the Assemblee's cues).
-    # On test it ranks the 4 scored arousal files like the leaderboard except the closest
-    # pair (textlex 0.16 / NRC 0.11); it does NOT track valence.
+    # It tracks arousal rankings reasonably well; it does NOT track valence.
     out["auc_any_bal"] = float(np.nanmean([out[f"auc_any_{s}"] for s in np.unique(src)]))
     if pairs is not None:
         out["nconc_any"], out["n_npairs_any"] = neighbour_concordance(

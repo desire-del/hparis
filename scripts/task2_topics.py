@@ -181,16 +181,6 @@ def fit(args):
         words = tp.ctfidf_labels(df["clean_text"][m], g[m], lang, n=12, k=args.k_global)
         for j, w in words.items():
             labels["global"].setdefault(str(j), {})[lang] = w
-    # representative speeches: closest to centroid, 25-90 words, one per source
-    reps = {}
-    for j in range(args.k_global):
-        reps[str(j)] = {}
-        for s in SOURCES:
-            m = np.flatnonzero((g == j) & (src == s) & (n_words >= 25) & (n_words <= 90))
-            if len(m):
-                best = m[np.argsort(-conf[m])[:1]]
-                reps[str(j)][s] = tp.clean_excerpt(df["clean_text"].iloc[best[0]], 240)
-    labels["global_examples"] = reps
 
     # ---------------- organisers' themes
     dic = dictionary_hits(df)

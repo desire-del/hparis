@@ -74,7 +74,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--train-sample", type=int, default=200_000)
     p.add_argument("--std", type=float, nargs=2, metavar=("V", "A"), default=None,
-                   help="calibration std (e.g. sqrt(S) from scripts/scale_probe.py)")
+                   help="calibration std")
     args = p.parse_args()
     t0 = time.perf_counter()
 

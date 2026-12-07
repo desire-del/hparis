@@ -70,8 +70,7 @@
      "senat": 0.89,
      "uk_commons": 0.944,
      "us_congress": 0.897
-    },
-    "lb_ccc": 0.52
+    }
    },
    "m1_affect": {
     "topic_rank_spearman_vs_final": 0.881818181818182,
@@ -135,8 +134,7 @@
      "senat": 0.908,
      "uk_commons": 0.978,
      "us_congress": 0.919
-    },
-    "lb_ccc": 0.43
+    }
    },
    "rank_xview": {
     "topic_rank_spearman_vs_final": 0.9818181818181818,
@@ -200,8 +198,7 @@
      "senat": 0.893,
      "uk_commons": 0.928,
      "us_congress": 0.889
-    },
-    "lb_ccc": 0.49
+    }
    },
    "textlex": {
     "topic_rank_spearman_vs_final": 0.9636363636363637,
@@ -265,8 +262,7 @@
      "senat": 0.746,
      "uk_commons": 0.955,
      "us_congress": 0.874
-    },
-    "lb_ccc": 0.3
+    }
    },
    "hmvat_T4": {
     "topic_rank_spearman_vs_final": 0.8272727272727273,
@@ -330,8 +326,7 @@
      "senat": 0.832,
      "uk_commons": 0.927,
      "us_congress": 0.823
-    },
-    "lb_ccc": null
+    }
    }
   },
   "arousal": {
@@ -397,8 +392,7 @@
      "senat": 0.775,
      "uk_commons": 0.945,
      "us_congress": 0.826
-    },
-    "lb_ccc": 0.38
+    }
    },
    "m1_affect": {
     "topic_rank_spearman_vs_final": 0.9090909090909091,
@@ -462,8 +456,7 @@
      "senat": 0.61,
      "uk_commons": 0.937,
      "us_congress": 0.845
-    },
-    "lb_ccc": 0.34
+    }
    },
    "rank_xview": {
     "topic_rank_spearman_vs_final": 0.6545454545454547,
@@ -527,8 +520,7 @@
      "senat": 1.021,
      "uk_commons": 0.985,
      "us_congress": 0.853
-    },
-    "lb_ccc": 0.23
+    }
    },
    "textlex": {
     "topic_rank_spearman_vs_final": 0.18181818181818182,
@@ -592,8 +584,7 @@
      "senat": 0.84,
      "uk_commons": 0.926,
      "us_congress": 0.911
-    },
-    "lb_ccc": 0.16
+    }
    },
    "hmvat_T4": {
     "topic_rank_spearman_vs_final": 0.8545454545454546,
@@ -657,8 +648,7 @@
      "senat": 0.791,
      "uk_commons": 0.98,
      "us_congress": 0.922
-    },
-    "lb_ccc": null
+    }
    }
   }
  },

@@ -1,85 +1,109 @@
-.PHONY: setup parquet preprocess submissions3 mlar0 rank affect2 stack rel baseline submit test lint emobank affect hmvat-prepare hmvat-smoke hmvat-t3 hmvat-t4 hmvat-t5 hmvat-t6 hmvat-report task2 prism
+PY := .venv/bin/python
+MODELS := models
 
-setup:          ## create venv + install deps
+.PHONY: help setup test lint parquet preprocess \
+        v7 v7-v5 v7-teacher v7-polit v7-mimic v7-blend predict task2 \
+        baseline submit submissions3 mlar0 rank emobank affect affect2 \
+        hmvat-prepare hmvat-smoke hmvat-t3 hmvat-t4 hmvat-t5 hmvat-t6 hmvat-report
+
+help:           ## list the targets
+	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
+
+# ---------------------------------------------------------------- setup and checks
+setup:          ## create .venv, install the dependencies and the package (editable)
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements.txt -e .
 
-parquet:        ## convert raw CSVs to parquet (much faster to load)
-	.venv/bin/python scripts/convert_to_parquet.py
-
-preprocess:     ## add date/lang, 0.5-fallback flags, duplicate keys -> data/processed/*_prep.parquet
-	.venv/bin/python scripts/preprocess.py
-
-baseline:       ## train baseline model with CV
-	.venv/bin/python -m hparis.train --model lgbm --sample 100000
-
-submit:         ## predict on test set and write submissions/
-	.venv/bin/python -m hparis.predict --model-path models/lgbm.joblib
-
-test:
+test:           ## unit tests (synthetic data, no dataset needed)
 	.venv/bin/pytest -q
 
-lint:
+lint:           ## ruff
 	.venv/bin/ruff check src tests scripts
 
-submissions3:   ## 3 candidates (NRC raw, shrinkage, learned lexicon), same calibration -> submissions/
-	.venv/bin/python scripts/make_submissions.py
+# ---------------------------------------------------------------- data (see data/README.md)
+parquet:        ## convert the raw competition CSVs to parquet
+	$(PY) scripts/convert_to_parquet.py
 
-mlar0:          ## MLAR-0: 3 families, factor weights, diagnostics, 1 candidate (docs/MLAR.md)
-	.venv/bin/python scripts/mlar0.py
+preprocess:     ## add date/lang, 0.5-fallback flags and duplicate keys -> data/processed/*_prep.parquet
+	$(PY) scripts/preprocess.py
 
-emobank:        ## EmoBank teacher (TF-IDF + Ridge, from scratch); needs data/external/emobank/emobank.csv
-	.venv/bin/python -m hparis.emobank train
+# ---------------------------------------------------------------- v7: final model (preset s14)
+v7: v7-teacher v7-polit v7-mimic v7-blend  ## retrain the whole v7 pipeline (needs models/ensemble_v5_candidate.joblib, see v7-v5)
 
-affect:         ## human-anchored affect transfer -> submissions/affect_*.csv (docs/AFFECT_TRANSFER.md)
-	.venv/bin/python scripts/affect_transfer.py
+v7-v5:          ## v5 ensemble, the valence component blended with the v7 mimic
+	PYTHONPATH=src $(PY) -m hparis.ensemble_fit --v5 --out $(MODELS)/ensemble_v5_candidate.joblib
 
-affect2:        ## EmoBank teacher V2: arousal = arousal model + valence intensity (docs/LB_STACK.md)
-	.venv/bin/python scripts/affect_v2.py
+v7-teacher:     ## 1. English teacher from scratch: PPMI+SVD vectors, SIF, Ridge+MLP heads on EmoBank
+	PYTHONPATH=src $(PY) -m hparis.emobank_neural train
 
-stack:          ## leaderboard-consistent stack of the scored files (docs/LB_STACK.md)
-	.venv/bin/python scripts/lb_stack.py \
-	    --v submissions/keep/m1_affect_20261128_1531.csv:0.43 submissions/keep/rank_xview_20261128_1850.csv:0.49 \
-	    --a submissions/keep/m1_affect_20261128_1531.csv:0.34 submissions/keep/rank_xview_20261128_1850.csv:0.23 \
-	        submissions/textlex_20261128_1235.csv:0.16 --name stack_lb
+v7-polit:       ## 2. political adaptation (Cochrane et al. 2022, Gennaro & Ash 2022) + punctuation
+	PYTHONPATH=src $(PY) -m hparis.polit_labels --model-path $(MODELS)/emobank_neural_polit_punct.joblib train --punctuation
 
-rank:           ## pairwise ranking model f(X)->(V,A): 4 variants + ensemble, all FR+EN train (scripts/rank_model.py)
-	.venv/bin/python scripts/rank_model.py
+v7-mimic:       ## 3. sentence-level scoring in English + bridge v2 to French (~25 min CPU)
+	PYTHONPATH=src $(PY) -m hparis.v7_mimic fit --teacher neural --teacher-path $(MODELS)/emobank_neural_polit_punct.joblib \
+	    --bridge v2 --cache data/processed/bridge2_sample.joblib --out $(MODELS)/v7_mimic_polit_punct.joblib
 
-rel:            ## per-language reliability rescale (V) + MLAR-0 (A), 1 candidate (docs/MLAR.md s.7)
-	.venv/bin/python scripts/make_rel.py --textlex $$(ls -t submissions/textlex_*.csv | head -1) --mlar0 $$(ls -t submissions/mlar0_*.csv | head -1)
+v7-blend:       ## 4. final model: per-language blend with fixed calibration -> models/v7_final_s14.joblib
+	PYTHONPATH=src $(PY) -m hparis.v7_blend build --preset s14 --v5 $(MODELS)/ensemble_v5_candidate.joblib \
+	    --mimic $(MODELS)/v7_mimic_polit_punct.joblib --out $(MODELS)/v7_final_s14.joblib
 
-hmvat-prepare:  ## HMVAT cache: robust-z features, family scores, tiktoken chunks (docs/HMVAT.md)
-	.venv/bin/python scripts/hmvat.py prepare
+predict:        ## score a CSV with the v7 model: make predict FILE=path/to/speeches.csv
+	$(PY) scripts/run_inference.py $(FILE)
 
-hmvat-smoke:    ## HMVAT end-to-end check of T1..T5 on 3k speeches (~3 min, CPU)
-	.venv/bin/python scripts/hmvat.py smoke
+# ---------------------------------------------------------------- Task 2: emotion in context
+task2:          ## topics, contextual decomposition, robustness and White Book -> reports/task2/
+	PYTHONPATH=src $(PY) scripts/task2_topics.py compare
+	PYTHONPATH=src $(PY) scripts/task2_topics.py fit
+	PYTHONPATH=src $(PY) scripts/task2_phase1_report.py
+	PYTHONPATH=src $(PY) scripts/task2_emotion.py --instrument final
+	PYTHONPATH=src $(PY) scripts/task2_emotion.py --instrument final --topics dict --no-figures --n-boot 100
+	for i in m1_affect rank_xview textlex hmvat_T4; do \
+	    PYTHONPATH=src $(PY) scripts/task2_emotion.py --instrument $$i --no-figures --n-boot 50; done
+	PYTHONPATH=src $(PY) scripts/task2_phase23_report.py --instrument final
+	PYTHONPATH=src $(PY) scripts/task2_robustness.py
+	PYTHONPATH=src $(PY) scripts/task2_white_book.py
 
-hmvat-t3:       ## tabular HMVAT; its phase checkpoints also give T1 and T2 (~45 min CPU)
-	.venv/bin/python scripts/hmvat.py train --variant T3 --robustness
+# ---------------------------------------------------------------- earlier iterations (v1-v6)
+baseline:       ## supervised LightGBM baseline with grouped CV (needs labels)
+	$(PY) -m hparis.train --model lgbm --sample 100000
+
+submit:         ## predict with the baseline -> submissions/
+	$(PY) -m hparis.predict --model-path $(MODELS)/lgbm.joblib
+
+submissions3:   ## lexicon candidates: NRC raw, shrinkage, learned lexicon
+	$(PY) scripts/make_submissions.py
+
+mlar0:          ## MLAR-0 multi-view latent model
+	$(PY) scripts/mlar0.py
+
+rank:           ## pairwise ranking model f(X) -> (V, A)
+	$(PY) scripts/rank_model.py
+
+emobank:        ## first EmoBank teacher (TF-IDF + Ridge); needs data/external/emobank/emobank.csv
+	$(PY) -m hparis.emobank train
+
+affect:         ## affect transfer: EmoBank teacher + LightGBM bridge to French
+	$(PY) scripts/affect_transfer.py
+
+affect2:        ## affect transfer V2: arousal model + valence intensity
+	$(PY) scripts/affect_v2.py
+
+hmvat-prepare:  ## HMVAT cache: robust-z features, family scores, token chunks
+	$(PY) scripts/hmvat.py prepare
+
+hmvat-smoke:    ## HMVAT end-to-end check on 3k speeches (~3 min CPU)
+	$(PY) scripts/hmvat.py smoke
+
+hmvat-t3:       ## HMVAT tabular variant (~45 min CPU)
+	$(PY) scripts/hmvat.py train --variant T3 --robustness
 
 hmvat-t4:       ## + hierarchical text Transformer
-	.venv/bin/python scripts/hmvat.py train --variant T4 --robustness
+	$(PY) scripts/hmvat.py train --variant T4 --robustness
 
 hmvat-t5:       ## + MLM and consistency learning
-	.venv/bin/python scripts/hmvat.py train --variant T5 --robustness
+	$(PY) scripts/hmvat.py train --variant T5 --robustness
 
-hmvat-t6:       ## seed ensemble (pass RUNS="models/hmvat/<run> ..."), robust harmonisation
-	.venv/bin/python scripts/hmvat.py ensemble --runs $(RUNS) --name T6
+hmvat-t6:       ## seed ensemble: make hmvat-t6 RUNS="models/hmvat/<run> ..."
+	$(PY) scripts/hmvat.py ensemble --runs $(RUNS) --name T6
 
 hmvat-report:   ## reports/hmvat_results.md from reports/hmvat/results.jsonl
-	.venv/bin/python scripts/hmvat.py report
-
-task2:          ## Task 2: topics, contextual decomposition, robustness, White Book (docs/TASK2.md)
-	PYTHONPATH=src .venv/bin/python scripts/task2_topics.py compare
-	PYTHONPATH=src .venv/bin/python scripts/task2_topics.py fit
-	PYTHONPATH=src .venv/bin/python scripts/task2_phase1_report.py
-	PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument final
-	PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument final --topics dict --no-figures --n-boot 100
-	for i in m1_affect rank_xview textlex hmvat_T4; do \
-	    PYTHONPATH=src .venv/bin/python scripts/task2_emotion.py --instrument $$i --no-figures --n-boot 50; done
-	PYTHONPATH=src .venv/bin/python scripts/task2_phase23_report.py --instrument final
-	PYTHONPATH=src .venv/bin/python scripts/task2_robustness.py
-	PYTHONPATH=src .venv/bin/python scripts/task2_white_book.py
-
-prism:          ## PRISM web observatory: export Task 2 results to site/ (+ single-file site/prism.html)
-	PYTHONPATH=src .venv/bin/python scripts/prism_export.py --bundle
+	$(PY) scripts/hmvat.py report
